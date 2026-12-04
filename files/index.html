@@ -1593,6 +1593,171 @@ body.kdragging{cursor:grabbing}
 /* coleção: arte com cenário */
 .ci-img.kart{aspect-ratio:4/5!important;background:#0d1433!important}
 
+/* ===== v18: a batalha cabe inteira na tela (sem rolar), no celular e no computador ===== */
+#arena{overflow:hidden!important;height:100vh;height:100dvh;gap:6px!important;padding-top:max(8px,env(safe-area-inset-top,0px))!important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important;overscroll-behavior:none;touch-action:manipulation}
+#arena .ar-head{flex:none;flex-wrap:nowrap;gap:10px;min-width:0}
+#arena .ar-head h2{font-size:clamp(16px,2.1vw,24px);flex:0 0 auto!important;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;margin:0}
+#arena .ar-head .mut{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+#arena .ar-stage{flex:1 1 auto!important;height:auto!important;min-height:120px!important;max-height:none}
+#arena .ar-bottom{flex:none;gap:12px;align-items:stretch;min-height:0}
+#arena .ar-bottom>div{min-width:0;min-height:0}
+#arena .ar-bottom h3{margin-bottom:4px}
+#arena .ar-hh{margin-bottom:0;flex-wrap:nowrap;min-width:0}
+#arena .ar-hh h3{white-space:nowrap;font-size:16px!important}
+#arena .ar-ctl{flex-wrap:nowrap;gap:6px}
+#arena .ar-ctl .btn{min-height:32px;padding:5px 12px;font-size:13px;white-space:nowrap}
+#arena .ar-rc{font-size:12px;white-space:nowrap}
+#arena .ar-hand.h9{padding:14px 4px 2px;gap:10px}
+#arena .hc9{gap:4px;padding:9px 10px;flex-basis:210px}
+#arena .h9-dmg{padding:3px 0}
+#arena .h9-dmg b{font-size:34px}
+#arena .h9-parts{flex-wrap:nowrap;overflow:hidden;justify-content:center;max-height:20px}
+#arena .h9-rc{font-size:12px;padding:3px 10px;margin-top:0}
+#arena .hc9.play:hover{transform:translateY(-8px) scale(1.03)}
+/* magias: lista compacta, cabe ao lado da mão */
+#arena #arMug{max-height:min(210px,26vh);overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+#arena .mugb{padding:5px 9px;margin-bottom:5px}
+#arena .mugb b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arena .mugb span{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arena .ar-locc .card{--cw:clamp(60px,6vw,92px)}
+/* telas baixas de computador */
+@media (min-width:701px) and (max-height:820px){
+ #arena .hc9{flex-basis:190px}
+ #arena .ar-hand.h9{padding-top:12px}
+ #arena .h9-top b{font-size:15px}
+ #arena .h9-dmg b{font-size:28px}
+ #arena .h9-tag{font-size:11.5px}
+ #arena .h9-parts{display:none}
+ #arena .hc9.sup9 .s9-art,#arena .hc9.sup9 em{display:none}
+ #arena .hc9.sup9 p{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #arena .h9-els span{font-size:11px;padding:2px 6px}
+ #arena #arMug{max-height:22vh}
+ #arena .hud{padding:6px 9px}
+ #arena .hud .hg{display:none}
+}
+html:has(#arena:not([hidden])),html:has(#arena:not([hidden])) body{overflow:hidden!important;overscroll-behavior:none}
+#arena .ar-hh h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* celular em pé */
+@media (max-width:700px){
+ #arena{padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important;gap:5px!important}
+ #arena .ar-head{gap:6px}
+ #arena .ar-head h2{font-size:16px}
+ #arena .ar-head h2 small{display:none}
+ #arena .ar-head .mut{font-size:11px}
+ #arena .ar-stage{border-radius:12px}
+ #arena .hud{transform:scale(.84);transform-origin:0 0;width:calc((50% - 9px)/.84)!important;top:6px!important;padding:5px 7px!important}
+ #arena .hud.a{transform-origin:100% 0}
+ #arena .hud.p{left:6px!important}#arena .hud.a{right:6px!important}
+ #arena .hud .hs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+ #arena .hud .hel{margin:3px 0}
+ #arena .ar-bottom{grid-template-columns:minmax(0,1fr)!important;gap:4px}
+ #arena .ar-hh h3{font-size:14px!important}
+ #arena .yt-l{display:none}
+ #arena .ar-ctl{width:auto!important;margin-left:auto!important}
+ #arena .ar-ctl .btn{min-height:30px;padding:4px 10px;font-size:12px}
+ #arena .ar-hand.h9{padding:12px 0 0;gap:6px}
+ #arena .hc9:not(.sup9){flex:1 1 0;padding:7px 6px;gap:3px}
+ #arena .h9-top b{font-size:12.5px}
+ #arena .h9-dmg b{font-size:26px}
+ #arena .h9-tag{font-size:10px;line-height:1.2}
+ #arena .h9-rc{font-size:11px;padding:3px 8px}
+ #arena .ar-hand.h9{flex-wrap:wrap}
+ #arena .hc9.sup9{flex:1 1 100%!important;padding:5px 10px}
+ #arena .hc9.sup9 .s9-art{height:40px}
+ #arena .ar-bottom>div:last-child>h3{display:none}
+ #arena #arMug{display:flex;align-items:stretch;gap:6px;overflow-x:auto;overflow-y:hidden;height:40px;max-height:none;padding:0;scrollbar-width:none}
+ #arena #arMug::-webkit-scrollbar{display:none}
+ #arena #arMug::before{content:'Magias';flex:none;align-self:center;font:400 12px var(--disp);color:var(--cy)}
+ #arena .mugb{flex:0 0 auto;width:max-content;max-width:180px;height:100%;margin:0;padding:3px 8px;display:flex;flex-direction:column;justify-content:center}
+ #arena .mugb b{font-size:12px}#arena .mugb span{font-size:10.5px}
+}
+/* celular deitado (tela baixa): campo à esquerda, cartas à direita */
+@media (orientation:landscape) and (max-height:520px){
+ #arena:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(280px,42%);grid-template-rows:auto minmax(0,1fr);column-gap:10px!important;row-gap:4px!important;padding-left:max(10px,env(safe-area-inset-left,0px))!important;padding-right:max(10px,env(safe-area-inset-right,0px))!important}
+ #arena .ar-head{grid-column:1/-1;max-width:none}
+ #arena .ar-head h2{font-size:15px}#arena .ar-head h2 small{display:none}#arena .ar-head .mut{font-size:11px}
+ #arena .ar-stage{grid-column:1;grid-row:2;min-height:0!important;border-radius:12px}
+ #arena .hud{transform:scale(.72);transform-origin:0 0;width:calc((50% - 9px)/.72)!important;top:5px!important;padding:5px 7px!important}
+ #arena .hud.a{transform-origin:100% 0}
+ #arena .hud .hg,#arena .ar-locc{display:none}
+ #arena .ar-stage .ar-msg{width:calc(100% - 16px);bottom:6px;font-size:12px;padding:5px 9px}
+ #arena .ar-bottom{grid-column:2;grid-row:2;display:flex!important;flex-direction:column;gap:4px;overflow:hidden;max-width:none;margin:0}
+ #arena .ar-hh{flex-wrap:wrap;gap:4px}
+ #arena .ar-hh h3{font-size:13px!important}
+ #arena .yt-l{display:none}
+ #arena .ar-ctl{margin-left:auto;width:auto!important}#arena .ar-rc{display:none}
+ #arena .ar-ctl .btn{min-height:28px;padding:3px 9px;font-size:11.5px}
+ #arena .ar-hand.h9{padding:10px 0 0;gap:5px;flex-wrap:nowrap}
+ #arena .hc9{flex:1 1 0!important;padding:6px 5px;gap:2px;border-radius:12px}
+ #arena .hc9.sup9{display:flex!important;flex-direction:column}
+ #arena .hc9.sup9 .s9-art,#arena .hc9.sup9 p,#arena .hc9.sup9 em,#arena .hc9.sup9 .s9-els{display:none}
+ #arena .h9-top b{font-size:11.5px}#arena .h9-top i,#arena .h9-parts{display:none}
+ #arena .h9-els span{font-size:9.5px;padding:1px 4px}
+ #arena .h9-dmg b{font-size:22px}#arena .h9-dmg small{font-size:9.5px}
+ #arena .h9-tag{font-size:9.5px}
+ #arena .h9-best{font-size:9px;padding:3px 5px;top:-9px}
+ #arena .h9-rc{font-size:10.5px;padding:2px 6px}
+ #arena .ar-bottom>div:last-child>h3{display:none}
+ #arena #arMug{display:flex;align-items:stretch;gap:5px;overflow-x:auto;overflow-y:hidden;height:34px;max-height:none;padding:0;scrollbar-width:none;flex:none}
+ #arena #arMug::before{content:'Magias';flex:none;align-self:center;font:400 11px var(--disp);color:var(--cy)}
+ #arena .mugb{flex:0 0 auto;width:max-content;max-width:170px;height:100%;margin:0;padding:2px 7px;display:flex;flex-direction:column;justify-content:center}
+ #arena .mugb b{font-size:11px}#arena .mugb span{font-size:10px}
+}
+
+/* ===== v18: tabuleiro também cabe na tela ===== */
+html:has(#s-game:not([hidden])),html:has(#s-game:not([hidden])) body{overflow:hidden!important;overscroll-behavior:none}
+#s-game:not([hidden]){height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#s-game .gbar{flex:none;position:relative}
+#s-game .glay{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;padding-block:10px;grid-template-rows:minmax(0,1fr);gap:12px}
+#s-game .gb{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+#s-game .gl,#s-game .gr{min-height:0;overflow-y:auto;scrollbar-width:thin;gap:10px}
+#s-game .pan{margin:0}
+#s-game .hrow{padding:5px 8px;margin-bottom:4px}
+#s-game #gLogP{flex:1 1 auto;min-height:90px;display:flex;flex-direction:column}
+#s-game #gLogP .log{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+#s-game #gScanP{flex:1 1 auto;min-height:0;overflow-y:auto}
+.gtabs{display:none}
+/* celular e tablet: tabuleiro em cima, abas embaixo */
+@media (max-width:1000px),(max-height:520px){
+ #s-game .gbar{gap:6px;padding-block:6px;flex-wrap:wrap}
+ #s-game .gbar .brand,#s-game .gbar .grow{display:none}
+ #s-game .gbar .tinfo{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+ #s-game .gbar .btn{min-height:34px;padding:4px 10px;font-size:12px}
+ #s-game .gbar .btn .l{display:none}#s-game .gbar #gEnd .l{display:inline}
+ #s-game .gbar #gEnd{margin-right:auto}
+ #s-game .glay{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,clamp(140px,28dvh,280px));grid-template-areas:"gb" "tb" "pn";gap:6px;padding:6px max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+ #s-game .gb{border-radius:14px}
+ #s-game .gl,#s-game .gr{display:contents}
+ #s-game .gtabs{grid-area:tb;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+ #s-game .gtabs::-webkit-scrollbar{display:none}
+ #s-game .gtabs button{flex:1 0 auto;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut);font:400 13px var(--disp);cursor:pointer}
+ #s-game .gtabs button.on{color:#fff;border-color:var(--cy);background:rgba(79,240,255,.14)}
+ #s-game .glay .pan{grid-area:pn;display:none;min-height:0;overflow-y:auto;padding:8px 10px}
+ #s-game .glay .pan>h3{display:none}
+ #s-game[data-gt="scan"] #gScanP,#s-game[data-gt="loc"] #gLocP,#s-game[data-gt="hand"] #gHandP,#s-game[data-gt="mug"] #gMugP{display:block}
+ #s-game .glay #gLogP{display:none}
+ #s-game[data-gt="log"] .glay #gLogP{display:flex}
+ #s-game .locbox .card{--cw:96px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #s-game .gbar{flex-wrap:nowrap}
+ #s-game .gbar .tinfo{flex:1 1 auto;order:-1}
+ #s-game .gbar #gEnd{margin-right:0}
+ #s-game .glay{grid-template-columns:minmax(0,1fr) minmax(250px,40%);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"gb tb" "gb pn"}
+}
+@media (min-width:1001px) and (max-height:900px){
+ #s-game .glay{padding-block:8px;gap:10px}
+ #s-game .gl,#s-game .gr{gap:8px}
+ #s-game .pan{padding:8px 12px}
+ #s-game .pan>h3{margin-bottom:6px;font-size:15px}
+ #s-game .hrow{padding:3px 8px;margin-bottom:3px;gap:6px}
+ #s-game .hrow .nm{font-size:13px}
+ #s-game .hrow .ds{font-size:11px}
+ #s-game .hrow .bp{width:20px;height:20px;font-size:11px}
+ #s-game .locbox .card{--cw:100px}
+ #s-game .locbox p{font-size:12.5px}
+}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -1728,7 +1893,7 @@ body.kdragging{cursor:grabbing}
   </div>
 </section>
 
-<section id="s-game" class="screen" hidden>
+<section id="s-game" class="screen" hidden data-gt="scan">
   <header class="gbar">
     <div class="brand">Duelo Holográfico</div>
     <div class="tinfo" id="gInfo"></div>
@@ -1740,15 +1905,16 @@ body.kdragging{cursor:grabbing}
     <button class="btn" data-a="quit" title="Sair"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg><span class="l">Sair</span></button>
   </header>
   <div class="glay">
+    <nav class="gtabs" id="gTabs" aria-label="Painéis"><button data-gt="scan" class="on">Scanner</button><button data-gt="loc">Local</button><button data-gt="hand">Mão</button><button data-gt="mug">Magias</button><button data-gt="log">Registro</button></nav>
     <aside class="gl">
       <div class="pan" id="gLocP"><h3>Local do turno</h3><div id="gLoc"></div></div>
       <div class="pan scan" id="gScanP"><h3>Scanner</h3><div id="gScan"></div></div>
     </aside>
     <div class="gb" id="gBoardWrap"><svg id="board" viewBox="-184 -58 368 566" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tabuleiro hexagonal"></svg><div class="turnflag" id="gFlag"></div></div>
     <aside class="gr">
-      <div class="pan"><h3>Mão de ataque</h3><div id="gHand"></div></div>
-      <div class="pan"><h3>Magias</h3><div id="gMug"></div></div>
-      <div class="pan"><h3>Registro</h3><div class="log" id="gLog"></div></div>
+      <div class="pan" id="gHandP"><h3>Mão de ataque</h3><div id="gHand"></div></div>
+      <div class="pan" id="gMugP"><h3>Magias</h3><div id="gMug"></div></div>
+      <div class="pan" id="gLogP"><h3>Registro</h3><div class="log" id="gLog"></div></div>
     </aside>
   </div>
 </section>
@@ -1820,7 +1986,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=17,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=18,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -2997,7 +3163,7 @@ function renderGame(){
   const c=CARD[u.cid],gr=u.gid?CARD[u.gid]:null;
   let gl='';if(gr){if(u.gearUp)gl=`<div class="gline">Equipamento: <b>${esc(gr.n)}</b>. ${eqTxt(gr.fx)}</div>`;else if(u.side==='p')gl=`<div class="gline">Equipamento oculto: <b>${esc(gr.n)}</b>. ${eqTxt(gr.fx)} Vale a partir do primeiro duelo.</div>`;else gl=`<div class="gline">Equipamento virado para baixo.</div>`}
   let tg='';if(u.side==='p'&&g.active==='p'&&!u.moved){const o=opts(u);const list=[...o.tg.keys()].map(ci=>unitAt(ci));if(list.length)tg=`<div class="tgts"><div class="mut"><span>Alvos ao alcance</span><span>Chance estimada</span></div>${list.map(t=>{const p=Math.max(5,Math.min(95,Math.round(wp(u,t,L,'p')*100)));return `<div><span>${esc(CARD[t.cid].n)}${edgeTag(u,t)}</span><b class="${p>=60?'hi':p>=45?'md':'lo'}">${p}%</b></div>`}).join('')}</div>`;else tg=`<div class="tgts mut">${g.combatDone?'Duelo deste turno já usado.':'Nenhum inimigo ao alcance. Mova para um hexágono iluminado.'}</div>`}
-  $('#gScan').innerHTML=cardHTML(c,{u,loc:L})+wkLine(u)+gl+tg;
+  $('#gScan').innerHTML=cardHTML(c,{u,loc:L})+wkLine(u)+gl+tg;if(UI.gtSel!==u.uid){UI.gtSel=u.uid;gtSet('scan')}
  }else $('#gScan').innerHTML=`<div class="empty">Toque numa criatura do tabuleiro para escanear atributos, equipamento e chance de vitória.</div>`;
  const sd=g.p;
  $('#gHand').innerHTML=sd.hand.map(id=>{const a=CARD[id];return `<button class="hrow" data-zoom="${id}"><span class="bp">${a.bp}</span><span><span class="nm">${esc(a.n)}</span><span class="ds">Base ${a.b} ${Object.entries(a.el||{}).map(([e,v])=>`${elIcon(e)}+${v}`).join(' ')}</span></span><span class="ds">${a.chk?ST[a.chk[0]].slice(0,3):a.chal?'Des.':''}</span></button>`}).join('')+`<div class="dcount">Deck ${sd.atk.length} · descarte ${sd.disc.length}. Usada nos duelos.</div>`;
@@ -3045,7 +3211,7 @@ function renderArena(){
  hp.classList.toggle('act',turn===p.uid);ha.classList.toggle('act',turn===a.uid);
  const my=UI.wait&&!UI.anim;
  $('#arSub').innerHTML=`Iniciativa por ${initName(loc)} · golpe ${g.combat?g.combat.strikes+1:1}${fatigue()?` · fadiga +${fatigue()}`:''}${muChip(p,a)}`;
- $('#arHandT').innerHTML=my?'<span class="yourturn">Sua vez: escolha um ataque</span>':(turn===a.uid?'Vez do rival…':'Sua mão de ataque');
+ $('#arHandT').innerHTML=my?'<span class="yourturn">Sua vez<span class="yt-l">: escolha um ataque</span></span>':(turn===a.uid?'Vez do rival…':'Sua mão de ataque');
  $('#arHand').innerHTML=supHTML(p,a,loc,my)+handHTML(g,p,a,loc,my);const ctl=$('#arCtl');if(ctl)ctl.innerHTML=arCtlHTML(g,p,my);
  $('#arMug').innerHTML=g.p.mug.length?g.p.mug.map(id=>{const m=CARD[id],why=castWhy(p,id,loc),ok=my&&!why;return `<button class="mugb" data-a="mug" data-v="${id}" style="--tc:${TR[m.tr].c}" ${ok?'':'disabled'} title="${esc(why)}"><b>${esc(m.n)} · ${mugCost(id,loc)} ●</b><span>${mugTxt(m.fx)}${why?` ${why}.`:''}</span></button>`}).join('')+`<div class="dcount">Contadores de ${esc(CARD[p.cid].n)}: ${p.m}</div>`:'<div class="mut" style="font-size:14px">Sem magias restantes.</div>';
 }
@@ -4455,7 +4621,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -5526,6 +5692,9 @@ document.addEventListener('pointerup',e=>{
 });
 document.addEventListener('pointercancel',()=>{if(KD.pend)kdEnd()});
 
+/* v18: abas do tabuleiro no celular (tudo cabe na tela, sem rolar) */
+function gtSet(k){const s=$('#s-game');if(!s)return;s.dataset.gt=k;document.querySelectorAll('#gTabs [data-gt]').forEach(b=>b.classList.toggle('on',b.dataset.gt===k))}
+document.addEventListener('click',e=>{const b=e.target.closest('#gTabs [data-gt]');if(!b)return;e.preventDefault();gtSet(b.dataset.gt);sfx('click')});
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
 const cineOn=()=>!window.DH_AUTOPLAY&&!RM;
