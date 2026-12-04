@@ -1469,6 +1469,98 @@ button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none
 .pr-chest.t-rara{background-image:url(art/bx-rara.webp)}.pr-chest.t-lendaria{background-image:url(art/bx-lendaria.webp)}
 .pr-chest::before,.pr-chest::after{display:none}
 
+/* ================= v16: visual minimalista ================= */
+body{background:linear-gradient(180deg,#141c44 0%,#0c1230 55%,#080c20 100%) fixed;background-color:#080c20}
+.pan{background:#161f49;border:1px solid rgba(255,255,255,.07);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.box{background:#18224e;border:1px solid rgba(255,255,255,.1)}
+.bhead h2{font-size:clamp(24px,5vw,34px)}
+/* menu: só o essencial (o resto está na barra de baixo) */
+.lbg .ray{display:none}
+.lb-news,#lbDks{display:none!important}
+.lb-side [data-a="col"],.lb-side [data-a="hero"],.lb-side [data-a="pass"],.lb-side [data-a="play"]{display:none!important}
+.lb-side.r{display:none!important}
+.lb-logo{font-size:clamp(22px,4.2vw,34px)}
+.lb-tut{height:44px;padding:0 12px;font-size:14px;background:rgba(255,255,255,.04)}
+.sbtn{box-shadow:0 4px 0 rgba(0,0,0,.3)}
+@media (max-width:860px){.lb-side.l{gap:12px}.lb-side.l .sbtn{max-width:104px}}
+
+/* ================= v16: tela de deck em grade ================= */
+#s-build:not(.adv) .bhead,#s-build:not(.adv) .bl{display:none}
+#s-build.adv #dk16{display:none}
+#s-build.adv .bhead h2::after{content:' · avançado';font-size:.5em;color:var(--mut)}
+.k16{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:18px;align-items:start;padding-top:6px}
+.kpan{background:#1a2452;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:12px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.k16>.kpan:first-child{position:sticky;top:calc(var(--tbh,60px) + 10px)}
+.kbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+.kbar>b{font:400 20px var(--disp);letter-spacing:.01em}
+.kbar>span{font-size:13px;color:var(--mut)}
+.kbar.sub{margin-top:18px}.kbar.sub>b{font-size:16px;color:var(--mut)}
+.kslots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.kslots button{width:32px;height:32px;border-radius:9px;border:0;background:#0e1534;color:#cfd8ff;font:400 15px var(--disp);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.kslots button.on{background:linear-gradient(180deg,#ffd75e,#ffb21c);color:#4a2a00;box-shadow:inset 0 -3px 0 #c97a00}
+.kslots button.bad:not(.on){color:#ff8aa8}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.kt-w{position:relative}
+.kt{--rc:#9fb0c8;display:flex;flex-direction:column;gap:6px;width:100%;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit;text-align:center;transition:transform .12s}
+.kt.r-r{--rc:#4fa8ff}.kt.r-e{--rc:#c46bff}.kt.r-l{--rc:#ffb32e}
+.kt:active{transform:scale(.95)}
+.kt-c{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,color-mix(in srgb,var(--tc,#4ff0ff) 45%,#1d2a63),#0d1433);border:3px solid var(--rc);box-shadow:inset 0 -26px 22px -14px rgba(0,0,0,.6),0 4px 0 rgba(0,0,0,.35)}
+.kt-c>img,.kt-c>svg,.kt-c>.avt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kt-c>.avt{display:grid;place-items:center;font-size:34px}
+.kt-e{position:absolute;left:4px;top:4px;min-width:26px;height:26px;padding:0 5px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(180deg,#5ff4ff,#1aa7c9);color:#03202a;font:400 13px/1 var(--disp);font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.kt-lv{position:absolute;left:0;right:0;bottom:4px;font:400 13px/1 var(--disp);font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 6px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.kt-in{position:absolute;right:4px;top:4px;padding:3px 6px;border-radius:7px;background:rgba(0,0,0,.6);font:400 10px/1 var(--disp);font-style:normal;color:#7dffa8}
+.kt-tag{position:absolute;left:50%;top:5px;transform:translateX(-50%);padding:3px 8px;border-radius:7px;background:linear-gradient(180deg,#ffd75e,#ffb21c);color:#4a2a00;font:400 11px/1 var(--disp);font-style:normal}
+.kt-p{position:relative;display:block;height:20px;border-radius:7px;background:#0b1130;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
+.kt-p>i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#5ff4ff,#22a8d4);border-radius:7px}
+.kt-p>b{position:relative;display:block;font:400 12px/20px var(--disp);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.kt-p.kt-ph{background:linear-gradient(180deg,#ffd75e,#ffb21c)}.kt-p.kt-ph>b{color:#4a2a00;text-shadow:none}
+.kt.lk .kt-c{filter:grayscale(1) brightness(.45);border-color:#3a4570}
+.kt.lk .kt-p>b{color:var(--mut);font-size:11px}
+.kt-hero .kt-c{border-color:#ffc23d;box-shadow:0 0 0 2px rgba(255,194,61,.35),0 0 22px rgba(255,194,61,.35),0 4px 0 rgba(0,0,0,.35);background:radial-gradient(90% 70% at 50% 35%,#5b4a9c,#16123a)}
+.kt.sel .kt-c{border-color:#fff;box-shadow:0 0 0 3px #fff,0 0 20px rgba(255,255,255,.5)}
+.kgrid.swap .kt:not(.kt-hero) .kt-c{animation:kWig .35s ease-in-out infinite alternate}
+.kgrid.swap .kt-w:nth-child(even) .kt-c{animation-delay:-.17s}
+@keyframes kWig{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.ks{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:14px;border:1px dashed rgba(255,255,255,.14);background:rgba(0,0,0,.18);color:var(--ink);cursor:pointer;font:inherit;align-self:stretch;margin-bottom:26px}
+.ks-i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#0e1534;overflow:hidden}
+.ks-i img{width:100%;height:100%;object-fit:cover}
+.ks-i em{font-style:normal;font-size:30px;color:#ffd166}
+.ks b{font:400 13px/1.15 var(--disp)}
+.ks small{font-size:11px;color:var(--mut)}
+.kpop{position:absolute;z-index:6;left:50%;top:calc(100% - 4px);transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:#0e1534;border:1px solid rgba(255,255,255,.15);box-shadow:0 12px 28px rgba(0,0,0,.55);min-width:110px;animation:kPop .14s ease-out}
+.kpop .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.kt-w.pop .kt{transform:scale(1.05)}
+@keyframes kPop{from{opacity:0;transform:translate(-50%,-6px)}}
+.khint{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px;padding:8px 10px;border-radius:12px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);font-size:13.5px}
+.khint .btn{min-height:34px;padding:4px 12px;font-size:13px}
+.kstat{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 10px;font-size:14px;color:var(--mut)}
+.kstat b{font:400 17px var(--disp);color:#ffd166;margin-left:4px}
+.kstat .bad{color:#ff8aa8}
+.kfoot{display:flex;gap:8px}
+.kfoot input{flex:1;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0e1534;color:var(--ink);font:inherit}
+.kfoot .btn{min-height:42px;font-size:13.5px;white-space:nowrap}
+@media (max-width:900px){
+ .k16{grid-template-columns:1fr}
+ .k16>.kpan:first-child{position:static}
+ .kcg{grid-template-columns:repeat(4,1fr);gap:8px}
+ .kcg .kt-lv{font-size:11px}.kcg .kt-e{min-width:22px;height:22px;font-size:11px}.kcg .kt-p{height:17px}.kcg .kt-p>b{line-height:17px;font-size:10.5px}
+ .kfoot{flex-direction:column}
+}
+@media (max-width:380px){.kslots button{width:28px;height:28px;font-size:13px}.kbar>b{font-size:17px}}
+@media (max-width:520px){.kpan>.kbar:first-child{flex-direction:column;align-items:stretch;gap:8px}.kpan>.kbar:first-child .kslots{justify-content:space-between;flex-wrap:nowrap}.kslots button{flex:1;max-width:40px}}
+/* coleção (aba Coleção) no mesmo estilo de cartas compactas */
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important;gap:10px!important}
+.ci{border-radius:16px!important;padding:6px!important;background:#141c44!important;box-shadow:0 4px 0 rgba(0,0,0,.3)!important}
+.ci .rtag{display:none}
+.ci b{font-size:12.5px!important;line-height:1.15!important}
+@media (max-width:520px){.cgrid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.ci b{font-size:11.5px!important}}
+.ci-img{aspect-ratio:1!important;background:radial-gradient(80% 70% at 50% 40%,#2a3a80,#0d1433)!important}
+.ci-img img{width:100%;height:100%;object-fit:cover}
+.ci-lv{top:4px!important;left:4px!important;font-size:11px!important;padding:3px 5px!important}
+.ci-use{top:4px!important;right:4px!important;font-size:9.5px!important;padding:3px 5px!important}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -1476,7 +1568,7 @@ button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none
 <div id="boot" aria-hidden="true"><div class="bt-art"></div><div class="bt-in"><div class="bt-mark"><svg viewBox="0 0 64 64"><path d="M32 4 58 19v26L32 60 6 45V19z"/><path d="M32 16 46 24v16L32 48 18 40V24z"/></svg></div><div class="bt-t">Duelo <b>Holográfico</b></div><div class="bt-bar"><i id="btBar"></i></div><div class="bt-s" id="btS">Iniciando…</div><div class="bt-tip" id="btTip"></div></div></div>
 <header id="tbar">
   <button class="tb-prof" data-a="prof" title="Seu perfil"><span class="lvring" id="tbRing"><i class="avt" id="tbAv">D</i><em id="tbLv">1</em></span><span class="tb-pi"><b id="tbNick">Duelista</b><u><i id="tbXp"></i></u></span></button>
-  <div class="tb-chip pw" title="Poder do seu deck: soma do nível das 5 criaturas. É usado para encontrar oponentes parecidos."><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b id="tbPw">500</b><span>Poder</span></div>
+  <div class="tb-chip pw" title="Poder do seu deck: soma do nível das 6 criaturas. É usado para encontrar oponentes parecidos."><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b id="tbPw">600</b><span>Poder</span></div>
   <button class="tb-chip boxbtn" data-a="boxes" title="Caixas para abrir"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 5h20v4H2zM12 5v15"/></svg><b data-boxn hidden>0</b><span>Caixas</span></button>
   <div class="grow"></div>
   <button class="tb-ic tb-fr" data-a="online" title="Amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.9-.2 5 1.4 5.6 4.6"/></svg><em id="tbOn">0</em></button>
@@ -1493,9 +1585,9 @@ button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none
   <div class="lbg"><i class="ray"></i><i class="ray r2"></i><i class="floor"></i><div class="lb-sp" id="lbSp"></div></div>
   <div class="lb">
     <div class="lb-side l">
-      <button class="sbtn" data-a="col"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="9" rx="1.5"/><rect x="14" y="4" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg></i><b>Coleção</b></button>
       <button class="sbtn boxbtn" data-a="boxes"><i><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 5h20v4H2zM12 5v15"/></svg></i><b>Caixas</b><em data-boxn hidden>0</em><span class="free">Grátis</span></button>
-      <button class="sbtn" data-a="hero"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c.8-4.4 3.9-7 8-7s7.2 2.6 8 7"/></svg></i><b>Duelista</b></button>
+      <button class="sbtn twbtn" data-a="tower"><i><svg viewBox="0 0 24 24"><path d="M7 21V9l-2-2V3h3v2h2V3h4v2h2V3h3v4l-2 2v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></i><b>Torre</b></button>
+      <button class="sbtn" data-a="online"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.9-.2 5 1.4 5.6 4.6"/></svg></i><b>Amigos</b><em class="g" id="mOnl" hidden>0</em></button>
     </div>
     <div class="lb-mid">
       <div class="lb-logo">Duelo <b>Holográfico</b></div>
@@ -1548,7 +1640,7 @@ button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none
 <section id="s-build" class="screen" hidden>
   <div class="wrap">
     <div class="bhead">
-      <h2>Construtor de deck</h2>
+      <button class="btn" data-a="dkback">← Voltar ao deck</button><h2>Construtor de deck</h2>
       <select id="bPreset" aria-label="Carregar deck pronto"></select>
       <button class="btn" data-a="optim">Otimizar ataques e locais</button>
       <button class="btn" data-a="col">Coleção</button>
@@ -1596,7 +1688,7 @@ button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none
         <button class="btn pri big" data-a="start" style="width:100%;margin-top:8px">Iniciar duelo</button>
       </div>
       <div class="pan">
-        <div class="row" style="margin-bottom:6px"><h3 style="margin:0" class="grow">Formação: 3 na frente, 2 atrás</h3><button class="btn" data-a="suggest">Sugerir formação</button></div>
+        <div class="row" style="margin-bottom:6px"><h3 style="margin:0" class="grow">Formação em triângulo</h3><button class="btn" data-a="suggest">Sugerir formação</button></div>
         <p class="mut" style="margin:0 0 6px;font-size:14px">Toque em duas criaturas para trocá-las de posição. Toque em dois equipamentos para trocá-los entre criaturas. Equipamentos ficam virados para baixo até o primeiro duelo.</p>
         <div class="tri" id="sTri"></div>
       </div>
@@ -1637,7 +1729,7 @@ button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none
   <div class="box">
     <h2>Como jogar</h2>
     <h3>Objetivo</h3>
-    <p>Derrote as cinco criaturas do rival. Cada lado começa com cinco criaturas em formação: três na linha de frente e duas na retaguarda. O seu duelista dá uma vantagem especial a todas elas.</p>
+    <p>Derrote as seis criaturas do rival. Cada lado começa com seis criaturas em formação triangular: três na frente, duas no meio e uma na retaguarda. O seu duelista dá uma vantagem especial a todas elas.</p>
     <h3>Duelista e armamento</h3>
     <p>Antes da partida você escolhe um duelista humano e um armamento. Ao entrar na arena, o duelista se transforma na criatura que vai lutar e leva o armamento junto. O armamento dá um bônus a todas as suas criaturas (atributo, energia ou defesa).</p>
     <h3>Seu turno</h3>
@@ -1661,7 +1753,7 @@ button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none
     <h3>Transformações</h3>
     <p>Cada criatura tem uma transformação própria: raízes, enxames, portais de fogo, tornados, gêiseres, raios e mais. Teste a sua na tela do duelista.</p>
     <h3>Deck</h3>
-    <p>1 duelista (com a vantagem dele), 5 criaturas, 5 equipamentos (o 1º vai na 1ª criatura e assim por diante), 6 magias, 20 ataques (até 30 pontos de construção, máximo 2 cópias) e 10 locais.</p>
+    <p>1 duelista (com a vantagem dele), 6 criaturas, 6 equipamentos (o 1º vai na 1ª criatura e assim por diante), 6 magias, 20 ataques (até 30 pontos de construção, máximo 2 cópias) e 10 locais.</p>
     <h3>Créditos dos modelos 3D</h3>
     <p>Modelos gratuitos com licença CC0 (domínio público): duelistas, esqueletos, armamentos, masmorra e cemitério da coleção <b>KayKit</b>, de Kay Lousberg; criaturas e natureza de <b>Quaternius</b>. As arenas são sorteadas a cada duelo.</p>
     <h3>Créditos de áudio (CC0, OpenGameArt)</h3>
@@ -1696,8 +1788,8 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=15,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
-const LIM={cri:5,eq:5,mug:6,atq:20,loc:10},BPMAX=30;
+const DH_VER=16,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
 ['c1','Tharin, Sentinela do Musgo','vale',45,70,55,60,40,['terra'],1,{k:'armor',v:3,n:'Casca de Carvalho'}],
@@ -2674,7 +2766,7 @@ function renderMenu(){
  const p=validate(S.deck);
  $('#mDeck').innerHTML=`Seu deck: <b>${esc(S.deck.name)}</b> · ${p.length?'incompleto, abra o construtor':'pronto para batalha'} · biblioteca com ${ALL.length} cartas únicas`;
 }
-function renderBuilder(){
+function renderBuilder(){if(dk16Render())return;
  const d=S.deck,t=S.tab,bp=bpOf(d);
  const lib=ALL.filter(c=>c.t===t&&(S.filt==='all'||!(t==='cri'||t==='mug')||c.tr===S.filt));
  $('#bPreset').innerHTML=`<option value="">Carregar deck pronto…</option>`+Object.entries(PRE).map(([k,p])=>`<option value="${k}">${p.n}</option>`).join('');
@@ -2706,7 +2798,7 @@ function renderSetup(){
  $('#sVal').innerHTML=`<div class="val ${p.length?'bad':'good'}">Deck <b>${esc(S.deck.name)}</b>: ${p.length?p.join(' · '):'válido.'}</div><div class="heroline">Duelista: <b>${esc((AVS.find(a=>a.id===S.hero.av)||AVS[0]).n)}</b> com <b>${esc((WP[S.hero.wp]||WEAP[0]).n)}</b>${dpTxt(S.hero.av)}</div><div class="sdk">${dkBarHTML(true).replace('<div class="dkbar sm">','<div class="dkbar sm"><span class="dkl">Trocar de deck</span>')}</div>`;
  $('[data-a="start"]').disabled=!!p.length;
  const slot=i=>{const c=CARD[S.form[i]],g=CARD[S.gform[i]];return `<div class="slot">${cardHTML(c,{cls:UI.fsel&&UI.fsel.k==='c'&&UI.fsel.i===i?'pick':''}).replace('class="card','data-a="fslot" data-v="'+i+'" class="card')}<button class="gchip ${UI.fsel&&UI.fsel.k==='g'&&UI.fsel.i===i?'pick':''}" data-a="gslot" data-v="${i}" title="${esc(g.n)}: ${eqTxt(g.fx)}">${CTH[g.id]?`<img src="${CTH[g.id]}" alt="">`:''}${esc(g.n)}</button></div>`};
- $('#sTri').innerHTML=`<div class="rowlbl">Linha de frente</div><div class="trow">${slot(0)}${slot(1)}${slot(2)}</div><div class="rowlbl">Retaguarda</div><div class="trow">${slot(3)}${slot(4)}</div>`;
+ $('#sTri').innerHTML=`<div class="rowlbl">Linha de frente</div><div class="trow">${slot(0)}${slot(1)}${slot(2)}</div><div class="rowlbl">Meio</div><div class="trow">${slot(3)}${slot(4)}</div><div class="rowlbl">Retaguarda</div><div class="trow">${slot(5)}</div>`;
 }
 
 /* ================= board geometry ================= */
@@ -3941,7 +4033,7 @@ function lvProg(id){const l=cardLvOf(id),n=copiesOf(id);if(l>=LVMAX)return {l,ma
 const colLvs=cids=>Object.fromEntries(cids.map(id=>[id,cardLvOf(id)]));
 function aiLvs(cids){const m=S.deck?Math.round(S.deck.cri.reduce((t,id)=>t+cardLvOf(id),0)/Math.max(1,S.deck.cri.length)):1;return Object.fromEntries(cids.map(id=>[id,m]))}
 const crPow=id=>100+25*(cardLvOf(id)-1);
-function deckPower(d){d=d||S.deck;return d?d.cri.reduce((t,id)=>t+crPow(id),0):500}
+function deckPower(d){d=d||S.deck;return d?d.cri.reduce((t,id)=>t+crPow(id),0):600}
 const rarTag=(id,cls='')=>RTY[id]?`<i class="rtag r-${RTY[id]} ${cls}">${RAR[RTY[id]].n}</i>`:'';
 /* deck inicial montado só com cartas obtidas */
 function starterDeck(){
@@ -3952,6 +4044,7 @@ function starterDeck(){
 function colEnsure(){
  let fix=false;
  if(!S.deck){S.deck=starterDeck();saveDeck();fix=true}else if(S.deck.cri.some(id=>!ownedCard(id))||S.deck.eq.some(id=>!ownedCard(id))){dkOwnFix(S.deck);if(validate(S.deck).length&&S.deck.cri.length<LIM.cri){const nm=S.deck.name;S.deck=starterDeck();S.deck.name=nm}saveDeck();fix=true}
+ if(S.deck&&dkFill(S.deck)){saveDeck();fix=true}
  if(!ownedCard(S.hero.av))S.hero.av='rafa';if(!ownedCard(S.hero.wp))S.hero.wp='w1';
  return fix;
 }
@@ -4031,7 +4124,7 @@ function inspectHTML(id){
  }else if(w){
   body=head(w.n,'Arma do duelista')+`<h3>Efeito</h3><div class="abx"><p><b>${w.d}.</b></p><p class="mut">A arma acompanha o duelista na transformação e vale para todas as criaturas do deck durante a partida inteira.</p></div><p class="mut sm">A raridade indica só o quão difícil é conseguir a arma nas caixas; todas as armas foram equilibradas para valer o mesmo em partidas.</p>`;
  }else if(a){
-  body=head(a.n,`Duelista · ${a.cls}`)+`<div class="abx"><p>${esc(a.d)}</p><p class="mut">O duelista é o seu personagem na arena: é ele quem se transforma em cada criatura. Cada duelista tem uma vantagem própria, que vale para as 5 criaturas do deck durante a partida inteira:</p>${dpTxt(a.id)}</div>`;
+  body=head(a.n,`Duelista · ${a.cls}`)+`<div class="abx"><p>${esc(a.d)}</p><p class="mut">O duelista é o seu personagem na arena: é ele quem se transforma em cada criatura. Cada duelista tem uma vantagem própria, que vale para as 6 criaturas do deck durante a partida inteira:</p>${dpTxt(a.id)}</div>`;
  }
  const acts=[];
  if(c&&S.screen==='build'&&own){const t=c.t,n=cnt(S.deck[t],id);acts.push(`<button class="btn" data-a="rm" data-v="${id}" ${n?'':'disabled'}>Remover do deck</button><button class="btn pri" data-a="add" data-v="${id}" ${n||S.deck[t].length>=LIM[t]?'disabled':''}>Colocar no deck</button>`)}
@@ -4330,7 +4423,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 5 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -5122,7 +5215,7 @@ function dkInit(){
  if(validate(base).length){base.atq=optAttacks(base.cri);base.loc=optLocs(base.cri)}
  if(!base.av){base.av=AVS.some(a=>a.id===h0.av)?h0.av:'rafa';base.wp=WP[h0.wp]?h0.wp:'w1'}
  L=L||[];
- for(let i=0;i<DKN;i++){let d=L[i];if(!d){d=JSON.parse(JSON.stringify(base));d.name=i?`Deck ${i+1}`:(base.name||'Deck 1')}if(!d.av){d.av=base.av;d.wp=base.wp}L[i]=d}
+ for(let i=0;i<DKN;i++){let d=L[i];if(!d){d=JSON.parse(JSON.stringify(base));d.name=i?`Deck ${i+1}`:(base.name||'Deck 1')}if(!d.av){d.av=base.av;d.wp=base.wp}dkFill(d);L[i]=d}
  DK.list=L.slice(0,DKN);DK.act=Math.min(DKN-1,Math.max(0,act));S.deck=DK.list[DK.act];S.hero={av:S.deck.av,wp:S.deck.wp};
 }
 function dkSave(){
@@ -5147,7 +5240,7 @@ function dkHeroHTML(){
 }
 function dkHeroPick(){
  const d=S.deck;
- openModal(`<div class="box dkp"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Duelista do deck ${DK.act+1}</h2><p class="mut">Cada deck tem 1 duelista. A vantagem dele vale para as 5 criaturas durante a partida inteira. Duelistas novos vêm das caixas.</p>
+ openModal(`<div class="box dkp"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Duelista do deck ${DK.act+1}</h2><p class="mut">Cada deck tem 1 duelista. A vantagem dele vale para as 6 criaturas durante a partida inteira. Duelistas novos vêm das caixas.</p>
  <div class="dkp-l">${AVS.map(a=>{const own=ownedCard(a.id);return `<button class="dkp-i r-${RTY[a.id]||'c'} ${a.id===d.av?'on':''} ${own?'':'lock'}" data-a="dkav" data-v="${a.id}" ${own?'':'aria-disabled="true"'}><div class="dkp-img">${thumb(a.id)}${own?'':'<em>Bloqueado<br><small>vem das caixas</small></em>'}</div><div><b>${esc(a.n)} ${rarTag(a.id)}</b><small>${esc(a.cls)}</small>${dpTxt(a.id)}</div></button>`}).join('')}</div>
  <h3>Arma</h3><div class="dkp-w">${WEAP.map(w=>{const own=ownedCard(w.id);return `<button class="dkp-wi ${w.id===d.wp?'on':''} ${own?'':'lock'}" data-a="dkwp" data-v="${w.id}"><i>${CTH[w.id]?`<img src="${CTH[w.id]}" alt="">`:''}</i><b>${esc(w.n)}</b><small>${own?esc(w.d):'Bloqueada'}</small></button>`}).join('')}</div>
  <div class="row"><button class="btn pri" data-a="close">Pronto</button></div></div>`);
@@ -5247,6 +5340,83 @@ function vsHTML(me,foe){
 }
 window.DH_ART_API=()=>({mkHuman,attachWeapon,mkMonster,need,AVS,WEAP,MON_MDL,HERO_MDL,CARD,gReady,DPK,bxModel:typeof bxModel!=="undefined"?bxModel:null});
 
+/* ================= v16: tela de deck em grade (3 criaturas, duelista no centro, 3 criaturas) + coleção embaixo ================= */
+const DKU={adv:false,pop:null,swap:null,rep:null};
+/* completa decks antigos (de 5) com criaturas e equipamentos que o jogador já tem */
+function dkFill(d){
+ if(!d||!d.cri||!d.eq)return 0;let ch=0;
+ for(const t of ['cri','eq']){const pool=ALL.filter(c=>c.t===t&&ownedCard(c.id)&&!d[t].includes(c.id)).sort((a,b)=>cardLvOf(b.id)-cardLvOf(a.id)).map(c=>c.id);
+  while(d[t].length<LIM[t]&&pool.length){d[t].push(pool.shift());ch++}}
+ if(ch){d.atq=optAttacks(d.cri);d.loc=optLocs(d.cri)}
+ return ch;
+}
+const avgE=d=>Math.round(d.cri.reduce((t,id)=>t+CARD[id].e,0)/Math.max(1,d.cri.length));
+function dkTile(id,o={}){
+ const c=CARD[id],own=ownedCard(id),r=RTY[id]||'c',P=own?lvProg(id):null,tc=TR[c.tr]?TR[c.tr].c:'#4ff0ff';
+ const pop=DKU.pop&&DKU.pop.id===id&&DKU.pop.w===o.w;
+ return `<div class="kt-w ${pop?'pop':''}"><button class="kt r-${r} ${own?'':'lk'} ${o.cls||''}" style="--tc:${tc}" data-a="${o.a}" data-v="${id}" ${o.i!=null?`data-i="${o.i}"`:''} aria-label="${esc(c.n)}">
+  <span class="kt-c">${thumb(id)}<i class="kt-e" title="Energia">${c.e}</i>${o.inDeck?'<i class="kt-in">No deck</i>':''}<i class="kt-lv">${own?'Nível '+P.l:'Bloqueada'}</i></span>
+  <span class="kt-p">${own?`<i style="width:${P.max?100:Math.min(100,P.cur/Math.max(1,P.need)*100)}%"></i><b>${P.max?'Máx':P.cur+'/'+P.need}</b>`:'<b>vem das caixas</b>'}</span>
+ </button>${pop?`<div class="kpop">${o.w==='d'?`<button class="btn" data-a="kinfo" data-v="${id}">Info</button><button class="btn pri" data-a="ktroca" data-i="${o.i}">Trocar</button>`:own&&!o.inDeck?`<button class="btn pri" data-a="kuse" data-v="${id}">Usar</button><button class="btn" data-a="kinfo" data-v="${id}">Info</button>`:`<button class="btn" data-a="kinfo" data-v="${id}">Info</button>`}</div>`:''}</div>`;
+}
+function dkMid(){
+ const d=S.deck,a=AVS.find(x=>x.id===d.av)||AVS[0],w=WP[d.wp]||WEAP[0],P=DPK[a.id];
+ return `<button class="ks ks-w" data-a="dkhero" aria-label="Arma: ${esc(w.n)}"><span class="ks-i">${CTH[w.id]?`<img src="${CTH[w.id]}" alt="">`:''}</span><b>${esc(w.n)}</b><small>Arma</small></button>
+ <button class="kt kt-hero r-${RTY[a.id]||'c'}" data-a="dkhero" aria-label="Duelista: ${esc(a.n)}"><span class="kt-c">${thumb(a.id)}<i class="kt-tag">Duelista</i><i class="kt-lv">${esc(a.n)}</i></span><span class="kt-p kt-ph"><b>Trocar</b></span></button>
+ <button class="ks ks-p" data-a="dkperk" aria-label="Vantagem: ${P?esc(P.n):''}"><span class="ks-i"><em>${P?P.ic:'★'}</em></span><b>${P?esc(P.n):'Vantagem'}</b><small>Vantagem</small></button>`;
+}
+function dk16Render(){
+ const sec=$('#s-build');if(!sec)return false;sec.classList.toggle('adv',!!DKU.adv);if(DKU.adv)return false;
+ let box=$('#dk16');if(!box){box=document.createElement('div');box.id='dk16';sec.querySelector('.wrap').prepend(box)}
+ const d=S.deck,p=validate(d),inD=new Set(d.cri);
+ const own=CRI.filter(c=>ownedCard(c.id)),lock=CRI.filter(c=>!ownedCard(c.id));
+ const sortL=a=>a.sort((x,y)=>(cardLvOf(y.id)-cardLvOf(x.id))||(CARD[x.id].e-CARD[y.id].e));
+ const coll=[...sortL(own.filter(c=>!inD.has(c.id))),...sortL(own.filter(c=>inD.has(c.id)))];
+ const hint=DKU.swap?`<div class="khint"><span>Toque na carta do deck que vai sair para entrar <b>${esc(CARD[DKU.swap].n.split(',')[0])}</b></span><button class="btn" data-a="kcancel">Cancelar</button></div>`:DKU.rep!=null?`<div class="khint"><span>Escolha na coleção a criatura que vai entrar no lugar de <b>${esc(CARD[d.cri[DKU.rep]].n.split(',')[0])}</b></span><button class="btn" data-a="kcancel">Cancelar</button></div>`:'';
+ box.innerHTML=`<div class="k16">
+ <div class="kpan">
+  <div class="kbar"><b>Deck de batalha</b><div class="kslots" role="tablist">${DK.list.map((x,i)=>`<button class="${i===DK.act?'on':''} ${validate(x).length?'bad':''}" role="tab" aria-selected="${i===DK.act}" data-a="dk" data-v="${i}" title="${esc(x.name)}">${i+1}</button>`).join('')}</div></div>
+  ${hint}
+  <div class="kgrid ${DKU.swap?'swap':''}">
+   ${d.cri.slice(0,3).map((id,i)=>dkTile(id,{a:'kd',i,w:'d',cls:DKU.rep===i?'sel':''})).join('')}
+   ${dkMid()}
+   ${d.cri.slice(3,6).map((id,k)=>dkTile(id,{a:'kd',i:k+3,w:'d',cls:DKU.rep===k+3?'sel':''})).join('')}
+  </div>
+  <div class="kstat"><span>Poder do deck <b>${deckPower(d)}</b></span><span>Energia média <b>${avgE(d)}</b></span>${p.length?`<span class="bad">${esc(p[0])}</span>`:''}</div>
+  <div class="kfoot"><input id="dkName" maxlength="24" value="${esc(d.name)}" aria-label="Nome do deck" autocomplete="off"><button class="btn" data-a="dkadv">Magias, ataques e locais</button></div>
+ </div>
+ <div class="kpan kcol">
+  <div class="kbar"><b>Coleção</b><span>Encontradas: ${own.length}/${CRI.length}</span></div>
+  <div class="kcg">${coll.map(c=>dkTile(c.id,{a:'kc',w:'c',inDeck:inD.has(c.id)})).join('')}</div>
+  ${lock.length?`<div class="kbar sub"><b>Ainda não encontradas</b><span>${lock.length}</span></div><div class="kcg">${lock.map(c=>dkTile(c.id,{a:'kc',w:'c'})).join('')}</div>`:''}
+ </div></div>`;
+ return true;
+}
+function dkReplace(i,id){
+ const d=S.deck;if(i==null||i<0||i>=d.cri.length||!ownedCard(id)||d.cri.includes(id))return;
+ const old=d.cri[i];d.cri[i]=id;d.atq=optAttacks(d.cri);d.loc=optLocs(d.cri);
+ DKU.swap=null;DKU.rep=null;DKU.pop=null;saveDeck();syncForm();sfx('flip');
+ toast(`${CARD[id].n.split(',')[0]} entrou no lugar de ${CARD[old].n.split(',')[0]}. Ataques e locais ajustados.`);render();
+}
+document.addEventListener('click',e=>{
+ if(S.screen!=='build'||DKU.adv)return;
+ const b=e.target.closest('[data-a]');
+ if(!b){if(DKU.pop&&!e.target.closest('.kpop')){DKU.pop=null;render()}return}
+ const a=b.dataset.a,v=b.dataset.v,i=b.dataset.i!=null?+b.dataset.i:null;
+ const H={
+  kd:()=>{if(DKU.swap){dkReplace(i,DKU.swap);return}DKU.rep=null;DKU.pop=DKU.pop&&DKU.pop.id===v&&DKU.pop.w==='d'?null:{id:v,w:'d'};sfx('click');render()},
+  kc:()=>{if(DKU.rep!=null&&ownedCard(v)&&!S.deck.cri.includes(v)){dkReplace(DKU.rep,v);return}DKU.pop=DKU.pop&&DKU.pop.id===v&&DKU.pop.w==='c'?null:{id:v,w:'c'};sfx('click');render()},
+  kuse:()=>{DKU.swap=v;DKU.pop=null;DKU.rep=null;sfx('scan');render();const g=$('.kgrid');g&&g.scrollIntoView({behavior:'smooth',block:'center'})},
+  ktroca:()=>{DKU.rep=i;DKU.pop=null;DKU.swap=null;sfx('scan');render();const g=$('.kcol');g&&g.scrollIntoView({behavior:'smooth',block:'start'})},
+  kinfo:()=>{DKU.pop=null;render();inspect(v)},
+  kcancel:()=>{DKU.swap=null;DKU.rep=null;DKU.pop=null;render()},
+  dkperk:()=>{const P=DPK[S.deck.av];if(P)openModal(`<div class="box"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>${P.ic} ${esc(P.n)}</h2><p>${esc(P.d)}</p><p class="mut">Vantagem do duelista ${esc(itemName(S.deck.av))}. Vale para as 6 criaturas do deck durante a partida inteira. Troque de duelista para ter outra vantagem.</p><div class="row"><button class="btn pri" data-a="dkhero">Trocar duelista</button></div></div>`);sfx('click')},
+  dkadv:()=>{DKU.adv=true;DKU.pop=null;S.tab='mug';sfx('click');render();window.scrollTo(0,0)},
+ };
+ if(H[a]){e.preventDefault();e.stopImmediatePropagation();H[a]()}
+},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="dkback"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();DKU.adv=false;S.tab='cri';sfx('click');render();window.scrollTo(0,0)},true);
+
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
 const cineOn=()=>!window.DH_AUTOPLAY&&!RM;
@@ -5260,7 +5430,7 @@ async function cineIntro(){
  if(!cineOn()||!S.g)return;
  const g=S.g,pa=heroOf('p'),ra=heroOf('a'),L=cineLayer();newSkip();
  L.className='on intro';
- L.innerHTML=`<div class="cn-skip">Toque para pular</div><div class="cn-box"><div class="cn-tag">Duelo Holográfico · ${esc(DIFF[g.diff].n)}</div><div class="cn-vs"><div class="cn-side p"><small>Você</small><b>${esc(pa.n)}</b><span>${esc(pa.cls||'')} · ${esc(WP[g.p.w].n)}</span></div><div class="cn-x">VS</div><div class="cn-side a"><small>${esc(g.rivalName)}</small><b>${esc(ra.n)}</b><span>${esc(ra.cls||'')} · ${esc(WP[g.a.w].n)}</span></div></div><div class="cn-sub">Derrote as cinco criaturas do rival</div></div>`;
+ L.innerHTML=`<div class="cn-skip">Toque para pular</div><div class="cn-box"><div class="cn-tag">Duelo Holográfico · ${esc(DIFF[g.diff].n)}</div><div class="cn-vs"><div class="cn-side p"><small>Você</small><b>${esc(pa.n)}</b><span>${esc(pa.cls||'')} · ${esc(WP[g.p.w].n)}</span></div><div class="cn-x">VS</div><div class="cn-side a"><small>${esc(g.rivalName)}</small><b>${esc(ra.n)}</b><span>${esc(ra.cls||'')} · ${esc(WP[g.a.w].n)}</span></div></div><div class="cn-sub">Derrote as seis criaturas do rival</div></div>`;
  bars(true);sfx('riser');b3fly(3600);
  await cwait(900);if(S.g!==g)return cineClose(L);L.classList.add('s2');sfx('gong');
  await cwait(2400);b3fly(0);await cineClose(L);
@@ -5376,7 +5546,7 @@ async function msSwap(t){
 const TUT={on:false,i:0,el:null,tick:null,shown:-1,strikes:0,arenaSeen:false};
 const TSTEPS=[
  {id:'b0',ph:'b',t:'Bem-vindo ao tutorial! Você vai jogar uma partida de verdade contra a IA Iniciante, com dicas em cada etapa.',btn:'Começar'},
- {id:'b1',ph:'b',sel:'#gBoardWrap',t:'Este é o tabuleiro. Suas cinco criaturas (anel azul) começam embaixo, três na frente e duas atrás. As do rival (anel rosa) ficam em cima. Os duelistas assistem dos pedestais.',btn:'Próximo'},
+ {id:'b1',ph:'b',sel:'#gBoardWrap',t:'Este é o tabuleiro. Suas seis criaturas (anel azul) começam embaixo, em triângulo. As do rival (anel rosa) ficam em cima. Os duelistas assistem dos pedestais.',btn:'Próximo'},
  {id:'b2',ph:'b',sel:'#gLocP',t:'A cada turno um Local é revelado. Ele decide quem ataca primeiro nos duelos (a iniciativa) e aplica um efeito na arena.',btn:'Próximo'},
  {id:'b3',ph:'b',sel:'#gBoardWrap',t:'Toque em uma das suas criaturas para selecioná-la.',wait:()=>{const u=S.g&&S.g.sel&&unitById(S.g.sel);return u&&u.side==='p'}},
  {id:'b4',ph:'b',sel:'#gScanP',t:'O Scanner mostra a criatura selecionada: energia, Coragem, Poder, Sabedoria, Velocidade, elementos e habilidade. Embaixo aparecem os alvos ao alcance e a chance de vitória.',btn:'Próximo'},
@@ -5386,7 +5556,7 @@ const TSTEPS=[
  {id:'ae',ph:'a',sel:'#arHand',t:`Ciclo dos elementos: Água apaga Fogo, Fogo consome Ar, Ar desgasta Terra e Terra absorve Água. Cartas com o selo ▲ são super efetivas (×1,5); com ▼, resistidas (×0,6).${elWheel(220)}`,btn:'Próximo',need:()=>!!UI.wait},
  {id:'a2',ph:'a',sel:'#arHand',t:'Sua vez: escolha uma carta de ataque. O número embaixo de cada carta mostra o dano estimado contra o oponente.',need:()=>!!UI.wait,wait:()=>TUT.strikes>0},
  {id:'a3',ph:'a',sel:'#arMug',t:'Magias gastam contadores (●) da criatura e podem causar dano ou curar. Use quando fizer diferença. Continue atacando até alguém cair.',btn:'Entendi'},
- {id:'f',ph:'f',t:'Muito bem! Vença duelos até derrotar as cinco criaturas do rival. As regras completas ficam no botão Regras. Boa sorte!',btn:'Concluir'},
+ {id:'f',ph:'f',t:'Muito bem! Vença duelos até derrotar as seis criaturas do rival. As regras completas ficam no botão Regras. Boa sorte!',btn:'Concluir'},
 ];
 function tutStart(){
  if(validate(S.deck).length){S.deck=preset('equilibrado');saveDeck();syncForm()}
@@ -5461,7 +5631,7 @@ document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.clos
 }
 window.claude?.hot?.snapshot(()=>({S:JSON.parse(JSON.stringify(S))}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__DH={UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
+window.__DH={DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
 }
 </script>
 </body></html>
