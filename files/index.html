@@ -1442,6 +1442,33 @@ body.tb:not(.scr-game){padding-bottom:var(--tabh)}
 }
 .set-ver{margin-top:8px;font-size:12px;color:var(--mut);text-align:center}
 
+/* v15: sem seleção de texto, sem menu de copiar e sem o destaque azul ao tocar (campos de texto continuam normais) */
+html,body,*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,canvas,svg{-webkit-user-drag:none;user-drag:none}
+::selection{background:transparent}
+input::selection,textarea::selection{background:rgba(79,240,255,.35)}
+button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible){outline:none}
+/* v15: baú desenhado a partir do modelo 3D do jogo */
+.chest{--bc:#4fe0ff;--ci:url(art/bx-comum.webp);--co:url(art/bx-comum-a.webp);width:250px;height:230px;margin:6px auto 0;background:var(--ci) center 60%/contain no-repeat;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.chest.t-rara{--bc:#c46bff;--ci:url(art/bx-rara.webp);--co:url(art/bx-rara-a.webp)}
+.chest.t-lendaria{--bc:#ffb32e;--ci:url(art/bx-lendaria.webp);--co:url(art/bx-lendaria-a.webp)}
+.chest::after,.chest i{display:none}
+.chest::before{content:'';position:absolute;inset:-8% -14% -4%;left:-14%;right:-14%;bottom:-4%;height:auto;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--bc) 55%,transparent),color-mix(in srgb,var(--bc) 14%,transparent) 60%,transparent);box-shadow:none;border:0;animation:bxGlow 2.4s ease-in-out infinite}
+.chest:not(.dim){animation:bxFloat 2.6s ease-in-out infinite}
+.chest:not(.dim):hover{filter:brightness(1.08) drop-shadow(0 0 18px color-mix(in srgb,var(--bc) 60%,transparent))}
+.chest:not(.dim):active{transform:scale(.96)}
+.chest.shake{animation:shake .12s linear infinite}
+.chest.open{background-image:var(--co);animation:bxPop .45s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 34px var(--bc))}
+.chest.open::before{animation:none;opacity:1;inset:-30%;background:radial-gradient(closest-side,#fff 0,color-mix(in srgb,var(--bc) 80%,transparent) 30%,transparent)}
+@keyframes bxFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-7px) rotate(.6deg)}}
+@keyframes bxGlow{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes bxPop{0%{transform:scale(.9)}100%{transform:scale(1.08)}}
+.bx-free .chest{margin-top:2px}
+.pr-chest{width:72px;height:64px;margin:4px 0;border-radius:0;box-shadow:none;background:url(art/bx-comum.webp) center/contain no-repeat;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.pr-chest.t-rara{background-image:url(art/bx-rara.webp)}.pr-chest.t-lendaria{background-image:url(art/bx-lendaria.webp)}
+.pr-chest::before,.pr-chest::after{display:none}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -1669,7 +1696,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=14,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=15,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:5,eq:5,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -2101,17 +2128,78 @@ const gReady=n=>(n&&AS.r[n])||null;
 function need(names,ms=15000,onp){const L=[...new Set(names.filter(Boolean))];if(!HAS3||!L.length)return Promise.resolve();let d=0;return Promise.race([Promise.all(L.map(n=>glb(n).then(()=>{d++;onp&&onp(d,L.length)}))),new Promise(r=>setTimeout(r,ms))])}
 const CHAR_MDL=()=>[...Object.values(HERO_MDL),'weapons','gear',...Object.values(MON_MDL)];
 function preloadAll(){const q=[...CHAR_MDL(),...ENVS];let i=0;const nx=()=>{if(i<q.length)glb(q[i++]).then(nx)};for(let k=0;k<3;k++)nx()}
-const ANIM={idle:['Idle_Combat','Idle','Flying'],walk:['Walking_A','Walk','Flying'],atk:['1H_Melee_Attack_Chop','Bite_Front'],cast:['Spellcast_Shoot','Bite_Front'],hit:['Hit_A','HitRecieve'],die:['Death_A','Death'],win:['Cheer','Dance','Jump','Flying'],raise:['Spellcast_Raise','Jump','Bite_Front']};
+/* ================= v15: animações mais vivas (golpes variados + camada de movimento por cima do esqueleto) ================= */
+/* cada ação tem várias versões; o jogo sorteia uma diferente da última para não repetir */
+const ANIM={
+ idle:['Idle_Combat','Idle','Flying'],
+ walk:['Running_A','Walking_A','Walk','Flying'],
+ atk:['1H_Melee_Attack_Chop','1H_Melee_Attack_Slice_Diagonal','1H_Melee_Attack_Slice_Horizontal','1H_Melee_Attack_Stab','Bite_Front'],
+ cast:['Spellcast_Shoot','Bite_InPlace','Bite_Front'],
+ mugic:['Spellcast_Long','Spellcast_Raise','Yes','Bite_InPlace','Bite_Front'],
+ super:['2H_Melee_Attack_Spin','Jump','Bite_Front'],
+ hit:['Hit_A','Hit_B','Block_Hit','HitRecieve'],
+ die:['Death_A','Death'],
+ win:['Cheer','Taunt','Jump_Full_Short','Dance','Jump','Yes','Flying'],
+ raise:['Spellcast_Raise','Jump','Bite_Front'],
+ dodge:['Dodge_Backward','No','HitRecieve'],
+};
+/* ações que sorteiam entre as versões; as outras usam a primeira que o modelo tiver */
+const ANIM_RND=new Set(['atk','hit','win','mugic']);
+/* golpe certo para a arma na mão */
+const ANIM_WP={crossbow:['1H_Ranged_Shoot'],axe:['1H_Melee_Attack_Chop','1H_Melee_Attack_Slice_Diagonal','2H_Melee_Attack_Spin'],staff:['1H_Melee_Attack_Stab','Spellcast_Shoot','1H_Melee_Attack_Slice_Horizontal'],wand:['Spellcast_Shoot','1H_Melee_Attack_Stab'],shield:['1H_Melee_Attack_Stab','1H_Melee_Attack_Chop']};
+const ae=p=>p<0?0:p>1?1:p,eOut=p=>1-(1-p)*(1-p),eIn=p=>p*p,bump=p=>Math.sin(ae(p)*Math.PI);
+/* curvas de movimento extra (z = para a frente do modelo; tudo em fração da altura) */
+const ANIM_FX={
+ atk:p=>{const z=p<.22?-.07*eOut(p/.22):p<.42?-.07+.25*eOut((p-.22)/.2):.18*(1-eOut((p-.42)/.58));return {z,tx:z*.7,sy:1-.06*bump(p/.22)+.05*bump((p-.2)/.3)}},
+ super:p=>({y:.12*bump(p),ry:p<.85?eOut(p/.85)*Math.PI*2:0,sy:1+.06*bump(p*2)}),
+ cast:p=>({y:.05*bump(p),z:.04*bump(p),sy:1+.06*bump(p)}),
+ mugic:p=>({y:.09*bump(p),sy:1+.07*bump(p*1.5),tx:-.1*bump(p)}),
+ raise:p=>({y:.06*bump(p),sy:1+.05*bump(p)}),
+ hit:p=>{const d=Math.pow(1-ae(p),2)*Math.sin(Math.min(1,p*5)*Math.PI/2);return {z:-.13*d,tx:-.22*d,rz:.06*d*Math.sin(p*22),sy:1-.09*bump(p*3)}},
+ dodge:p=>({z:-.22*bump(p),y:.06*bump(p),tx:-.12*bump(p)}),
+ win:(p,o)=>{const h=Math.abs(Math.sin(p*Math.PI*(o.fly?2:1)))*(1-p*.25);return o.hop?{y:h*(o.fly?.22:.16),ry:o.fly?eOut(p)*Math.PI*2:0,sy:1+.08*h-.1*bump(p*8)*(p<.12?1:0)}:{sy:1+.03*bump(p)}},
+ die:(p,o)=>o.fly?{rz:.9*eIn(p),tx:.4*eIn(p)}:{},
+};
 function animCtl(root,clips){
  const mx=new THREE.AnimationMixer(root),by={};(clips||[]).forEach(c=>by[c.name]=c);
- const pick=k=>(ANIM[k]||[k]).map(n=>by[n]).find(Boolean)||null;
- let cur=null,base='idle',one=null,back=true;
- const play=(k,loop,fade)=>{const c=pick(k);if(!c)return null;const a=mx.clipAction(c);if(a===cur&&loop&&a.loop===THREE.LoopRepeat)return a;a.reset();a.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,Infinity);a.clampWhenFinished=!loop;a.timeScale=1;a.play();if(cur&&cur!==a)a.crossFadeFrom(cur,fade,false);cur=a;return a};
- mx.addEventListener('finished',e=>{if(e.action===one){one=null;if(back)play(base,true,.25)}});
- return {mx,has:k=>!!pick(k),
-  loop(k){base=k;one=null;play(k,true,.25)},
-  once(k,o={}){const a=play(k,false,.12);if(!a)return 0;a.timeScale=o.speed||1;one=a;back=o.back!==false;return a.getClip().duration/a.timeScale},
-  update(dt){mx.update(dt)}};
+ const fly=!!by.Flying&&!by.Idle,last={},fx=[];let wk=null;
+ const pick=k=>{
+  let L=(k==='atk'&&wk&&ANIM_WP[wk])||ANIM[k]||[k];
+  const av=L.map(n=>by[n]).filter(Boolean);if(!av.length){if(L!==ANIM[k]&&ANIM[k])return pick0(k);return null}
+  if(!ANIM_RND.has(k)&&!(k==='atk'&&wk))return av[0];
+  const opts=av.length>1?av.filter(c=>c!==last[k]):av;const c=opts[Math.random()*opts.length|0];last[k]=c;return c};
+ const pick0=k=>(ANIM[k]||[k]).map(n=>by[n]).find(Boolean)||null;
+ let cur=null,base='idle',one=null,back=true,t=0;const ph=Math.random()*6.3;
+ /* grupo extra entre o corpo e o modelo: recebe o movimento procedural sem brigar com o resto do jogo */
+ let jig=null,H=1;
+ const mkJig=()=>{if(jig||!root.parent)return;jig=new THREE.Group();const p=root.parent;p.add(jig);jig.add(root);
+  try{const b=new THREE.Box3().setFromObject(root);H=Math.max(.5,Math.min(4,b.max.y-b.min.y))}catch(e){H=1.8}};
+ mkJig();
+ const play=(k,loop,fade)=>{const c=pick(k);if(!c)return null;const a=mx.clipAction(c);if(a===cur&&loop&&a.loop===THREE.LoopRepeat)return a;
+  const first=!a.isRunning()&&!a.time;a.reset();a.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,Infinity);a.clampWhenFinished=!loop;a.timeScale=1;a.play();
+  if(loop&&first&&!cur)a.time=Math.random()*c.duration;
+  if(cur&&cur!==a)a.crossFadeFrom(cur,fade,false);cur=a;return a};
+ mx.addEventListener('finished',e=>{if(e.action===one){one=null;if(back)play(base,true,.3)}});
+ const ctl={mx,fly,has:k=>!!pick0(k),
+  get wk(){return wk},set wk(v){wk=v},
+  loop(k){base=k;one=null;for(let i=fx.length-1;i>=0;i--)if(fx[i].k==='die')fx.splice(i,1);play(k,true,.3)},
+  once(k,o={}){const a=play(k,false,.14);
+   const name=a&&a.getClip().name,hop=fly||/^(Yes|Dance|Taunt|Cheer)$/.test(name||'');
+   const sp=(o.speed||1)*(.94+Math.random()*.12);
+   const dur=a?a.getClip().duration/sp:.6;
+   const fk=name==='1H_Ranged_Shoot'?'cast':k;
+   if(ANIM_FX[fk]){for(let i=fx.length-1;i>=0;i--)if(fx[i].k===fk||fk==='hit'||fk==='die')fx.splice(i,1);fx.push({k:fk,t:0,d:Math.max(.25,fk==='hit'?Math.min(dur,.55):dur),hop})}
+   if(!a)return 0;a.timeScale=sp;one=a;back=o.back!==false;return dur},
+  update(dt){
+   mx.update(dt);t+=dt;if(!jig){mkJig();if(!jig)return}
+   let y=0,z=0,tx=0,ry=0,rz=0,sy=1;
+   /* respiração e balanço suaves (voadores balançam as asas e o corpo) */
+   if(fly){rz=Math.sin(t*1.7+ph)*.06;y=Math.sin(t*3.1+ph)*.02}else sy=1+Math.sin(t*2.3+ph)*.012;
+   for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;const p=f.t/f.d;if(p>=1&&f.k!=='die'){fx.splice(i,1);continue}
+    const r=ANIM_FX[f.k](Math.min(1,p),{fly,hop:f.hop})||{};y+=(r.y||0);z+=(r.z||0);tx+=(r.tx||0);ry+=(r.ry||0);rz+=(r.rz||0);sy*=(r.sy||1)}
+   const sx=1/Math.sqrt(sy);jig.position.set(0,y*H,z*H);jig.rotation.set(tx,ry,rz);jig.scale.set(sx,sy,sx)},
+ };
+ return ctl;
 }
 const D3=()=>new THREE.Object3D();
 function cloneMats(obj,planes,mats){const mm=new Map();obj.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;const cv=m=>{if(mm.has(m))return mm.get(m);const c=m.clone();c.clippingPlanes=planes||null;c.clipShadows=true;c.userData={glb:1,e0:c.emissive?c.emissive.getHex():0,ei0:c.emissiveIntensity??1};mm.set(m,c);mats.push(c);return c};o.material=Array.isArray(o.material)?o.material.map(cv):cv(o.material)})}
@@ -2145,7 +2233,7 @@ function attachWeapon(md,id,planes,isMon){
  const w=WP[id]||WEAP[0],wg=gReady('weapons'),src=wg&&wg.scene.getObjectByName(w.g);
  if(!md.glb||!src){const m=md.m||M3(planes).m;const o=buildWeapon(id,m,md.own||[]);if(isMon&&!md.glb)o.scale.setScalar(1.25);md.mount.add(o);md.weapon=o;return o}
  const o=src.clone(true);o.position.set(0,0,0);o.quaternion.identity();cloneMats(o,planes,md.mats);o.traverse(x=>{if(x.isMesh)x.castShadow=true});
- const tgt=(w.hand==='l'&&md.lmount)?md.lmount:md.mount;
+ const tgt=(w.hand==='l'&&md.lmount)?md.lmount:md.mount;if(md.ctl)md.ctl.wk=w.g;
  if(md.floatW){const b=new THREE.Box3().setFromObject(o),sz=b.getSize(V3()),s=.95*md.big/Math.max(.01,sz.x,sz.y,sz.z),c=b.getCenter(V3()).multiplyScalar(s);o.scale.multiplyScalar(s);o.position.sub(c)}
  tgt.add(o);md.weapon=o;return o;
 }
@@ -2295,7 +2383,7 @@ function a3hit(u){const st=A3.st;if(!st)return;const f=st.F[u.uid];if(!f)return;
 async function a3mugic(cur,opp,mg){
  const st=A3.st;if(!st)return;const f=st.F[cur.uid],o=st.F[opp.uid];if(!f||!o)return;const c=TR[mg.tr].c;
  const rm=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false}),ring=new THREE.Mesh(gg('ringT',()=>new THREE.TorusGeometry(.85,.045,8,40)),rm);ring.rotation.x=Math.PI/2;f.grp.add(ring);f.lock=true;
- if(f.mon.ctl)f.mon.ctl.once('cast',{speed:.9});
+ if(f.mon.ctl)f.mon.ctl.once('mugic',{speed:1.6});
  await tween(850,p=>{ring.position.y=p*2.3;ring.scale.setScalar(1+p*.8);rm.opacity=.9*(1-p);const s=Math.sin(p*Math.PI);f.mon.armW.rotation.x=-.35-s*2.5;f.mon.armO.rotation.x=-s*2.5;if(Math.random()<.7)st.parts.emit('mugic',chestW(f),3,.6)});
  f.grp.remove(ring);rm.dispose();f.lock=false;if(A3.st!==st)return;
  if(mg.fx.dmg){const a=chestW(f),b=chestW(o),bm=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}),beam=new THREE.Mesh(gg('beam',()=>{const q=new THREE.CylinderGeometry(.08,.08,1,10);q.rotateX(Math.PI/2);return q}),bm);beam.position.copy(a).lerp(b,.5);beam.scale.z=a.distanceTo(b);beam.lookAt(b);st.sc.add(beam);st.parts.emit('mugic',b,60,1.4);st.shake=.25;a3wave(b,c,1.2);if(o.mon.ctl&&!o.dead)o.mon.ctl.once('hit');await tween(480,p=>{bm.opacity=.95*(1-p);beam.scale.x=beam.scale.y=1+p*2.5});st.sc.remove(beam);bm.dispose()}
@@ -3418,7 +3506,7 @@ async function a3attack(u,t,used,r){
   await Promise.all(hits);
  }else{
   const x0=f.x,dx=(o.x-f.x)*.6;
-  if(md.ctl)md.ctl.once('atk',{speed:1.5});
+  if(md.ctl)md.ctl.once(pow>1.35?'super':'atk',{speed:pow>1.35?2.2:1.5});
   await tween(md.ctl?360:270,p=>{f.grp.position.x=x0+dx*p;md.armW.rotation.x=-.35-p*2.3},eio);
   const to=chestW(o),m=fxMat('#e8fdff',.95),sl=new THREE.Mesh(TG.arc(),m);sl.position.copy(to);sl.lookAt(st.cam.position);sl.rotateZ(rnd(-.8,.8));st.sc.add(sl);
   tween(320,p=>{sl.scale.setScalar(.6+p*1.6*pow);m.opacity=.95*(1-p)}).then(()=>{st.sc.remove(sl);m.dispose()});
@@ -4242,7 +4330,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 5 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 5 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -5157,7 +5245,7 @@ function vsHTML(me,foe){
   return `<div class="vs-s ${cls}"><div class="vs-glow"></div><img class="vs-d" src="${window.DH_SRC?window.DH_SRC('art/d_'+a.id+'.webp'):'art/d_'+a.id+'.webp'}" alt="${esc(a.n)}" onerror="this.style.display='none'"><div class="vs-c"><small>${cls==='me'?'Você':'Rival'}</small><b>${esc(clean(x.n)||'Rival')}</b><span>${esc(a.n)} · Nível ${x.lv|0||1} · Poder ${x.pw|0||'?'}</span>${P?`<i>${P.ic} ${esc(P.n)}</i>`:''}</div></div>`};
  return `<div class="vs-scr"><div class="vs-bg"></div><div class="vs-flash"></div>${side(me,'me')}${side(foe,'foe')}<div class="vs-mid"><b>VS</b></div><div class="vs-top"><span>Oponente encontrado!</span></div><div class="vs-bot">Preparando a arena…</div></div>`;
 }
-window.DH_ART_API=()=>({mkHuman,attachWeapon,mkMonster,need,AVS,WEAP,MON_MDL,HERO_MDL,CARD,gReady,DPK});
+window.DH_ART_API=()=>({mkHuman,attachWeapon,mkMonster,need,AVS,WEAP,MON_MDL,HERO_MDL,CARD,gReady,DPK,bxModel:typeof bxModel!=="undefined"?bxModel:null});
 
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
@@ -5358,7 +5446,10 @@ async function start(data){
  const saved=data&&data.S;
  if(saved&&saved.deck){Object.assign(S,saved);SPD=S.fast?.45:1;if(window.DH_AUTOPLAY)SPD=.002}
  if(S.g&&S.g.net){S.g=null;if(S.screen==='game')S.screen='online'}
- bootRun();profBar();updBoot();setTimeout(netInit,700);
+ bootRun();profBar();updBoot();
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target&&(e.target.tagName==='IMG'||e.target.tagName==='A'))e.preventDefault()});
+document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});setTimeout(netInit,700);
  dkInit();
  if(!S.hero||!WP[S.hero.wp]||!AVS.some(a=>a.id===S.hero.av))S.hero={av:'rafa',wp:'w1'};colEnsure();dkSave();
  syncForm();
