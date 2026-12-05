@@ -1758,6 +1758,30 @@ html:has(#s-game:not([hidden])),html:has(#s-game:not([hidden])) body{overflow:hi
  #s-game .locbox p{font-size:12.5px}
 }
 
+/* v19: arte própria em cada carta */
+.cart.k19{background:#060d12}
+.cart.k19 img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hc9.ka{isolation:isolate}.mugb.ka,.hrow.ka{isolation:isolate;position:relative;overflow:hidden}
+.hc9.ka::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,34,.30),rgba(8,12,34,.78) 48%,rgba(8,12,34,.93)),var(--ka) center 30%/cover no-repeat}
+.mugb.ka::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--pan2) 30%,rgba(10,16,36,.55) 75%,rgba(10,16,36,.25)),var(--ka) right 0 center/65% auto no-repeat}
+.hrow.ka::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--pan2) 38%,rgba(10,16,36,.6) 78%,rgba(10,16,36,.3)),var(--ka) right 0 center/55% auto no-repeat}
+/* abas das configurações: 6 abas cabem no celular */
+.set6 .stabs{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.set6 .stabs::-webkit-scrollbar{display:none}
+.set6 .stabs button{flex:0 0 auto;white-space:nowrap}
+@media (max-width:560px){.set6 .stabs button{padding:9px 10px;font-size:14px}}
+.set6 .sbody{max-height:min(58vh,560px);overflow-y:auto;overscroll-behavior:contain}
+.cred .lic{font-size:12px;color:var(--mut);margin:4px 0 0;line-height:1.5}
+.cred .lic code,.priv code{font:500 11.5px ui-monospace,Consolas,monospace;color:var(--ink);background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px;word-break:break-all}
+.cred li{grid-template-columns:minmax(0,1fr) auto auto}
+.cred li b small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.priv h4{margin:14px 0 6px;font:700 13px 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--cy)}
+.priv p,.priv li{font-size:13.5px;line-height:1.55;margin:0 0 6px}
+.priv ul{margin:0 0 6px;padding-left:18px}
+.priv .upd{font-size:12px;color:var(--mut)}
+.priv .danger{margin-top:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,90,110,.45);background:rgba(255,90,110,.08)}
+.priv .danger .btn{border-color:rgba(255,90,110,.7);color:#ffb3bf}
+
+.ins-img>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -1986,7 +2010,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=18,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=19,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -3166,8 +3190,8 @@ function renderGame(){
   $('#gScan').innerHTML=cardHTML(c,{u,loc:L})+wkLine(u)+gl+tg;if(UI.gtSel!==u.uid){UI.gtSel=u.uid;gtSet('scan')}
  }else $('#gScan').innerHTML=`<div class="empty">Toque numa criatura do tabuleiro para escanear atributos, equipamento e chance de vitória.</div>`;
  const sd=g.p;
- $('#gHand').innerHTML=sd.hand.map(id=>{const a=CARD[id];return `<button class="hrow" data-zoom="${id}"><span class="bp">${a.bp}</span><span><span class="nm">${esc(a.n)}</span><span class="ds">Base ${a.b} ${Object.entries(a.el||{}).map(([e,v])=>`${elIcon(e)}+${v}`).join(' ')}</span></span><span class="ds">${a.chk?ST[a.chk[0]].slice(0,3):a.chal?'Des.':''}</span></button>`}).join('')+`<div class="dcount">Deck ${sd.atk.length} · descarte ${sd.disc.length}. Usada nos duelos.</div>`;
- $('#gMug').innerHTML=g.p.mug.length?g.p.mug.map(id=>{const m=CARD[id];return `<button class="hrow mrow" data-zoom="${id}" style="--tc:${TR[m.tr].c}"><span class="bp" style="color:var(--mug)">${m.cost}</span><span><span class="nm">${esc(m.n)}</span><span class="ds">${TR[m.tr].n}</span></span><span></span></button>`}).join(''):'<div class="mut" style="font-size:14px">Todas as magias foram usadas.</div>';
+ $('#gHand').innerHTML=sd.hand.map(id=>{const a=CARD[id];return `<button class="hrow ka" data-zoom="${id}" style="--ka:url(${kSrc(id)})"><span class="bp">${a.bp}</span><span><span class="nm">${esc(a.n)}</span><span class="ds">Base ${a.b} ${Object.entries(a.el||{}).map(([e,v])=>`${elIcon(e)}+${v}`).join(' ')}</span></span><span class="ds">${a.chk?ST[a.chk[0]].slice(0,3):a.chal?'Des.':''}</span></button>`}).join('')+`<div class="dcount">Deck ${sd.atk.length} · descarte ${sd.disc.length}. Usada nos duelos.</div>`;
+ $('#gMug').innerHTML=g.p.mug.length?g.p.mug.map(id=>{const m=CARD[id];return `<button class="hrow mrow ka" data-zoom="${id}" style="--tc:${TR[m.tr].c};--ka:url(${kSrc(id)})"><span class="bp" style="color:var(--mug)">${m.cost}</span><span><span class="nm">${esc(m.n)}</span><span class="ds">${TR[m.tr].n}</span></span><span></span></button>`}).join(''):'<div class="mut" style="font-size:14px">Todas as magias foram usadas.</div>';
  $('#gLog').innerHTML=g.log.slice(0,40).map(l=>`<div class="${l.s}">${esc(l.t)}</div>`).join('');
 }
 function renderBoard(){
@@ -3213,7 +3237,7 @@ function renderArena(){
  $('#arSub').innerHTML=`Iniciativa por ${initName(loc)} · golpe ${g.combat?g.combat.strikes+1:1}${fatigue()?` · fadiga +${fatigue()}`:''}${muChip(p,a)}`;
  $('#arHandT').innerHTML=my?'<span class="yourturn">Sua vez<span class="yt-l">: escolha um ataque</span></span>':(turn===a.uid?'Vez do rival…':'Sua mão de ataque');
  $('#arHand').innerHTML=supHTML(p,a,loc,my)+handHTML(g,p,a,loc,my);const ctl=$('#arCtl');if(ctl)ctl.innerHTML=arCtlHTML(g,p,my);
- $('#arMug').innerHTML=g.p.mug.length?g.p.mug.map(id=>{const m=CARD[id],why=castWhy(p,id,loc),ok=my&&!why;return `<button class="mugb" data-a="mug" data-v="${id}" style="--tc:${TR[m.tr].c}" ${ok?'':'disabled'} title="${esc(why)}"><b>${esc(m.n)} · ${mugCost(id,loc)} ●</b><span>${mugTxt(m.fx)}${why?` ${why}.`:''}</span></button>`}).join('')+`<div class="dcount">Contadores de ${esc(CARD[p.cid].n)}: ${p.m}</div>`:'<div class="mut" style="font-size:14px">Sem magias restantes.</div>';
+ $('#arMug').innerHTML=g.p.mug.length?g.p.mug.map(id=>{const m=CARD[id],why=castWhy(p,id,loc),ok=my&&!why;return `<button class="mugb ka" data-a="mug" data-v="${id}" style="--tc:${TR[m.tr].c};--ka:url(${kSrc(id)})" ${ok?'':'disabled'} title="${esc(why)}"><b>${esc(m.n)} · ${mugCost(id,loc)} ●</b><span>${mugTxt(m.fx)}${why?` ${why}.`:''}</span></button>`}).join('')+`<div class="dcount">Contadores de ${esc(CARD[p.cid].n)}: ${p.m}</div>`:'<div class="mut" style="font-size:14px">Sem magias restantes.</div>';
 }
 function setMsg(big,small='',parts){const m=$('#arMsg');if(!m)return;m.innerHTML=`<span class="big">${big}</span>${small}${parts?`<div class="pts">${parts.map(([l,v])=>`<span class="${v<0?'neg':''}">${esc(l)} ${v>=0?'+':''}${v}</span>`).join('')}</div>`:''}`}
 function closeArena(){if(UI.ar)music(S.screen==='game'?'board':'menu');a3close();$('#arena').hidden=true;$('#arena').innerHTML='';document.body.style.overflow='';UI.ar=null;FX.p=[];if(S.screen==='game'&&B3.r){VIEWS.add(B3.view);kick()}}
@@ -3839,6 +3863,7 @@ async function cthMake(){
  cthState=2;if(Object.keys(CTH).length)render();
 }
 function artHTML(c){
+ if(typeof KART!=='undefined'&&KART.has(c.id))return `<div class="cart k19"><img src="${kSrc(c.id)}" alt="Arte de ${esc(c.n)}" decoding="async" draggable="false"></div>`;
  if((c.t==='cri'||c.t==='eq')&&CTH[c.id])return `<div class="cart a3d"><img src="${CTH[c.id]}" alt="Modelo 3D de ${esc(c.n)}" decoding="async"></div>`;
  return `<div class="cart"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><use href="#art-${c.id}"/></svg></div>`;
 }
@@ -3934,14 +3959,16 @@ function profPanel(){
 /* configurações */
 function settingsPanel(tab){
  tab=tab||'perfil';
- const T={perfil:'Perfil',audio:'Áudio',graf:'Gráficos',jogo:'Jogo',cred:'Créditos'};
+ const T={perfil:'Perfil',audio:'Áudio',graf:'Gráficos',jogo:'Jogo',cred:'Créditos',priv:'Privacidade'};
  let body='';
  if(tab==='perfil')body=`<label class="fld"><span>Apelido</span><input id="stNick" maxlength="18" value="${esc(PROF.nick)}" autocomplete="off"></label><div class="fld"><span>Cor do avatar</span><div class="cols">${AVC.map((c,i)=>`<button class="cdot ${PROF.col===i?'on':''}" style="--ac:${c}" data-a="stcol" data-v="${i}" aria-label="Cor ${i+1}"></button>`).join('')}</div></div><div class="fld"><span>Código de amigo</span><div class="fcode sm"><b>${PROF.code}</b><button class="btn" data-a="copycode">Copiar</button></div></div>`;
- if(tab==='audio')body=`<label class="fld"><span>Música</span><input type="range" min="0" max="100" value="${Math.round(VOL.m*100)}" data-vol="m"><b>${Math.round(VOL.m*100)}%</b></label><label class="fld"><span>Efeitos</span><input type="range" min="0" max="100" value="${Math.round(VOL.s*100)}" data-vol="s"><b>${Math.round(VOL.s*100)}%</b></label><div class="fld"><span>Som</span><button class="btn" data-a="mute">${S.muted?'Ativar som':'Silenciar tudo'}</button></div><p class="mut sm">Músicas e efeitos sonoros gratuitos (CC0) do OpenGameArt e Kenney.</p>`;
+ if(tab==='audio')body=`<label class="fld"><span>Música</span><input type="range" min="0" max="100" value="${Math.round(VOL.m*100)}" data-vol="m"><b>${Math.round(VOL.m*100)}%</b></label><label class="fld"><span>Efeitos</span><input type="range" min="0" max="100" value="${Math.round(VOL.s*100)}" data-vol="s"><b>${Math.round(VOL.s*100)}%</b></label><div class="fld"><span>Som</span><button class="btn" data-a="mute">${S.muted?'Ativar som':'Silenciar tudo'}</button></div><p class="mut sm">Músicas e efeitos sonoros livres (CC0 e CC-BY) do OpenGameArt e da Kenney. Autores e licenças na aba Créditos.</p>`;
  if(tab==='cred')body=credHTML();
+ if(tab==='priv')body=privHTML();
  if(tab==='graf')body=`<div class="fld"><span>Qualidade 3D</span><div class="seg">${[['ultra','Ultra'],['alta','Alta'],['media','Média'],['baixa','Baixa']].map(([k,n])=>`<button class="${GFX.q===k?'on':''}" data-a="stgfx" data-v="${k}">${n}</button>`).join('')}</div></div><p class="mut sm"><b>Ultra:</b> texturas 4K, brilho intenso, sombras em alta definição. <b>Alta:</b> texturas 4K e brilho. <b>Média:</b> texturas 2K, sem brilho (padrão em celulares). <b>Baixa:</b> visual simples e sem sombras, para aparelhos modestos. Vale a partir da próxima cena 3D.</p>`;
  if(tab==='jogo')body=`<div class="fld"><span>Velocidade das animações</span><div class="seg"><button class="${!S.fast?'on':''}" data-a="stspd" data-v="0">Normal</button><button class="${S.fast?'on':''}" data-a="stspd" data-v="1">Rápida</button></div></div><div class="fld"><span>Tutorial</span><button class="btn" data-a="sttut">Mostrar de novo na próxima partida</button></div><div class="fld"><span>Progresso</span><button class="btn" data-a="streset">Zerar estatísticas</button></div>`;
  openModal(`<div class="box set6"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Configurações</h2><div class="stabs">${Object.entries(T).map(([k,n])=>`<button class="${k===tab?'on':''}" data-a="sttab" data-v="${k}">${n}</button>`).join('')}</div><div class="sbody">${body}</div><div class="row"><button class="btn pri" data-a="close">Concluir</button></div></div>`);
+ {const o=document.querySelector('.set6 .stabs .on');if(o&&o.scrollIntoView)try{o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
  UI.stTab=tab;
 }
 function nickCommit(){const i=$('#stNick');if(!i)return;const v=i.value.replace(/[<>]/g,'').trim().slice(0,18);if(v&&v!==PROF.nick){PROF.nick=v;profSave()}}
@@ -4308,7 +4335,7 @@ function elAdv(el){const beats=BEATS[el],by=BEATBY[el];return `<div class="elx" 
 function statRow(k,v,base,max=100){const [n,d]=STX[k];return `<div class="sx"><div class="sx-h"><b>${n}</b><span>${v}${v>base?`<em> (+${v-base} pelo nível)</em>`:''}</span></div><u><i style="width:${Math.min(100,v/max*100)}%"></i></u><p>${d}</p></div>`}
 function inspectHTML(id){
  const c=CARD[id],w=WP[id],a=AVS.find(x=>x.id===id),r=RTY[id],own=ownedCard(id);
- const head=(title,sub)=>`<div class="ins-h r-${r||'c'}"><div class="ins-img">${thumb(id)}</div><div><h2>${esc(title)}</h2><div class="ins-tags">${rarTag(id)}<i class="ktag">${sub}</i>${own?'':'<i class="ktag lk">Bloqueado</i>'}</div>${r?`<p class="mut sm">${RAR[r].n}: ${RAR[r].d}</p>`:''}</div></div>`;
+ const head=(title,sub)=>`<div class="ins-h r-${r||'c'}"><div class="ins-img">${typeof kArt==='function'&&KART.has(id)?kArt(id):thumb(id)}</div><div><h2>${esc(title)}</h2><div class="ins-tags">${rarTag(id)}<i class="ktag">${sub}</i>${own?'':'<i class="ktag lk">Bloqueado</i>'}</div>${r?`<p class="mut sm">${RAR[r].n}: ${RAR[r].d}</p>`:''}</div></div>`;
  let body='';
  if(c&&c.t==='cri'){
   const L=cardLvOf(id),P=lvProg(id),ab=c.ab,X=ABX[ab.k]||{cat:'Especial',d:()=>abTxt(ab)};
@@ -4469,7 +4496,7 @@ function handHTML(g,p,a,loc,my){
  return g.p.hand.map((id,i)=>{const c=CARD[id],r=R[i],d=r.total,best=!bestDone&&d===mx&&mx>0&&R.some(x=>x.total<mx);if(best)bestDone=true;
   const els=Object.keys(c.el||{}),cls=r.eff>0?'sup':r.eff<0?'res':d===0?'zero':'';
   const tag=r.eff>0?'▲ Super efetivo ×1,5':r.eff<0?'▼ Resistido ×0,6':els.length&&!els.some(e=>eA.has(e))?`Seu monstro não é de ${els.map(e=>EL[e].n).join('/')}`:'Dano normal';
-  return `<div class="hc9 ${cls}${best?' best':''}${last[i]!==id?' new':''}${my?' play':''}" style="--ec:${tint(c)};--i:${i-(g.p.hand.length-1)/2}" ${my?`data-a="hi" data-v="${i}"`:''}>
+  return `<div class="hc9 ka ${cls}${best?' best':''}${last[i]!==id?' new':''}${my?' play':''}" style="--ec:${tint(c)};--i:${i-(g.p.hand.length-1)/2};--ka:url(${kSrc(id)})" ${my?`data-a="hi" data-v="${i}"`:''}>
    ${best?'<em class="h9-best">Melhor jogada</em>':''}
    <div class="h9-top"><b>${esc(c.n)}</b><i title="Pontos de construção">${c.bp} PC</i></div>
    <div class="h9-els">${els.length?els.map(e=>`<span class="${eA.has(e)?'on':''}" style="--ec:${EL[e].c}" title="${eA.has(e)?'Seu monstro tem '+EL[e].n+': bônus ativo':'Precisa de '+EL[e].n}">${elIcon(e)}+${c.el[e]}</span>`).join(''):'<span class="on neu">Neutro</span>'}</div>
@@ -4621,7 +4648,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -4967,12 +4994,6 @@ function renderTower(){
  el.innerHTML=`<div class="tw-head pan"><div class="tw-prog"><b>${TWR.best}</b><span>de 10</span></div><div><b>Torre dos Desafios</b><p>Suba andar por andar contra rivais cada vez mais fortes. Cada andar vencido pela primeira vez dá XP do Passe e uma caixa. Os andares 5 e 10 têm chefes com mais energia. Use o seu deck atual (mude em <a href="#" data-a="setup">Formação</a>).</p><div class="ps-bar"><i style="width:${TWR.best*10}%"></i></div></div>${TWR.best<TOWER.length?`<button class="btn pri big" data-a="twgo" data-v="${TWR.best}">Desafiar andar ${TWR.best+1}</button>`:'<span class="tw-top">Torre completa!</span>'}</div><div class="tw-list">${fl}</div>`;
 }
 /* créditos das músicas, sons e modelos */
-function credHTML(){
- const M=[['Battle Theme A, Battle Theme B, Town Theme, Crystal Cave, Victory Fanfare','cynicmusic','CC0'],['Boss Battle Theme','CleytonRX','CC0'],['Determined Pursuit','Emma_MA','CC0'],['Menu Music (awesomeness)','mrpoly','CC0'],['Victory','celestialghost8','CC0'],['Heroes Theme, Rise of Spirit, It\'s Our Battle','Alexandr Zhelanov','CC-BY 3.0'],['Colossal Boss Battle Theme','Matthew Pablo','CC-BY 3.0'],['Battle in the Winter','jobromedia','CC-BY 3.0']];
- const S2=[['Efeitos sonoros gravados','Kenney, rubberduck, artisticdude, Ogrebane, Oiboo, faxcorp','CC0'],['Biblioteca de efeitos de fantasia','Little Robot Sound Factory','CC-BY 3.0'],['Batalha (espadas)','artisticdude','CC-BY 3.0'],['Baú rangendo','spookymodem','CC-BY 3.0'],['Brilho mágico','The Berklee College of Music','CC-BY 3.0'],['Pedras quebrando','Blender Foundation','CC-BY 3.0'],['Torcida','Gregor Quendel','CC-BY 4.0'],['Modelos 3D de criaturas e duelistas','Quaternius','CC0'],['Armas, equipamentos e cenários','KayKit (Kay Lousberg)','CC0'],['Céus, chãos e plataformas HD','gerados para este jogo','—']];
- const row=([a,b,c])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span><i>${esc(c)}</i></li>`;
- return `<div class="cred"><h4>Músicas (OpenGameArt.org)</h4><ul>${M.map(row).join('')}</ul><h4>Sons, modelos e arte</h4><ul>${S2.map(row).join('')}</ul><p class="mut sm">Obras CC-BY usadas com atribuição. Obrigado a todos os autores!</p></div>`;
-}
 const TIPS10=['Golpes super efetivos causam 50% a mais de dano: olhe a etiqueta verde nas cartas.','A barra de Fúria enche com o dano causado e recebido. Cheia, libera o Golpe Supremo da criatura.','Fugir de um duelo custa 20% da energia, mas salva a criatura.','Você pode trocar 1 carta da mão por duelo.','Cada criatura tem um Golpe Supremo diferente: veja na coleção.','Na Torre, os andares 5 e 10 têm chefes com +25% de energia.','Atordoar o rival faz ele perder o próximo golpe.','Escudos absorvem dano antes da energia.','Cópias repetidas sobem o nível da criatura (até o nível 5).','Em Gráficos você escolhe entre Ultra, Alta, Média e Baixa.'];
 const tip10=()=>TIPS10[Math.floor(Math.random()*TIPS10.length)];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
@@ -5536,15 +5557,16 @@ function vsHTML(me,foe){
   return `<div class="vs-s ${cls}"><div class="vs-glow"></div><img class="vs-d" src="${window.DH_SRC?window.DH_SRC('art/d_'+a.id+'.webp'):'art/d_'+a.id+'.webp'}" alt="${esc(a.n)}" onerror="this.style.display='none'"><div class="vs-c"><small>${cls==='me'?'Você':'Rival'}</small><b>${esc(clean(x.n)||'Rival')}</b><span>${esc(a.n)} · Nível ${x.lv|0||1} · Poder ${x.pw|0||'?'}</span>${P?`<i>${P.ic} ${esc(P.n)}</i>`:''}</div></div>`};
  return `<div class="vs-scr"><div class="vs-bg"></div><div class="vs-flash"></div>${side(me,'me')}${side(foe,'foe')}<div class="vs-mid"><b>VS</b></div><div class="vs-top"><span>Oponente encontrado!</span></div><div class="vs-bot">Preparando a arena…</div></div>`;
 }
-window.DH_ART_API=()=>({mkHuman,attachWeapon,mkMonster,need,AVS,WEAP,MON_MDL,HERO_MDL,CARD,gReady,DPK,bxModel:typeof bxModel!=="undefined"?bxModel:null,skyDome,hdSky,hdGround,buildEnv,buildProps,M3,ARENAS,rng,hash,HD,GFX,gg,CRI});
+window.DH_ART_API=()=>({weaponModel,gearModel,EQ,EL,TR,mkHuman,attachWeapon,mkMonster,need,AVS,WEAP,MON_MDL,HERO_MDL,CARD,gReady,DPK,bxModel:typeof bxModel!=="undefined"?bxModel:null,skyDome,hdSky,hdGround,buildEnv,buildProps,M3,ARENAS,rng,hash,HD,GFX,gg,CRI});
 
 /* ================= v16/v17: tela de deck em grade (3 criaturas, duelista no centro, 3 criaturas) + coleção embaixo ================= */
 const DKU={adv:false,pop:null,swap:null,rep:null,fx:null,skip:0,f6:(()=>{try{return !!localStorage.getItem('dh-f6')}catch(e){return true}})()};
 /* decks antigos de 5 são completados uma única vez; depois disso o espaço vazio fica com o + */
 setTimeout(()=>{try{localStorage.setItem('dh-f6','1')}catch(e){}DKU.f6=true},4000);
 /* arte de carta com o habitat de cada criatura e duelista */
-const KART=new Set(['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12','c13','c14','c15','c16','rafa','iara','dante','yumi','kael']);
-function kArt(id){if(!KART.has(id))return thumb(id);const p='art/k/'+id+'.webp';return `<img src="${window.DH_SRC?window.DH_SRC(p):p}" alt="" draggable="false">`}
+const KART=new Set(['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12','c13','c14','c15','c16','rafa','iara','dante','yumi','kael','a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12','a13','a14','a15','a16','a17','a18','a19','a20','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','l1','l2','l3','l4','l5','l6','l7','l8','l9','l10','l11','l12','g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','w1','w2','w3','w4','w5','w6']);
+function kSrc(id){const p='art/k/'+id+'.webp';return window.DH_SRC?window.DH_SRC(p):p}
+function kArt(id){if(!KART.has(id))return thumb(id);return `<img src="${kSrc(id)}" alt="" draggable="false">`}
 /* completa decks antigos (de 5) com criaturas e equipamentos que o jogador já tem */
 function dkFill(d){
  if(!d||!d.cri||!d.eq||DKU.f6)return 0;let ch=0;
@@ -5695,6 +5717,88 @@ document.addEventListener('pointercancel',()=>{if(KD.pend)kdEnd()});
 /* v18: abas do tabuleiro no celular (tudo cabe na tela, sem rolar) */
 function gtSet(k){const s=$('#s-game');if(!s)return;s.dataset.gt=k;document.querySelectorAll('#gTabs [data-gt]').forEach(b=>b.classList.toggle('on',b.dataset.gt===k))}
 document.addEventListener('click',e=>{const b=e.target.closest('#gTabs [data-gt]');if(!b)return;e.preventDefault();gtSet(b.dataset.gt);sfx('click')});
+/* ================= v19: créditos, licenças e privacidade ================= */
+const LIC19={'CC0':'creativecommons.org/publicdomain/zero/1.0','CC-BY 3.0':'creativecommons.org/licenses/by/3.0','CC-BY 4.0':'creativecommons.org/licenses/by/4.0','OFL 1.1':'openfontlicense.org','MIT':'opensource.org/license/mit','ISC':'opensource.org/license/isc','BSD-3':'opensource.org/license/bsd-3-clause'};
+function credHTML(){
+ const MUS=[
+  ['Battle in the Winter','jobromedia','CC-BY 3.0'],
+  ['Colossal Boss Battle Theme','Matthew Pablo','CC-BY 3.0'],
+  ['Heroes Theme','Alexandr Zhelanov','CC-BY 3.0'],
+  ['It\'s Our Battle','Alexandr Zhelanov','CC-BY 3.0'],
+  ['Rise of Spirit','Alexandr Zhelanov','CC-BY 3.0'],
+  ['Battle Theme A · Battle Theme B for RPG · Town Theme RPG · Crystal Cave · Victory Fanfare Short','cynicmusic','CC0'],
+  ['Boss Battle Theme','CleytonKauffman (CleytonRX)','CC0'],
+  ['Determined Pursuit','Emma_MA','CC0'],
+  ['Menu Music','mrpoly','CC0'],
+  ['Victory','celestialghost8','CC0']];
+ const SFX=[
+  ['Fantasy Sound Effects Library','Little Robot Sound Factory (littlerobotsoundfactory.com)','CC-BY 3.0'],
+  ['Open Chest','spookymodem','CC-BY 3.0'],
+  ['Shimmer glitter magic','The Berklee College of Music','CC-BY 3.0'],
+  ['rock_breaking','Blender Foundation','CC-BY 3.0'],
+  ['Free Crowd Cheering Sounds','Gregor Quendel','CC-BY 4.0'],
+  ['Interface Sounds · Casino Audio · Impact Sounds · RPG Audio','Kenney (kenney.nl)','CC0'],
+  ['80 CC0 RPG SFX · 100 CC0 SFX · 25 CC0 bang/firework SFX','rubberduck','CC0'],
+  ['Swishes Sound Pack','artisticdude','CC0'],
+  ['Battle Sound Effects · Monster Sound Effects Pack','Ogrebane','CC0'],
+  ['Electricity Game Sound Pack','faxcorp','CC0'],
+  ['Open chest SFX','Oiboo','CC0']];
+ const ART=[
+  ['Ultimate Monsters · Stylized Nature MegaKit','Quaternius (quaternius.com)','CC0'],
+  ['KayKit: Adventurers, Skeletons, Dungeon Remastered, Halloween Bits','Kay Lousberg (kaylousberg.com)','CC0'],
+  ['Céus, chãos, texturas HD, retratos e artes das cartas','feitos para este jogo','—']];
+ const FON=[['Chakra Petch','Cadson Demak','OFL 1.1'],['Inter','Rasmus Andersson','OFL 1.1'],['Lilita One','Juan Montoreano','OFL 1.1']];
+ const SW=[['three.js r150','three.js authors','MIT'],['PeerJS 1.5.4','Michelle Bu, Eric Zhang e colaboradores','MIT'],['go-webview2 (só no Windows)','John Chadwick','MIT'],['go-winloader (só no Windows)','John Chadwick','ISC'],['golang.org/x/sys (só no Windows)','The Go Authors','BSD-3']];
+ const row=([a,b,c])=>`<li><b>${esc(a)}<small>${esc(b)}</small></b><i title="${esc(LIC19[c]||'')}">${esc(c)}</i></li>`;
+ const sec=(t,L,src)=>`<h4>${t}</h4>${src?`<p class="lic">Fonte: ${src}</p>`:''}<ul>${L.map(row).join('')}</ul>`;
+ return `<div class="cred">
+ <p class="lic">Duelo Holográfico é um jogo independente e original. Obrigado a todos que liberaram suas obras para uso livre.</p>
+ ${sec('Músicas',MUS,'OpenGameArt.org')}
+ ${sec('Efeitos sonoros',SFX,'OpenGameArt.org e kenney.nl')}
+ <p class="lic">Os sons foram cortados, mixados e normalizados para o jogo. As músicas foram convertidas e algumas foram encurtadas para tocar em loop.</p>
+ ${sec('Modelos 3D e arte',ART)}
+ <p class="lic">Cores, poses, animações e combinações dos modelos foram ajustadas para o jogo.</p>
+ ${sec('Fontes',FON,'Google Fonts')}
+ ${sec('Software',SW)}
+ <h4>Licenças</h4>
+ <p class="lic"><b>CC0</b>: domínio público, sem exigência de crédito (creditamos mesmo assim). <code>${LIC19['CC0']}</code></p>
+ <p class="lic"><b>CC-BY 3.0 / 4.0</b>: uso livre com crédito ao autor e indicação de alterações. <code>${LIC19['CC-BY 3.0']}</code> <code>${LIC19['CC-BY 4.0']}</code></p>
+ <p class="lic"><b>SIL Open Font License 1.1</b>: fontes livres. <code>${LIC19['OFL 1.1']}</code></p>
+ <p class="lic"><b>MIT, ISC e BSD-3</b>: software livre; os avisos de copyright acompanham os arquivos do jogo. <code>${LIC19['MIT']}</code></p>
+ <p class="lic">Nenhum autor listado aqui endossa este jogo.</p></div>`;
+}
+const PRIV19_DATA='5 de dezembro de 2026';
+function privHTML(){
+ return `<div class="priv">
+ <p class="upd">Última atualização: ${PRIV19_DATA}</p>
+ <p>Este texto explica, de forma simples, quais dados o Duelo Holográfico usa. O jogo não tem anúncios, não tem compras, não usa rastreadores e não pede seu nome real, e-mail ou telefone.</p>
+ <h4>1. O que fica no seu aparelho</h4>
+ <p>Seu progresso é guardado só no armazenamento local deste aparelho (navegador ou app):</p>
+ <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha e progresso da Torre;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
+ <p>Não existe conta nem servidor do jogo guardando esses dados. Se você apagar os dados do navegador ou desinstalar o app, o progresso é perdido.</p>
+ <h4>2. Jogar online</h4>
+ <p>As partidas online usam a biblioteca PeerJS. Um servidor público de sinalização (<code>0.peerjs.com</code>) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN públicos podem ajudar na conexão.</p>
+ <p>Quando você está online, o jogo envia aos outros jogadores e ao saguão: apelido, cor do avatar, código de amigo, nível, duelista escolhido, poder do deck, seu status (livre, na fila ou em partida), convites e até 40 códigos de amigo. Durante uma partida são enviados o seu deck e as suas jogadas.</p>
+ <p>Como em qualquer conexão direta pela internet, o <b>endereço IP</b> do seu aparelho pode ser visto pelo outro jogador e pelos servidores de conexão. O jogo não guarda IPs. Se não quiser compartilhar esses dados, jogue só contra o computador e na Torre.</p>
+ <h4>3. Atualizações e arquivos</h4>
+ <p>As versões para Windows e Android consultam o GitHub (<code>raw.githubusercontent.com</code>) para baixar atualizações. A versão para navegador carrega fontes do Google Fonts e bibliotecas do jsDelivr. Esses serviços recebem o seu IP como em qualquer acesso à internet e seguem as próprias políticas de privacidade.</p>
+ <h4>4. Crianças</h4>
+ <p>O jogo não pede dados pessoais. Ainda assim, recomendamos que crianças joguem online com a orientação de um responsável e não usem o nome real como apelido.</p>
+ <h4>5. Seus direitos (LGPD)</h4>
+ <p>Como os dados ficam no seu aparelho, você tem controle total: pode ver, mudar o apelido a qualquer momento e apagar tudo com o botão abaixo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>).</p>
+ <h4>6. Mudanças</h4>
+ <p>Se esta política mudar, a data acima será atualizada e a novidade aparecerá no jogo.</p>
+ <div class="danger"><b>Apagar todos os dados deste aparelho</b><p class="mut sm">Remove perfil, coleção, decks, amigos e configurações. Não dá para desfazer.</p><button class="btn" data-a="stwipe" id="stWipe">Apagar tudo</button></div>
+ </div>`;
+}
+let WIPE19=0;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="stwipe"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const now=Date.now();
+ if(now-WIPE19>6000){WIPE19=now;b.textContent='Toque de novo para confirmar';b.classList.add('pri');sfx('click');setTimeout(()=>{if(b.isConnected&&Date.now()-WIPE19>=6000){b.textContent='Apagar tudo';b.classList.remove('pri')}},6100);return}
+ try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('dh-'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(er){}
+ window.DH_WIPED=1;toast('Dados apagados. Reiniciando…');setTimeout(()=>location.reload(),900);
+},true);
+
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
 const cineOn=()=>!window.DH_AUTOPLAY&&!RM;
