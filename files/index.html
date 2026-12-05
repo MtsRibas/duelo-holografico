@@ -1904,6 +1904,132 @@ body[data-scr=game] #cosBg,body[data-scr=setup] #cosBg{opacity:0}
 .hn .t-alt{color:#ffd166;font-weight:700}
 @media(prefers-reduced-motion:reduce){.ebar.lo,.ar-stage.punch{animation:none}.fl.pop{animation:flUp 1.3s ease-out forwards}}
 
+/* ===== v23: identidade de jogo mobile (contornos grossos, painéis azuis, botões brilhantes) ===== */
+:root{--ol:#0b1430;--mut:#c9d8ff;--ink:#ffffff;--line:rgba(11,20,48,.9);--line2:#0b1430;
+ --tso:0 2px 0 #0b1430,0 -1px 0 #0b1430,1px 0 0 #0b1430,-1px 0 0 #0b1430,1px 2px 0 #0b1430,-1px 2px 0 #0b1430,0 3px 0 #0b1430;
+ --tso-s:0 1px 0 #0b1430,0 -1px 0 #0b1430,1px 0 0 #0b1430,-1px 0 0 #0b1430,0 2px 0 #0b1430;
+ --pnl:linear-gradient(180deg,#3b7ae6 0,#2a5fcb 46px,#2353b3 100%);
+ --pin:rgba(9,22,66,.5)}
+body,button,input,select,textarea{font-family:'Nunito','Inter',system-ui,sans-serif}
+body{font-weight:700;background:
+ repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 14px,transparent 14px 28px),
+ radial-gradient(120% 70% at 50% -10%,#3c6fd6 0%,#1d3f8f 45%,#0e1f4d 100%) fixed;background-color:#0e1f4d}
+.mut,small{color:var(--mut)}
+/* títulos com contorno */
+h1,h2,.bhead h2,.box>h2,.ph h2,.lb-logo{color:#fff!important;text-shadow:var(--tso)!important;-webkit-text-fill-color:#fff}
+.lb-logo b{color:#ffd23f!important;-webkit-text-fill-color:#ffd23f;background:none!important}
+.bhead h2{font-size:clamp(30px,4.4vw,46px)}
+/* painéis */
+.pan,.box,.opt{background:var(--pnl)!important;border:3px solid var(--ol)!important;border-radius:16px!important;
+ box-shadow:inset 0 3px 0 rgba(255,255,255,.22),inset 0 -5px 0 rgba(0,0,0,.18),0 5px 0 rgba(5,10,30,.55)!important}
+.box{border-radius:20px!important}
+.opt.on{border-color:#ffd23f!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 0 0 3px #ffd23f,0 5px 0 rgba(5,10,30,.55)!important}
+.pan h3{font:400 19px var(--disp)!important;color:#fff!important;text-shadow:var(--tso-s)}
+.pan h3::before{display:none!important}
+.modal{background:rgba(6,12,34,.72)}
+.box>h2{text-align:center}
+.box .x{width:40px;height:40px;border-radius:12px!important;border:3px solid var(--ol)!important;background:linear-gradient(180deg,#ff6b6b,#e03a3a)!important;color:#fff!important;font:400 24px/1 var(--disp)!important;text-shadow:var(--tso-s);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 var(--ol)!important}
+/* botões brilhantes com contorno */
+.btn,.btn:not(.pri):not(.ghost){border:3px solid var(--ol)!important;border-radius:14px;color:#fff!important;text-shadow:var(--tso-s)!important;
+ background:linear-gradient(180deg,#7cc4ff 0,#4a99f5 48%,#2f7be6 52%,#2a6bd2 100%)!important;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.15),0 4px 0 var(--ol)!important}
+.btn.pri,.btn.gold{border:3px solid var(--ol)!important;color:#fff!important;text-shadow:var(--tso-s)!important;
+ background:linear-gradient(180deg,#ffe76a 0,#ffcc2e 48%,#ffb30f 52%,#f59d00 100%)!important;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(160,80,0,.25),0 4px 0 var(--ol)!important}
+.btn:active:not(:disabled){transform:translateY(3px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 var(--ol)!important}
+.btn:disabled{filter:none!important;background:linear-gradient(180deg,#a7b0c4,#7c869c)!important;color:#e9edf5!important;opacity:.9}
+.btn.ghost{border:0!important;box-shadow:none!important;background:none!important;text-shadow:var(--tso-s)!important}
+input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!important;background:#eaf1ff!important;color:#13224d!important;font-weight:800!important}
+/* barra superior */
+#tbar{background:linear-gradient(180deg,#2457b8,#1a438f)!important;border-bottom:3px solid var(--ol)!important;box-shadow:0 4px 0 rgba(5,10,30,.35)!important;backdrop-filter:none}
+.tb-chip{background:rgba(6,14,40,.55)!important;border:3px solid var(--ol)!important;height:40px}
+.tb-chip b{color:#fff;text-shadow:var(--tso-s)}
+.tb-ic{border:3px solid var(--ol)!important;background:linear-gradient(180deg,#7cc4ff 0,#4a99f5 48%,#2f7be6 52%,#2a6bd2 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 var(--ol)!important;color:#fff}
+.tb-ic svg{stroke:#fff!important;filter:drop-shadow(0 1.5px 0 var(--ol))}
+.lvring{box-shadow:0 0 0 3px var(--ol)!important}
+.lvring em{border:2px solid var(--ol);color:#fff!important;text-shadow:var(--tso-s)}
+.tb-pi b{text-shadow:var(--tso-s)}
+.tb-pi u{border:2px solid var(--ol);height:10px!important;border-radius:6px}
+/* barra de abas inferior */
+#tabbar{background:linear-gradient(180deg,#2c63c9,#1b4495)!important;border-top:3px solid var(--ol)!important;box-shadow:0 -4px 0 rgba(5,10,30,.35)!important;gap:0!important;padding-top:4px!important}
+#tabbar button{color:#cfe0ff!important;text-shadow:var(--tso-s);border-right:2px solid rgba(11,20,48,.55)!important;font-size:14px!important}
+#tabbar button:last-child{border-right:0!important}
+#tabbar button.on{color:#fff!important;background:linear-gradient(180deg,#6fb0ff,#3d84ee)!important;border:3px solid var(--ol)!important;border-radius:14px 14px 0 0;margin-top:-10px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+#tabbar button.on::before{display:none}
+#tabbar svg.ic{width:32px!important;height:32px!important;fill:none;stroke:none!important;filter:drop-shadow(0 2px 0 rgba(11,20,48,.6))}
+#tabbar svg.ic *{stroke:#0b1430;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+#tabbar button:not(.on) svg.ic{filter:saturate(.75) drop-shadow(0 2px 0 rgba(11,20,48,.6))}
+#tabbar button.on svg.ic{transform:translateY(-2px) scale(1.15)}
+#tabbar .tb-main svg.ic{width:34px!important;height:34px!important}
+/* lobby */
+.sbtn{border:3px solid var(--ol)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -5px 0 rgba(0,0,0,.2),0 5px 0 var(--ol)!important}
+.sbtn b{color:#fff!important;text-shadow:var(--tso-s)!important}
+.sbtn>i{border:2px solid var(--ol)}
+.battle{border:3px solid var(--ol)!important;background:linear-gradient(180deg,#ffe76a 0,#ffcc2e 48%,#ffb30f 52%,#f59d00 100%)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -5px 0 rgba(160,80,0,.25),0 6px 0 var(--ol)!important}
+.battle b{color:#fff!important;text-shadow:var(--tso)!important;-webkit-text-fill-color:#fff}
+.battle small{color:#5a3000!important;font-weight:900}
+.lb-deck,.lb-help{border:3px solid var(--ol)!important}
+/* passe: cabeçalho */
+.ps-head{align-items:center}
+.ps-lv{width:84px!important;height:92px!important;border-radius:0!important;clip-path:polygon(50% 0,100% 16%,100% 70%,50% 100%,0 70%,0 16%);background:linear-gradient(180deg,#ffe76a,#f59d00)!important;box-shadow:none!important;position:relative;filter:drop-shadow(0 0 0 var(--ol))}
+.ps-lv b{color:#fff;text-shadow:var(--tso);font-size:40px!important}
+.ps-lv span{color:#6b3a00!important;font:900 11px 'Nunito',sans-serif!important;text-transform:uppercase}
+.ps-i b{text-shadow:var(--tso-s)}
+.ps-bar{position:relative;height:24px!important;border:3px solid var(--ol);border-radius:12px!important;background:#0e2050!important}
+.ps-bar i{background:linear-gradient(180deg,#ffe76a,#ffb30f 55%,#f59d00)!important;border-radius:0!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
+.ps-bar em{position:absolute;inset:0;display:grid;place-items:center;font:400 14px/1 var(--disp);font-style:normal;color:#fff;text-shadow:var(--tso-s)}
+/* passe: trilha de recompensas */
+.ps-track{gap:0!important;padding:8px 4px 10px!important}
+.pt{width:128px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;gap:0!important;animation:none!important;opacity:1!important}
+.pt.big{width:150px!important}
+.pt-c{width:calc(100% - 12px);display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 8px 10px;border-radius:14px;border:3px solid var(--ol);background:linear-gradient(180deg,#4b86ec,#2b5ec4);box-shadow:inset 0 3px 0 rgba(255,255,255,.25),0 4px 0 rgba(5,10,30,.5);min-height:178px;justify-content:space-between}
+.pt.big .pt-c{background:linear-gradient(180deg,#a05cf0,#6a2fc0)}
+.pt b{color:#fff;text-shadow:var(--tso-s)}
+.pt-s{color:#dce8ff!important;font:800 12px 'Nunito',sans-serif!important}
+.pt-c{position:relative}
+.pt.lock .pt-c::after{content:'';position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:7px;border:2px solid var(--ol);background:#56668c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='11' width='14' height='10' rx='2' fill='%23fff'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E") center/15px no-repeat}
+.pt.got .pt-c{filter:saturate(.6) brightness(.85)}
+.pt.got .pt-c::after{content:'';position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:2px solid var(--ol);background:#3cc22d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.pt.got .pt-s{color:#9dffbf!important}
+.pt.ready .pt-c{background:linear-gradient(180deg,#ffe76a,#f5a000);animation:pop 1.6s ease-in-out infinite;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 0 0 3px #fff6c2,0 4px 0 rgba(5,10,30,.5)}
+.pt.ready .pt-s{color:#fff!important;text-shadow:var(--tso-s);font-size:14px!important}
+.pt-rd{position:relative;width:100%;height:46px;display:grid;place-items:center}
+.pt-rd u{position:absolute;left:0;right:0;top:50%;height:14px;margin-top:-7px;background:#0e2050;border-top:3px solid var(--ol);border-bottom:3px solid var(--ol);box-sizing:content-box;margin-top:-10px}
+.pt:first-child .pt-rd u{left:50%;border-left:3px solid var(--ol)}.pt:last-child .pt-rd u{right:50%;border-right:3px solid var(--ol)}
+.pt-rd u i{display:block;height:100%;background:linear-gradient(180deg,#ffe76a,#f59d00)}
+.pt .pt-n{position:relative!important;top:auto!important;left:auto!important;transform:none!important;min-width:36px!important;height:36px!important;border-radius:50%!important;border:3px solid var(--ol);background:linear-gradient(180deg,#7d8fb8,#56668c)!important;color:#fff!important;text-shadow:var(--tso-s);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)!important;font-size:16px!important;z-index:1}
+.pt.ready .pt-n,.pt.got .pt-n{background:linear-gradient(180deg,#ffe76a,#f59d00)!important;color:#fff!important}
+.pt.next .pt-n{background:linear-gradient(180deg,#7cc4ff,#2a6bd2)!important}
+/* missões */
+.pm{background:var(--pin);border:2px solid var(--ol);border-radius:12px;padding:8px 10px!important;margin-top:8px}
+.pm u{height:12px!important;border:2px solid var(--ol);border-radius:7px!important;background:#0e2050!important}
+.pm u i{background:linear-gradient(180deg,#8dff9e,#2fc463)!important}
+.pm.ready .btn.pri{background:linear-gradient(180deg,#9cff7a 0,#5fe04a 48%,#3cc22d 52%,#2fa823 100%)!important}
+/* abas internas e chips */
+.tabs button,.ctab,.cfg-tabs button,.st-tabs button{font-family:var(--disp)}
+.rtag,.rar{border:2px solid var(--ol)}
+#tabbar .tb-main{transform:none!important}
+#tabbar .tb-main svg.ic{padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;width:36px!important;height:36px!important}
+.tw-f{border:3px solid var(--ol)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 4px 0 rgba(5,10,30,.5)!important}
+.tw-f b,.tw-f h4{text-shadow:var(--tso-s)}
+.tw-prog{border:3px solid var(--ol)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 4px 0 rgba(5,10,30,.5)}
+.tw-rw{border:2px solid var(--ol)!important;background:rgba(9,22,66,.45)!important}
+.tw-f{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 30%,#3369d2),color-mix(in srgb,var(--ac) 22%,#234fa8))!important}
+.tw-f.boss{background:linear-gradient(180deg,#b8345f,#7d1f45)!important}
+.tw-f.lock{opacity:1!important;filter:saturate(.5) brightness(.82)!important}
+.tw-f.next{box-shadow:0 0 0 3px #ffd23f,0 4px 0 rgba(5,10,30,.5)!important}
+.gbar{background:linear-gradient(180deg,#2457b8,#1a438f)!important;border-bottom:3px solid var(--ol)!important;box-shadow:0 4px 0 rgba(5,10,30,.35)!important}
+.gbar .brand{font:400 20px var(--disp)!important;letter-spacing:.01em!important;text-transform:none!important;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;text-shadow:var(--tso-s)!important}
+.gbar .tinfo{color:#dce8ff;text-shadow:var(--tso-s)}
+.hud{background:linear-gradient(180deg,rgba(52,106,214,.94),rgba(33,77,170,.94))!important;border:3px solid var(--ol)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 4px 0 rgba(5,10,30,.5)!important;border-radius:14px!important}
+.hud.act.p{box-shadow:0 0 0 3px #4ff0ff,0 4px 0 rgba(5,10,30,.5)!important}
+.hud.act.a{box-shadow:0 0 0 3px #ff5c8a,0 4px 0 rgba(5,10,30,.5)!important}
+.hud .hn b{text-shadow:var(--tso-s)}
+.ebar{border:2px solid var(--ol)!important}
+.mugb{border:3px solid var(--ol)!important;border-left:6px solid var(--tc)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 3px 0 rgba(5,10,30,.5)}
+.ar-msg{border:3px solid var(--ol)!important;background:rgba(14,32,80,.88)!important}
+.ar-msg .big{text-shadow:var(--tso-s)}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -1918,11 +2044,11 @@ body[data-scr=game] #cosBg,body[data-scr=setup] #cosBg{opacity:0}
   <button class="tb-ic" data-a="settings" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <nav id="tabbar">
-  <button data-a="col" data-s="col"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="9" rx="1.5"/><rect x="14" y="4" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg><span>Coleção</span></button>
-  <button data-a="build" data-s="build"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v13"/></svg><span>Deck</span></button>
-  <button class="tb-main" data-a="menu" data-s="menu"><svg viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg><span>Batalha</span></button>
-  <button data-a="pass" data-s="pass"><svg viewBox="0 0 24 24"><path d="M4 4h16v6a2 2 0 0 0 0 4v6H4v-6a2 2 0 0 0 0-4z"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 14l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z" class="f"/></svg><span>Passe</span><em class="tbn" data-passn hidden>0</em></button>
-  <button data-a="play" data-s="hero setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" class="f"/></svg><span>Treino</span></button>
+  <button data-a="col" data-s="col"><svg class="ic" viewBox="0 0 32 32"><rect x="4" y="7" width="14" height="19" rx="2.5" fill="#9b6bff" transform="rotate(-12 11 16.5)"/><rect x="13" y="5" width="14" height="19" rx="2.5" fill="#ffd23f"/><path d="M20 10.5l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="#fff"/></svg><span>Coleção</span></button>
+  <button data-a="build" data-s="build"><svg class="ic" viewBox="0 0 32 32"><rect x="3" y="9" width="11" height="16" rx="2" fill="#4ecb71" transform="rotate(-16 8.5 17)"/><rect x="18" y="9" width="11" height="16" rx="2" fill="#ff6b6b" transform="rotate(16 23.5 17)"/><rect x="10.5" y="6" width="11" height="17" rx="2" fill="#5fb0ff"/><circle cx="16" cy="14.5" r="3" fill="#fff"/></svg><span>Deck</span></button>
+  <button class="tb-main" data-a="menu" data-s="menu"><svg class="ic" viewBox="0 0 32 32"><path d="M6 4l15 15-2.5 2.5L3.5 6.5V4z" fill="#e8f0ff"/><path d="M26 4L11 19l2.5 2.5L28.5 6.5V4z" fill="#e8f0ff"/><path d="M8 18l6 6-2 2-6-6z" fill="#ffc21a"/><path d="M24 18l-6 6 2 2 6-6z" fill="#ffc21a"/><path d="M5 24.5l2.5 2.5-2.5 2.5-2.5-2.5zM27 24.5l2.5 2.5-2.5 2.5-2.5-2.5z" fill="#c0392b"/></svg><span>Batalha</span></button>
+  <button data-a="pass" data-s="pass"><svg class="ic" viewBox="0 0 32 32"><path d="M4 8h24v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z" fill="#ffb21f"/><path d="M16 10.5l1.7 3.4 3.8.5-2.8 2.6.7 3.7-3.4-1.8-3.4 1.8.7-3.7-2.8-2.6 3.8-.5z" fill="#fff"/></svg><span>Passe</span><em class="tbn" data-passn hidden>0</em></button>
+  <button data-a="play" data-s="hero setup"><svg class="ic" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#ff5a5a"/><circle cx="16" cy="16" r="8.4" fill="#fff"/><circle cx="16" cy="16" r="4.8" fill="#ff5a5a"/><circle cx="16" cy="16" r="1.6" fill="#fff"/></svg><span>Treino</span></button>
 </nav>
 <section id="s-menu" class="screen" hidden>
   <div class="lbg"><i class="ray"></i><i class="ray r2"></i><i class="floor"></i><div class="lb-sp" id="lbSp"></div></div>
@@ -2133,7 +2259,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=22,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=23,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -4732,8 +4858,9 @@ function seasonDays(){return Math.max(0,Math.ceil((new Date(SEASON.end)-new Date
 function renderPass(){
  const el=$('#pBody');if(!el)return;const t=passTier(),cur=PASS.xp%SEASON.per,D=passDaily();
  const tiers=[];for(let i=1;i<=PTIERS;i++){const r=PREW[i],st=PASS.got.includes(i)?'got':i<=t?'ready':'lock',big=!!r.it;
-  tiers.push(`<div class="pt ${st}${big?' big':''}${i===t+1?' next':''}" ${st==='ready'?`data-a="pclaim" data-v="${i}"`:''}><i class="pt-n">${i}</i>${rwIcon(r)}<b>${esc(rwTxt(r))}</b>${r.it?rarTag(r.it):''}<span class="pt-s">${st==='got'?'Resgatado':st==='ready'?'Resgatar!':`${i*SEASON.per} XP`}</span></div>`)}
- el.innerHTML=`<div class="ps-head pan"><div class="ps-lv"><b>${t}</b><span>nível</span></div><div class="ps-i"><b>${esc(SEASON.n)}</b><div class="ps-bar"><i style="width:${t>=PTIERS?100:cur}%"></i></div><span>${t>=PTIERS?'Passe completo!':`${cur} / ${SEASON.per} XP para o nível ${t+1}`} · termina em ${seasonDays()} dias</span></div><button class="btn pri" data-a="pclaimall" ${passReady()?'':'disabled'}>Resgatar tudo</button></div>
+  const fill=i<=t?100:i===t+1?Math.round(cur/SEASON.per*100):0;
+  tiers.push(`<div class="pt ${st}${big?' big':''}${i===t+1?' next':''}" ${st==='ready'?`data-a="pclaim" data-v="${i}"`:''}><div class="pt-c">${rwIcon(r)}<b>${esc(rwTxt(r))}</b>${r.it?rarTag(r.it):''}<span class="pt-s">${st==='got'?'Resgatado':st==='ready'?'Resgatar!':`${i*SEASON.per} XP`}</span></div><div class="pt-rd"><u><i style="width:${fill}%"></i></u><i class="pt-n">${i}</i></div></div>`)}
+ el.innerHTML=`<div class="ps-head pan"><div class="ps-lv"><b>${t}</b><span>nível</span></div><div class="ps-i"><b>${esc(SEASON.n)}</b><div class="ps-bar"><i style="width:${t>=PTIERS?100:cur/SEASON.per*100}%"></i><em>${t>=PTIERS?'Completo':`${cur} / ${SEASON.per}`}</em></div><span>${t>=PTIERS?'Passe completo!':`${cur} / ${SEASON.per} XP para o nível ${t+1}`} · termina em ${seasonDays()} dias</span></div><button class="btn pri" data-a="pclaimall" ${passReady()?'':'disabled'}>Resgatar tudo</button></div>
  <div class="ps-track" id="psTrack">${tiers.join('')}</div>
  <div class="ps-grid"><div class="pan ps-m"><h3>Missões diárias <small>renovam à meia-noite</small></h3>${D.m.map(x=>{const M=MPOOL.find(y=>y.id===x.id);if(!M)return '';const done=x.p>=M.g;return `<div class="pm ${x.c?'got':done?'ready':''}"><div class="pm-i"><b>${esc(M.n)}</b><u><i style="width:${Math.min(100,x.p/M.g*100)}%"></i></u><span>${x.p} / ${M.g}</span></div><button class="btn ${done&&!x.c?'pri':''} sm" data-a="pmis" data-v="${x.id}" ${done&&!x.c?'':'disabled'}>${x.c?'Feito':`+${M.xp} XP`}</button></div>`}).join('')}</div>
  <div class="pan ps-how"><h3>Como ganhar XP do passe</h3><ul><li><b>Qualquer partida</b> conta, inclusive o Treino: vitória +120, derrota +50.</li><li><b>Cada duelo vencido</b> na arena: +10.</li><li><b>Missões diárias</b>: 3 por dia, de 60 a 160 XP.</li><li>A cada ${SEASON.per} XP você sobe um nível e libera uma recompensa: caixas, cópias para evoluir suas criaturas e itens exclusivos como <b>Gota</b>, <b>Yumi</b>, <b>Dante</b> e o lendário <b>Lulão</b> no nível 30.</li></ul></div></div>`;
@@ -4777,7 +4904,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
