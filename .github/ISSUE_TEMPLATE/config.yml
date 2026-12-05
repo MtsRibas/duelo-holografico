@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Jogar no navegador
+    url: https://gabriel01dev.github.io/duelo-holografico/
+    about: Versão do jogo que roda direto no navegador.
+  - name: Política de privacidade
+    url: https://gabriel01dev.github.io/duelo-holografico/privacidade.html
+    about: Quais dados o jogo usa.

@@ -1,0 +1,9 @@
+{
+  "nota": "Configuração do online do Holobeasts. Veja servidor/LEIA-ME.md. peer.host vazio = servidor público do PeerJS.",
+  "peer": { "host": "", "port": 443, "secure": true, "path": "/peerjs" },
+  "ice": [
+    { "urls": "stun:stun.l.google.com:19302" },
+    { "urls": "stun:stun1.l.google.com:19302" },
+    { "urls": "stun:stun.cloudflare.com:3478" }
+  ]
+}

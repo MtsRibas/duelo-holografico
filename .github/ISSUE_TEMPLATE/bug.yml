@@ -1,0 +1,47 @@
+name: Relatar um problema
+description: Algo deu errado no jogo (travou, erro visual, regra estranha, online não conecta…)
+title: "[Problema] "
+labels: ["problema"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar! **Este relato é público:** não escreva seu nome real, e-mail, telefone ou endereço.
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      placeholder: Ex.: no duelo, depois de usar a magia Raízes Pegajosas, o jogo travou.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como fazer acontecer de novo?
+      placeholder: |
+        1. Abri o Treino
+        2. Escolhi o deck…
+        3. …
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde você joga?
+      options:
+        - Windows (EXE)
+        - Android (APK)
+        - Navegador (site do jogo)
+        - Versão sem instalar (arquivo HTML)
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do jogo
+      description: Aparece nas novidades/atualização. Se não souber, deixe em branco.
+      placeholder: "25"
+  - type: textarea
+    id: prints
+    attributes:
+      label: Prints ou vídeo (opcional)
+      description: Arraste as imagens para cá.

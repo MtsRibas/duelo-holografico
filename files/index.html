@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
-<title>Duelo Holográfico</title><script>window.DH_EXE=true</script>
+<title>Holobeasts</title><script>window.DH_EXE=true</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 
 
@@ -2059,7 +2059,7 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
 
-<div id="boot" aria-hidden="true"><div class="bt-art"></div><div class="bt-in"><div class="bt-mark"><svg viewBox="0 0 64 64"><path d="M32 4 58 19v26L32 60 6 45V19z"/><path d="M32 16 46 24v16L32 48 18 40V24z"/></svg></div><div class="bt-t">Duelo <b>Holográfico</b></div><div class="bt-bar"><i id="btBar"></i></div><div class="bt-s" id="btS">Iniciando…</div><div class="bt-tip" id="btTip"></div></div></div>
+<div id="boot" aria-hidden="true"><div class="bt-art"></div><div class="bt-in"><div class="bt-mark"><svg viewBox="0 0 64 64"><path d="M32 4 58 19v26L32 60 6 45V19z"/><path d="M32 16 46 24v16L32 48 18 40V24z"/></svg></div><div class="bt-t">Holo<b>beasts</b></div><div class="bt-bar"><i id="btBar"></i></div><div class="bt-s" id="btS">Iniciando…</div><div class="bt-tip" id="btTip"></div></div></div>
 <header id="tbar">
   <button class="tb-prof" data-a="prof" title="Seu perfil"><span class="lvring" id="tbRing"><i class="avt" id="tbAv">D</i><em id="tbLv">1</em></span><span class="tb-pi"><b id="tbNick">Duelista</b><u><i id="tbXp"></i></u></span></button>
   <div class="tb-chip pw" title="Poder do seu deck: soma do nível das 6 criaturas. É usado para encontrar oponentes parecidos."><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b id="tbPw">600</b><span>Poder</span></div>
@@ -2084,7 +2084,7 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
       <button class="sbtn cosbtn" data-a="cos"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.7-9-7.7z"/><circle cx="7.5" cy="11.5" r="1.3"/><circle cx="10" cy="7.3" r="1.3"/><circle cx="15" cy="7.8" r="1.3"/></svg></i><b>Visual</b></button>
     </div>
     <div class="lb-mid">
-      <div class="lb-logo">Duelo <b>Holográfico</b></div>
+      <div class="lb-logo">Holo<b>beasts</b></div>
       <button class="lb-pass" data-a="pass"><span class="lp-t">Passe · Temporada 1</span><span class="lp-lv">Nv <b data-passlv>0</b></span><u><i data-passbar></i></u><em data-passn hidden>0</em></button>
       <div class="lb-news" id="lbNews"></div>
       <div class="show" id="mShow"><div class="fan" id="mFan"></div><div class="mcap" id="mCap"></div></div>
@@ -2191,7 +2191,7 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
 
 <section id="s-game" class="screen" hidden data-gt="scan">
   <header class="gbar">
-    <div class="brand">Duelo Holográfico</div>
+    <div class="brand">Holobeasts</div>
     <div class="tinfo" id="gInfo"></div>
     <div class="grow"></div>
     <button class="btn pri" data-a="end" id="gEnd"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19.5 7"/></svg><span class="l">Encerrar turno</span></button>
@@ -2283,26 +2283,26 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=24,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=25,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
-['c1','Tronco','vale',45,70,55,60,40,['terra'],1,{k:'armor',v:3,n:'Casca de Carvalho'}],
-['c2','Zuzu','vale',55,55,65,80,80,['ar'],2,{k:'elb',el:'ar',v:10,n:'Canto do Vento'}],
-['c3','Cogu','vale',40,60,35,75,40,['agua','terra'],3,{k:'thorns',v:3,n:'Esporos Urticantes'}],
-['c4','Espinho','vale',60,85,75,45,35,['terra'],0,{k:'ward',n:'Muralha Viva'}],
-['c5','Caveirão','sombra',40,65,70,45,50,['fogo','terra'],1,{k:'hunt',v:5,n:'Coração de Brasa'}],
-['c6','Capuz','sombra',60,55,65,55,90,['fogo'],1,{k:'first',n:'Golpe da Penumbra'}],
-['c7','Ossudo','sombra',40,75,80,35,35,['terra'],0,{k:'vamp',v:3,n:'Fome Insaciável'}],
-['c8','Bruxa','sombra',65,45,45,90,60,['fogo','ar'],3,{k:'intim',s:'sab',v:20,n:'Voz Oca'}],
-['c9','Asinha','dunas',50,60,75,55,95,['ar'],1,{k:'swift',n:'Passo de Miragem'}],
-['c10','Olhão','dunas',45,65,70,50,75,['fogo','terra'],1,{k:'pure',n:'Ferrão Venenoso'}],
-['c11','Galhudo','dunas',45,50,40,85,70,['ar','fogo'],2,{k:'intim',s:'vel',v:15,n:'Véu de Areia'}],
-['c12','Pimenta','dunas',50,70,55,55,80,['fogo'],1,{k:'swift',n:'Corrida Rubra'}],
-['c13','Gota','abismo',45,55,60,90,55,['agua'],3,{k:'regen',v:8,n:'Maré Curativa'}],
-['c14','Pinça','abismo',40,70,65,45,30,['agua','terra'],0,{k:'armor',v:2,n:'Carapaça Abissal'}],
-['c15','Choque','abismo',45,60,60,60,85,['agua','ar'],1,{k:'elb',el:'agua',v:5,n:'Descarga'}],
-['c16','Lulão','abismo',40,65,95,60,35,['agua'],1,{k:'vamp',v:4,n:'Mandíbula Voraz'}],
+['c1','Barkling','vale',45,70,55,60,40,['terra'],1,{k:'armor',v:3,n:'Casca de Carvalho'}],
+['c2','Buzzle','vale',55,55,65,80,80,['ar'],2,{k:'elb',el:'ar',v:10,n:'Canto do Vento'}],
+['c3','Sporo','vale',40,60,35,75,40,['agua','terra'],3,{k:'thorns',v:3,n:'Esporos Urticantes'}],
+['c4','Bramblor','vale',60,85,75,45,35,['terra'],0,{k:'ward',n:'Muralha Viva'}],
+['c5','Ashskull','sombra',40,65,70,45,50,['fogo','terra'],1,{k:'hunt',v:5,n:'Coração de Brasa'}],
+['c6','Duskhood','sombra',60,55,65,55,90,['fogo'],1,{k:'first',n:'Golpe da Penumbra'}],
+['c7','Gnawbone','sombra',40,75,80,35,35,['terra'],0,{k:'vamp',v:3,n:'Fome Insaciável'}],
+['c8','Hexie','sombra',65,45,45,90,60,['fogo','ar'],3,{k:'intim',s:'sab',v:20,n:'Voz Oca'}],
+['c9','Flitwing','dunas',50,60,75,55,95,['ar'],1,{k:'swift',n:'Passo de Miragem'}],
+['c10','Stingeye','dunas',45,65,70,50,75,['fogo','terra'],1,{k:'pure',n:'Ferrão Venenoso'}],
+['c11','Dunehorn','dunas',45,50,40,85,70,['ar','fogo'],2,{k:'intim',s:'vel',v:15,n:'Véu de Areia'}],
+['c12','Chilimp','dunas',50,70,55,55,80,['fogo'],1,{k:'swift',n:'Corrida Rubra'}],
+['c13','Dewby','abismo',45,55,60,90,55,['agua'],3,{k:'regen',v:8,n:'Maré Curativa'}],
+['c14','Snapclaw','abismo',40,70,65,45,30,['agua','terra'],0,{k:'armor',v:2,n:'Carapaça Abissal'}],
+['c15','Voltfin','abismo',45,60,60,60,85,['agua','ar'],1,{k:'elb',el:'agua',v:5,n:'Descarga'}],
+['c16','Inkmaw','abismo',40,65,95,60,35,['agua'],1,{k:'vamp',v:4,n:'Mandíbula Voraz'}],
 ].map(([id,n,tr,e,cor,pod,sab,vel,el,m,ab])=>({id,t:'cri',n,tr,e,cor,pod,sab,vel,el,m,ab}));
 const EQ=[
 ['g1','Lâmina de Obsidiana','blade',{pod:15}],
@@ -4252,7 +4252,7 @@ function settingsPanel(tab){
  if(tab==='cred')body=credHTML();
  if(tab==='priv')body=privHTML();
  if(tab==='graf')body=`<div class="fld"><span>Qualidade 3D</span><div class="seg">${[['ultra','Ultra'],['alta','Alta'],['media','Média'],['baixa','Baixa']].map(([k,n])=>`<button class="${GFX.q===k?'on':''}" data-a="stgfx" data-v="${k}">${n}</button>`).join('')}</div></div><p class="mut sm"><b>Ultra:</b> texturas 4K, brilho intenso, sombras em alta definição. <b>Alta:</b> texturas 4K e brilho. <b>Média:</b> texturas 2K, sem brilho (padrão em celulares). <b>Baixa:</b> visual simples e sem sombras, para aparelhos modestos. Vale a partir da próxima cena 3D.</p>`;
- if(tab==='jogo')body=`<div class="fld"><span>Velocidade das animações</span><div class="seg"><button class="${!S.fast?'on':''}" data-a="stspd" data-v="0">Normal</button><button class="${S.fast?'on':''}" data-a="stspd" data-v="1">Rápida</button></div></div><div class="fld"><span>Tutorial</span><button class="btn" data-a="sttut">Mostrar de novo na próxima partida</button></div><div class="fld"><span>Progresso</span><button class="btn" data-a="streset">Zerar estatísticas</button></div>`;
+ if(tab==='jogo')body=`<div class="fld"><span>Velocidade das animações</span><div class="seg"><button class="${!S.fast?'on':''}" data-a="stspd" data-v="0">Normal</button><button class="${S.fast?'on':''}" data-a="stspd" data-v="1">Rápida</button></div></div><div class="fld"><span>Tutorial</span><button class="btn" data-a="sttut">Mostrar de novo na próxima partida</button></div><div class="fld"><span>Progresso</span><button class="btn" data-a="streset">Zerar estatísticas</button></div><div class="fld"><span>Ajuda</span><button class="btn" data-a="stbug">Relatar um problema</button><button class="btn" data-a="stsite">Site do jogo</button></div><p class="mut sm">O relato abre a página do projeto no GitHub (precisa de uma conta gratuita). Ele fica público: não escreva seu nome real, e-mail ou telefone.</p>`;
  openModal(`<div class="box set6"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Configurações</h2><div class="stabs">${Object.entries(T).map(([k,n])=>`<button class="${k===tab?'on':''}" data-a="sttab" data-v="${k}">${n}</button>`).join('')}</div><div class="sbody">${body}</div><div class="row"><button class="btn pri" data-a="close">Concluir</button></div></div>`);
  {const o=document.querySelector('.set6 .stabs .on');if(o&&o.scrollIntoView)try{o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
  UI.stTab=tab;
@@ -4270,6 +4270,8 @@ document.addEventListener('click',e=>{
   stspd:()=>{S.fast=v==='1';SPD=S.fast?.45:1;settingsPanel('jogo');sfx('click')},
   sttut:()=>{try{localStorage.removeItem('dh-tut')}catch(e){}toast('O tutorial será oferecido na próxima partida.');sfx('click')},
   streset:()=>{Object.assign(PROF,{xp:0,w:0,l:0,ow:0,ol:0,best:0,streak:0});profSave();toast('Estatísticas zeradas.');sfx('click')},
+  stbug:()=>{openExt('https://github.com/gabriel01dev/duelo-holografico/issues/new/choose');sfx('click')},
+  stsite:()=>{openExt('https://gabriel01dev.github.io/duelo-holografico/');sfx('click')},
   copycode:()=>{const t=PROF.code;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado: '+t),()=>toast('Seu código: '+t));sfx('click')},
  };
  if(a==='close')nickCommit();
@@ -4309,12 +4311,37 @@ async function roomInit(){
   pushLobby();netRefresh();
  }catch(e){console.warn('sala indisponível',e)}
 }
+
+/* ---------- v25: servidor de conexão e STUN/TURN configuráveis ----------
+   net.json no repositório decide qual servidor de sinalização (PeerJS) e quais servidores
+   STUN/TURN todos usam. Assim dá para trocar de servidor sem lançar versão nova. */
+const NETCFG_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/net.json';
+const ICE_DEF=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
+let NETCFG=null;
+try{NETCFG=JSON.parse(localStorage.getItem('dh-netcfg')||'null')}catch(e){}
+async function netCfgLoad(){
+ if(window.DH_NETCFG){NETCFG=window.DH_NETCFG;return}
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+  const r=await fetch(NETCFG_URL+'?t='+Math.floor(Date.now()/600000),{signal:c.signal,cache:'no-store'});clearTimeout(t);
+  if(r.ok){const j=await r.json();if(j&&typeof j==='object'){NETCFG=j;try{localStorage.setItem('dh-netcfg',JSON.stringify(j))}catch(e){}}}
+ }catch(e){}
+}
+function peerOpt(){
+ const c=NETCFG||{},o={debug:0,config:{iceServers:(Array.isArray(c.ice)&&c.ice.length?c.ice:ICE_DEF)}};
+ const p=c.peer;if(p&&typeof p.host==='string'&&/^[a-z0-9.-]+$/i.test(p.host)){o.host=p.host;o.port=+p.port||443;o.secure=p.secure!==false;o.path=typeof p.path==='string'?p.path:'/';if(p.key)o.key=String(p.key)}
+ return o}
+function openExt(u){
+ const short=u.replace(/^https:\/\//,'').replace(/\/$/,'');if(location.host==='duelo.app'){toast('Abrindo no navegador: '+short);location.href=u;return}
+ let w=null;try{w=window.open(u,'_blank')}catch(e){}
+ if(w){try{w.opener=null}catch(e){}}else toast('Abra no navegador: '+short);
+}
 /* ---------- transporte 2: P2P (PeerJS / WebRTC) ---------- */
 function loadPeerJS(){if(window.Peer)return Promise.resolve(true);return new Promise(res=>{const s=document.createElement('script');s.src=PEERJS;s.onload=()=>res(!!window.Peer);s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!window.Peer),15000)})}
 async function p2pInit(){
  if(window.DH_NOP2P)return;NET.p2p='loading';netRefresh();
+ await netCfgLoad();
  if(!await loadPeerJS()){NET.p2p='off';netRefresh();return}
- let pr;try{pr=new window.Peer(PFX+PROF.code.toLowerCase(),{debug:0})}catch(e){NET.p2p='off';netRefresh();return}
+ let pr;try{pr=new window.Peer(PFX+PROF.code.toLowerCase(),peerOpt())}catch(e){NET.p2p='off';netRefresh();return}
  NET.peer=pr;
  pr.on('open',()=>{NET.p2p='on';netRefresh();p2pDial();pushLobby()});
  pr.on('connection',c=>p2pWire(c));
@@ -4713,7 +4740,7 @@ function mmEntry(){return {v:DH_VER,h:S.hero.av,code:PROF.code,n:clean(PROF.nick
 /* ---------- P2P: saguão ---------- */
 function mmHubJoin(){
  if(!MM.on||MM.found||MM.hub||MM.hc)return;
- let hp;try{hp=new window.Peer(HUB_ID,{debug:0})}catch(e){return mmClient()}
+ let hp;try{hp=new window.Peer(HUB_ID,peerOpt())}catch(e){return mmClient()}
  hp.on('open',()=>{if(!MM.on){try{hp.destroy()}catch(e){}return}MM.hub=hp;MM.list.clear();MM.list.set(PROF.code,{...mmEntry(),self:true,t0:Date.now(),seen:Date.now()});
   hp.on('connection',c=>{c.on('data',d=>{if(!d||typeof d!=='object'||!MM.hub)return;const code=String(d.code||'');if(!/^DH-[A-Z0-9]{6}$/.test(code)||code===PROF.code)return;
     if(d.t==='q'){const o=MM.list.get(code);MM.list.set(code,{code,n:clean(d.n),col:d.col|0,lv:d.lv|0,pw:Math.max(0,Math.min(2000,d.pw|0)),h:String(d.h||'').slice(0,12),c,t0:o?o.t0:Date.now(),seen:Date.now()})}
@@ -4893,7 +4920,7 @@ function renderPass(){
  el.innerHTML=`<div class="ps-head pan"><div class="ps-lv"><b>${t}</b><span>nível</span></div><div class="ps-i"><b>${esc(SEASON.n)}</b><div class="ps-bar"><i style="width:${t>=PTIERS?100:cur/SEASON.per*100}%"></i><em>${t>=PTIERS?'Completo':`${cur} / ${SEASON.per}`}</em></div><span>${t>=PTIERS?'Passe completo!':`${cur} / ${SEASON.per} XP para o nível ${t+1}`} · termina em ${seasonDays()} dias</span></div><button class="btn pri" data-a="pclaimall" ${passReady()?'':'disabled'}>Resgatar tudo</button></div>
  <div class="ps-track" id="psTrack">${tiers.join('')}</div>
  <div class="ps-grid"><div class="pan ps-m"><h3>Missões diárias <small>renovam à meia-noite</small></h3>${D.m.map(x=>{const M=MPOOL.find(y=>y.id===x.id);if(!M)return '';const done=x.p>=M.g;return `<div class="pm ${x.c?'got':done?'ready':''}"><div class="pm-i"><b>${esc(M.n)}</b><u><i style="width:${Math.min(100,x.p/M.g*100)}%"></i></u><span>${x.p} / ${M.g}</span></div><button class="btn ${done&&!x.c?'pri':''} sm" data-a="pmis" data-v="${x.id}" ${done&&!x.c?'':'disabled'}>${x.c?'Feito':`+${M.xp} XP`}</button></div>`}).join('')}</div>
- <div class="pan ps-how"><h3>Como ganhar XP do passe</h3><ul><li><b>Qualquer partida</b> conta, inclusive o Treino: vitória +120, derrota +50.</li><li><b>Cada duelo vencido</b> na arena: +10.</li><li><b>Missões diárias</b>: 3 por dia, de 60 a 160 XP.</li><li>A cada ${SEASON.per} XP você sobe um nível e libera uma recompensa: caixas, cópias para evoluir suas criaturas e itens exclusivos como <b>Gota</b>, <b>Yumi</b>, <b>Dante</b> e o lendário <b>Lulão</b> no nível 30.</li></ul></div></div>`;
+ <div class="pan ps-how"><h3>Como ganhar XP do passe</h3><ul><li><b>Qualquer partida</b> conta, inclusive o Treino: vitória +120, derrota +50.</li><li><b>Cada duelo vencido</b> na arena: +10.</li><li><b>Missões diárias</b>: 3 por dia, de 60 a 160 XP.</li><li>A cada ${SEASON.per} XP você sobe um nível e libera uma recompensa: caixas, cópias para evoluir suas criaturas e itens exclusivos como <b>Dewby</b>, <b>Yumi</b>, <b>Dante</b> e o lendário <b>Inkmaw</b> no nível 30.</li></ul></div></div>`;
  requestAnimationFrame(()=>{const tr=$('#psTrack'),n=tr&&tr.querySelector('.pt.ready,.pt.next');if(n)tr.scrollLeft=Math.max(0,n.offsetLeft-tr.clientWidth/2+n.clientWidth/2)});
 }
 function freeBox(){const x=Math.random(),t=x<.07?'lendaria':x<.35?'rara':'comum';giveBox(t,'Caixa grátis');COL.boxes.unshift(COL.boxes.pop());colSave()}
@@ -5012,7 +5039,7 @@ const MONX={
  c4:{s:1.32,w:1.22,t:'#2f6b2a',k:.28,g:'#ffd166',gi:.05,a:[['shield','#ffd166'],['rocks','#8a7a5a']],tag:'Cacto-muralha gigante'},
  c5:{s:1.14,w:1.08,t:'#2a221e',k:.7,g:'#ff4a12',gi:.18,a:[['embers','#ff7a2a'],['flames','#ff5a1a']],tag:'Guerreiro de ossos em brasa'},
  c6:{s:1.0,w:.92,t:'#40205e',k:.6,g:'#b04cff',gi:.32,a:[['wisps','#b04cff'],['blades','#d9b8ff']],tag:'Assassina das sombras roxas'},
- c7:{s:.82,w:1.18,t:'#7c9136',k:.5,g:'#b6ff3a',gi:.18,a:[['orbs','#ff2d4a'],['mist','#6a8a2a']],tag:'Ossudo faminto e atarracado'},
+ c7:{s:.82,w:1.18,t:'#7c9136',k:.5,g:'#b6ff3a',gi:.18,a:[['orbs','#ff2d4a'],['mist','#6a8a2a']],tag:'Gnawbone faminto e atarracado'},
  c8:{s:1.12,w:1,t:'#cfeaff',k:.6,g:'#6fd8ff',gi:.55,op:.82,a:[['crown','#ffd75e'],['wisps','#6fd8ff'],['halo','#6fd8ff']],tag:'Espectro-mago translúcido e coroado'},
  c9:{s:.9,w:1,t:'#d8b46a',k:.4,g:'#ffe6a8',gi:.08,a:[['windRings','#f2d9a0'],['sand','#e8c27a']],tag:'Morcego das dunas rápido como o vento'},
  c10:{s:1.04,w:1.16,t:'#c0582a',k:.5,g:'#ff7a2a',gi:.14,a:[['stinger','#7a2a10'],['embers','#ffb347']],tag:'Ciclope-escorpião de ferrão venenoso'},
@@ -5107,17 +5134,17 @@ function portraits(){
 /* A fúria enche com o dano causado (×1,5) e recebido (×2,5). Com 100 de fúria, a criatura pode usar o Golpe Supremo no lugar de uma carta. */
 const SUP={
  c1:{n:'Raízes Ancestrais',b:14,el:{terra:8},fx:{stun:1},d:'Raízes prendem o rival: ele perde o próximo golpe.'},
- c2:{n:'Ciclone Esmeralda',b:12,el:{ar:10},fx:{evade:1},d:'Zuzu vira vento: o próximo ataque contra ela erra.'},
+ c2:{n:'Ciclone Esmeralda',b:12,el:{ar:10},fx:{evade:1},d:'Buzzle vira vento: o próximo ataque contra ela erra.'},
  c3:{n:'Chuva de Esporos',b:10,el:{agua:6,terra:6},fx:{burn:[4,3],bn:'Veneno'},d:'Envenena: 4 de dano no início dos próximos 3 turnos do rival.'},
  c4:{n:'Muralha de Pedra Viva',b:10,el:{terra:8},fx:{shield:22},d:'Ergue um escudo que absorve 22 de dano.'},
  c5:{n:'Erupção das Cinzas',b:14,el:{fogo:10},fx:{burn:[5,3],bn:'Queimadura'},d:'Queima: 5 de dano no início dos próximos 3 turnos do rival.'},
  c6:{n:'Mil Lâminas da Penumbra',b:18,el:{fogo:8},pierce:1,exe:[.4,14],d:'Ignora a defesa. +14 de dano se o rival estiver abaixo de 40% de energia.'},
- c7:{n:'Banquete Voraz',b:16,el:{terra:8},fx:{steal:1},d:'Ossudo recupera toda a energia que tirar do rival.'},
+ c7:{n:'Banquete Voraz',b:16,el:{terra:8},fx:{steal:1},d:'Gnawbone recupera toda a energia que tirar do rival.'},
  c8:{n:'Sussurro do Vazio',b:14,el:{fogo:6,ar:6},fx:{weak:2},d:'Pavor: o rival causa metade do dano nos próximos 2 golpes.'},
- c9:{n:'Tempestade de Miragens',b:6,el:{ar:5},multi:2,d:'Asinha golpeia duas vezes seguidas.'},
+ c9:{n:'Tempestade de Miragens',b:6,el:{ar:5},multi:2,d:'Flitwing golpeia duas vezes seguidas.'},
  c10:{n:'Ferrão Letal',b:12,el:{terra:6},pierce:1,fx:{burn:[6,3],bn:'Veneno'},d:'Ignora a defesa e envenena: 6 de dano por 3 turnos.'},
  c11:{n:'Véu de Areia Escaldante',b:12,el:{ar:6,fogo:6},fx:{evade:1,weak:1},d:'Cega o rival: o próximo ataque dele erra e o seguinte causa metade.'},
- c12:{n:'Investida Rubra',b:16,el:{fogo:10},fx:{again:1},d:'Pimenta ataca e ganha um golpe extra logo em seguida.'},
+ c12:{n:'Investida Rubra',b:16,el:{fogo:10},fx:{again:1},d:'Chilimp ataca e ganha um golpe extra logo em seguida.'},
  c13:{n:'Maré Restauradora',b:10,el:{agua:8},fx:{heal:26},d:'Golpeia e recupera 26 de energia.'},
  c14:{n:'Carapaça do Abismo',b:12,el:{agua:6},fx:{shield:18,rage:8},d:'Escudo de 18 e +8 de dano no próximo golpe.'},
  c15:{n:'Descarga Voltaica',b:14,el:{agua:6,ar:6},fx:{stun:1},d:'Paralisa o rival: ele perde o próximo golpe.'},
@@ -5243,9 +5270,9 @@ const TOWER=[
  {n:'Guardiã das Dunas',rv:'dunas',df:0,lv:0,ar:'outono',xp:90,box:'comum',d:'Rápida e traiçoeira como a areia.'},
  {n:'Pescador do Abismo',rv:'abismo',df:1,lv:0,ar:'recife',xp:100,box:'comum',d:'Criaturas da água que se curam.'},
  {n:'Sombra Errante',rv:'sombra',df:1,lv:1,ar:'cemiterio',xp:110,box:'comum',d:'Ataca primeiro e drena energia.'},
- {n:'Caveirão, Rei das Cinzas',rv:'sombra',df:1,lv:1,ar:'cratera',xp:180,box:'rara',boss:1,hero:'dante',d:'Chefe: criaturas com +25% de energia.'},
+ {n:'Ashskull, Rei das Cinzas',rv:'sombra',df:1,lv:1,ar:'cratera',xp:180,box:'rara',boss:1,hero:'dante',d:'Chefe: criaturas com +25% de energia.'},
  {n:'Sentinela Gelada',rv:'vale',df:1,lv:1,ar:'pinhal',xp:130,box:'comum',d:'Defesa alta e paciência infinita.'},
- {n:'Bruxa do Pântano',rv:'abismo',df:2,lv:1,ar:'pantano',xp:140,box:'rara',d:'Joga com o deck mais otimizado.'},
+ {n:'Hexie do Pântano',rv:'abismo',df:2,lv:1,ar:'pantano',xp:140,box:'rara',d:'Joga com o deck mais otimizado.'},
  {n:'Senhor da Masmorra',rv:'sombra',df:2,lv:2,ar:'masmorra',xp:150,box:'comum',d:'Criaturas dois níveis acima.'},
  {n:'Tempestade Dourada',rv:'dunas',df:2,lv:2,ar:'torres',xp:160,box:'rara',d:'Velocidade absurda e golpes fortes.'},
  {n:'Arconte do Crepúsculo',rv:'rand',df:2,lv:3,ar:'torres',xp:300,box:'lendaria',boss:1,hero:'iara',d:'Chefe final: +25% de energia e níveis no máximo.'},
@@ -5794,7 +5821,7 @@ function updGate(r){
  if(UPD.on)return;UPD.on=true;UPD.pending=null;
  try{if(typeof MM!=='undefined'&&MM.on)mmStop()}catch(e){}try{closeModal()}catch(e){}
  const el=document.createElement('div');el.id='upd';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
- el.innerHTML=`<div class="up-bg"></div><div class="up-in"><div class="up-k">Atualização obrigatória</div><h2>Nova versão do Duelo Holográfico</h2>
+ el.innerHTML=`<div class="up-bg"></div><div class="up-in"><div class="up-k">Atualização obrigatória</div><h2>Nova versão do Holobeasts</h2>
  <div class="up-v"><span>Versão ${r.cur|0}</span><b>→</b><span class="nw">Versão ${r.latest|0}</span></div>
  ${(r.notes||[]).length?`<ul class="up-n">${r.notes.slice(0,8).map(n=>`<li>${esc(String(n))}</li>`).join('')}</ul>`:''}
  <div class="up-bar"><i id="upBar"></i></div><div class="up-s" id="upS"></div><div class="up-b" id="upB"></div>
@@ -6043,7 +6070,7 @@ function credHTML(){
  const row=([a,b,c])=>`<li><b>${esc(a)}<small>${esc(b)}</small></b><i title="${esc(LIC19[c]||'')}">${esc(c)}</i></li>`;
  const sec=(t,L,src)=>`<h4>${t}</h4>${src?`<p class="lic">Fonte: ${src}</p>`:''}<ul>${L.map(row).join('')}</ul>`;
  return `<div class="cred">
- <p class="lic">Duelo Holográfico é um jogo independente e original. Obrigado a todos que liberaram suas obras para uso livre.</p>
+ <p class="lic">Holobeasts é um jogo independente e original. Obrigado a todos que liberaram suas obras para uso livre.</p>
  ${sec('Músicas',MUS,'OpenGameArt.org')}
  ${sec('Efeitos sonoros',SFX,'OpenGameArt.org e kenney.nl')}
  <p class="lic">Os sons foram cortados, mixados e normalizados para o jogo. As músicas foram convertidas e algumas foram encurtadas para tocar em loop.</p>
@@ -6062,21 +6089,22 @@ const PRIV19_DATA='5 de dezembro de 2026';
 function privHTML(){
  return `<div class="priv">
  <p class="upd">Última atualização: ${PRIV19_DATA}</p>
- <p>Este texto explica, de forma simples, quais dados o Duelo Holográfico usa. O jogo não tem anúncios, não tem compras, não usa rastreadores e não pede seu nome real, e-mail ou telefone.</p>
+ <p>Este texto explica, de forma simples, quais dados o Holobeasts usa. O jogo não tem anúncios, não tem compras, não usa rastreadores e não pede seu nome real, e-mail ou telefone.</p>
  <h4>1. O que fica no seu aparelho</h4>
  <p>Seu progresso é guardado só no armazenamento local deste aparelho (navegador ou app):</p>
  <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
  <p>Não existe conta nem servidor do jogo guardando esses dados. Se você apagar os dados do navegador ou desinstalar o app, o progresso é perdido.</p>
  <h4>2. Jogar online</h4>
- <p>As partidas online usam a biblioteca PeerJS. Um servidor público de sinalização (<code>0.peerjs.com</code>) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN públicos podem ajudar na conexão.</p>
+ <p>As partidas online usam a biblioteca PeerJS. Um servidor de sinalização (o público do PeerJS, <code>0.peerjs.com</code>, ou um servidor próprio do projeto) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN (por exemplo do Google e da Cloudflare) ajudam na conexão e, quando a conexão direta não é possível, podem repassar os dados da partida. O jogo baixa do GitHub a lista desses servidores (<code>net.json</code>).</p>
  <p>Quando você está online, o jogo envia aos outros jogadores e ao saguão: apelido, cor do avatar, código de amigo, nível, duelista escolhido, poder do deck, seu status (livre, na fila ou em partida), convites e até 40 códigos de amigo. Durante uma partida são enviados o seu deck e as suas jogadas.</p>
  <p>Como em qualquer conexão direta pela internet, o <b>endereço IP</b> do seu aparelho pode ser visto pelo outro jogador e pelos servidores de conexão. O jogo não guarda IPs. Se não quiser compartilhar esses dados, jogue só contra o computador e na Torre.</p>
  <h4>3. Atualizações e arquivos</h4>
- <p>As versões para Windows e Android consultam o GitHub (<code>raw.githubusercontent.com</code>) para baixar atualizações. A versão para navegador carrega fontes do Google Fonts e bibliotecas do jsDelivr. Esses serviços recebem o seu IP como em qualquer acesso à internet e seguem as próprias políticas de privacidade.</p>
+ <p>As versões para Windows e Android consultam o GitHub (<code>raw.githubusercontent.com</code>) para baixar atualizações. A versão para navegador fica hospedada no GitHub Pages (<code>gabriel01dev.github.io</code>) e carrega fontes do Google Fonts e bibliotecas do jsDelivr. Esses serviços recebem o seu IP como em qualquer acesso à internet e seguem as próprias políticas de privacidade.</p>
  <h4>4. Crianças</h4>
  <p>O jogo não pede dados pessoais. Ainda assim, recomendamos que crianças joguem online com a orientação de um responsável e não usem o nome real como apelido.</p>
  <h4>5. Seus direitos (LGPD)</h4>
- <p>Como os dados ficam no seu aparelho, você tem controle total: pode ver, mudar o apelido a qualquer momento e apagar tudo com o botão abaixo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>).</p>
+ <p>Como os dados ficam no seu aparelho, você tem controle total: pode ver, mudar o apelido a qualquer momento e apagar tudo com o botão abaixo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
+ <p>Esta política também está publicada em <code>gabriel01dev.github.io/duelo-holografico/privacidade.html</code>.</p>
  <h4>6. Mudanças</h4>
  <p>Se esta política mudar, a data acima será atualizada e a novidade aparecerá no jogo.</p>
  <div class="danger"><b>Apagar todos os dados deste aparelho</b><p class="mut sm">Remove perfil, coleção, decks, amigos e configurações. Não dá para desfazer.</p><button class="btn" data-a="stwipe" id="stWipe">Apagar tudo</button></div>
@@ -6375,7 +6403,7 @@ async function cineIntro(){
  if(!cineOn()||!S.g)return;
  const g=S.g,pa=heroOf('p'),ra=heroOf('a'),L=cineLayer();newSkip();
  L.className='on intro';
- L.innerHTML=`<div class="cn-skip">Toque para pular</div><div class="cn-box"><div class="cn-tag">Duelo Holográfico · ${esc(DIFF[g.diff].n)}</div><div class="cn-vs"><div class="cn-side p"><small>Você</small><b>${esc(pa.n)}</b><span>${esc(pa.cls||'')} · ${esc(WP[g.p.w].n)}</span></div><div class="cn-x">VS</div><div class="cn-side a"><small>${esc(g.rivalName)}</small><b>${esc(ra.n)}</b><span>${esc(ra.cls||'')} · ${esc(WP[g.a.w].n)}</span></div></div><div class="cn-sub">Derrote as seis criaturas do rival</div></div>`;
+ L.innerHTML=`<div class="cn-skip">Toque para pular</div><div class="cn-box"><div class="cn-tag">Holobeasts · ${esc(DIFF[g.diff].n)}</div><div class="cn-vs"><div class="cn-side p"><small>Você</small><b>${esc(pa.n)}</b><span>${esc(pa.cls||'')} · ${esc(WP[g.p.w].n)}</span></div><div class="cn-x">VS</div><div class="cn-side a"><small>${esc(g.rivalName)}</small><b>${esc(ra.n)}</b><span>${esc(ra.cls||'')} · ${esc(WP[g.a.w].n)}</span></div></div><div class="cn-sub">Derrote as seis criaturas do rival</div></div>`;
  bars(true);sfx('riser');b3fly(3600);
  await cwait(900);if(S.g!==g)return cineClose(L);L.classList.add('s2');sfx('gong');
  await cwait(2400);b3fly(0);await cineClose(L);

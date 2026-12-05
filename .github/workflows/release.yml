@@ -31,5 +31,5 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME#bin-}"
           gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes 2>/dev/null || true
-          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "Duelo Holográfico $TAG" --notes-file notes.md --target main --latest
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "Holobeasts $TAG" --notes-file notes.md --target main --latest
           git push origin --delete "$GITHUB_REF_NAME"

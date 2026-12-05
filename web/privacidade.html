@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de privacidade · Holobeasts</title>
+<style>
+:root{--bg:#f4f6fb;--fg:#1a2033;--mut:#5a6380;--card:#fff;--ln:#dfe3ee;--ac:#2f6fe0}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1426;--fg:#e8edf8;--mut:#9aa6c4;--card:#16203a;--ln:#26324f;--ac:#7cb0ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:24px 22px}
+h1{font-size:28px;margin:0 0 4px} h4{font-size:18px;margin:26px 0 6px}
+.upd{color:var(--mut);margin-top:0} code{background:color-mix(in srgb,var(--ac) 12%,transparent);padding:1px 5px;border-radius:5px;font-size:.92em;word-break:break-all}
+a{color:var(--ac)} ul{padding-left:22px} nav{margin-bottom:16px}
+</style></head><body><main>
+<nav><a href="./">← Jogar Holobeasts</a></nav>
+<div class="card"><h1>Política de privacidade</h1>
+
+ <p class="upd">Última atualização: 5 de dezembro de 2026</p>
+ <p>Este texto explica, de forma simples, quais dados o Holobeasts usa. O jogo não tem anúncios, não tem compras, não usa rastreadores e não pede seu nome real, e-mail ou telefone.</p>
+ <h4>1. O que fica no seu aparelho</h4>
+ <p>Seu progresso é guardado só no armazenamento local deste aparelho (navegador ou app):</p>
+ <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
+ <p>Não existe conta nem servidor do jogo guardando esses dados. Se você apagar os dados do navegador ou desinstalar o app, o progresso é perdido. No jogo, em Configurações › Privacidade, há um botão para apagar tudo.</p>
+ <h4>2. Jogar online</h4>
+ <p>As partidas online usam a biblioteca PeerJS. Um servidor de sinalização (o público do PeerJS, <code>0.peerjs.com</code>, ou um servidor próprio do projeto) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN (por exemplo do Google e da Cloudflare) ajudam na conexão e, quando a conexão direta não é possível, podem repassar os dados da partida. O jogo baixa do GitHub a lista desses servidores (<code>net.json</code>).</p>
+ <p>Quando você está online, o jogo envia aos outros jogadores e ao saguão: apelido, cor do avatar, código de amigo, nível, duelista escolhido, poder do deck, seu status (livre, na fila ou em partida), convites e até 40 códigos de amigo. Durante uma partida são enviados o seu deck e as suas jogadas.</p>
+ <p>Como em qualquer conexão direta pela internet, o <b>endereço IP</b> do seu aparelho pode ser visto pelo outro jogador e pelos servidores de conexão. O jogo não guarda IPs. Se não quiser compartilhar esses dados, jogue só contra o computador e na Torre.</p>
+ <h4>3. Atualizações e arquivos</h4>
+ <p>As versões para Windows e Android consultam o GitHub (<code>raw.githubusercontent.com</code>) para baixar atualizações. A versão para navegador fica hospedada no GitHub Pages (<code>gabriel01dev.github.io</code>) e carrega fontes do Google Fonts e bibliotecas do jsDelivr. Esses serviços recebem o seu IP como em qualquer acesso à internet e seguem as próprias políticas de privacidade.</p>
+ <h4>4. Crianças</h4>
+ <p>O jogo não pede dados pessoais. Ainda assim, recomendamos que crianças joguem online com a orientação de um responsável e não usem o nome real como apelido.</p>
+ <h4>5. Seus direitos (LGPD)</h4>
+ <p>Como os dados ficam no seu aparelho, você tem controle total: pode ver, mudar o apelido a qualquer momento e apagar tudo pelo botão em Configurações › Privacidade. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
+ <p>Esta política também está publicada em <code>gabriel01dev.github.io/duelo-holografico/privacidade.html</code>.</p>
+ <h4>6. Mudanças</h4>
+ <p>Se esta política mudar, a data acima será atualizada e a novidade aparecerá no jogo.</p>
+ 
+<h4>Contato</h4><p>Projeto no GitHub: <a href="https://github.com/gabriel01dev/duelo-holografico">github.com/gabriel01dev/duelo-holografico</a> (aba Issues).</p>
+</div></main></body></html>

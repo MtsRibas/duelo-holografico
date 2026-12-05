@@ -1,0 +1,10 @@
+# Implantação do servidor online no Render (botão "Deploy to Render" / Blueprint).
+services:
+  - type: web
+    name: holobeasts-online
+    runtime: node
+    rootDir: servidor
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /saude
