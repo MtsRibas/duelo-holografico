@@ -1782,6 +1782,74 @@ html:has(#s-game:not([hidden])),html:has(#s-game:not([hidden])) body{overflow:hi
 .priv .danger .btn{border-color:rgba(255,90,110,.7);color:#ffb3bf}
 
 .ins-img>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+/* ===== v20: fundo personalizável + visual minimalista ===== */
+html{background:#070b1a}
+body{background:transparent!important;background-image:none!important}
+#cosBg{position:fixed;inset:-2%;z-index:-1;pointer-events:none;background:#070b1a center/cover no-repeat;transition:filter .5s,opacity .5s,transform .8s}
+#cosBg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,22,.62) 0,rgba(5,8,22,.12) 22%,rgba(5,8,22,.08) 58%,rgba(5,8,22,.78) 100%)}
+body:not([data-scr=menu]) #cosBg{filter:blur(10px) brightness(.42) saturate(.9);transform:scale(1.05)}
+body[data-scr=game] #cosBg,body[data-scr=setup] #cosBg{opacity:0}
+#tbar{background:linear-gradient(180deg,rgba(5,8,22,.78),rgba(5,8,22,.35))!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tabbar{background:rgba(5,8,22,.72)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lbg .ray,.lbg .floor{display:none!important}
+/* menu enxuto */
+.tb-chip.boxbtn,.tb-chip.pw span,.lb-pass,.lb-deck small,.mcap span{display:none!important}
+.mcap{background:rgba(3,8,20,.45)!important;border-color:rgba(255,255,255,.08)!important;padding:5px 16px!important}
+.lb-deck span b{font-size:14px}
+.lb-help{width:52px;height:52px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(5,8,22,.45);color:var(--ink);cursor:pointer;backdrop-filter:blur(4px)}
+.lb-help svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lb-help:hover{background:rgba(255,255,255,.1)}
+.sbtn.cosbtn i{background:linear-gradient(180deg,#ff7ad9,#a64bff)!important}
+.box.hlp{width:min(380px,100%);text-align:center}
+.box.hlp .row{justify-content:center}
+@media (max-width:720px){.lb-help{position:absolute;right:12px;top:8px;width:40px;height:40px;z-index:3}.lb-help svg{width:20px;height:20px}.lb-bot{position:static}}
+/* janela Visual */
+.box.cv{width:min(900px,100%);display:flex;flex-direction:column;max-height:92svh;overflow:hidden}
+.box.cv h2{margin:0 0 4px}
+.cv-body{overflow:auto;min-height:0;flex:1;padding:2px 2px 6px;margin:0 -4px;padding-inline:4px}
+.cv-bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.cv-bg{position:relative;aspect-ratio:16/9;padding:0;border:2px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;background:#000;color:#fff;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}
+.cv-bg:hover{transform:translateY(-2px)}
+.cv-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-bg b{position:absolute;left:10px;bottom:7px;font:400 15px var(--disp);text-shadow:0 2px 8px #000}
+.cv-bg::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
+.cv-bg b,.cv-bg i{z-index:1}
+.cv-bg i{position:absolute;right:7px;top:7px;font:600 11px/1.3 Inter,sans-serif;font-style:normal;padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.65)}
+.cv-bg i.ok{background:var(--gold);color:#2a1a00}
+.cv-bg.on{border-color:var(--gold);box-shadow:0 0 22px rgba(255,200,61,.35)}
+.cv-bg.lock img{filter:grayscale(.85) brightness(.4)}
+.cv-cri{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.cv-ci{flex:0 0 auto;width:58px;height:58px;border-radius:12px;border:2px solid rgba(255,255,255,.1);background:rgba(0,0,0,.3);padding:0;position:relative;cursor:pointer;overflow:hidden}
+.cv-ci img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-ci.on{border-color:var(--gold);box-shadow:0 0 12px rgba(255,200,61,.4)}
+.cv-ci>i{position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid #0b1030;background:var(--rr)}
+.cv-ci>i.r-e{background:var(--re)}.cv-ci>i.r-l{background:var(--rl)}
+.cv-n{margin:4px 0 10px;font:400 18px var(--disp)}
+.cv-sks{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.cv-sk{--rk:var(--rc);display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px 10px;border-radius:14px;border:2px solid color-mix(in srgb,var(--rk) 40%,transparent);background:radial-gradient(90% 65% at 50% 32%,color-mix(in srgb,var(--rk) 26%,transparent),rgba(0,0,0,.28));color:var(--ink);cursor:pointer;position:relative;transition:transform .15s}
+.cv-sk:hover{transform:translateY(-2px)}
+.cv-sk.r-r{--rk:var(--rr)}.cv-sk.r-e{--rk:var(--re)}.cv-sk.r-l{--rk:var(--rl)}
+.cv-im{width:100%;aspect-ratio:4/5;display:grid;place-items:center}
+.cv-im img{width:100%;height:100%;object-fit:contain}
+.cv-sk b{font:400 15px var(--disp)}
+.cv-sk small{color:var(--rk);font:700 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.cv-sk i{font:600 11px/1.3 Inter,sans-serif;font-style:normal;color:var(--mut);text-align:center;margin-top:3px}
+.cv-sk i.ok{color:var(--gold)}
+.cv-sk.on{border-color:var(--gold);box-shadow:0 0 20px rgba(255,200,61,.35)}
+.cv-sk.lock .cv-im img{filter:saturate(.55) brightness(.6);opacity:.8}
+.cv-sk.r-l:not(.lock) .cv-im{animation:cvL 3s ease-in-out infinite}
+@keyframes cvL{50%{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--rl) 70%,transparent))}}
+.cv-sk.r-e:not(.lock) .cv-im{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--re) 50%,transparent))}
+.cv-tabs{margin-bottom:12px}
+.ins-cos{margin-top:8px}
+/* menos informação nas telas */
+.ci-use,.ci>u,.ci>small,.rleg,#cPw,.kt-in,.kt-p,.khint.tip,.lkx small,.dkp-img em small,.ps-how,.tw-tags,.dcount,.ar-rc,.ins .sx p,.ins-lv p{display:none!important}
+.h9-tag:empty{display:none}
+.ins .sxs{gap:8px}
+.ps-grid{grid-template-columns:1fr!important}
+@media (max-width:560px){.cv-sks{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cv-sk{padding:4px 4px 8px}.cv-sk b{font-size:13px}.cv-sk i{font-size:10px}.cv-bgs{grid-template-columns:1fr 1fr;gap:8px}.cv-bg b{font-size:12.5px;left:7px}.cv-bg i{font-size:9.5px;padding:2px 6px}.box.cv{padding:16px}}
+.box.cv{height:min(760px,92svh)}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -1808,7 +1876,7 @@ html:has(#s-game:not([hidden])),html:has(#s-game:not([hidden])) body{overflow:hi
     <div class="lb-side l">
       <button class="sbtn boxbtn" data-a="boxes"><i><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 5h20v4H2zM12 5v15"/></svg></i><b>Caixas</b><em data-boxn hidden>0</em><span class="free">Grátis</span></button>
       <button class="sbtn twbtn" data-a="tower"><i><svg viewBox="0 0 24 24"><path d="M7 21V9l-2-2V3h3v2h2V3h4v2h2V3h3v4l-2 2v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></i><b>Torre</b></button>
-      <button class="sbtn" data-a="online"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.9-.2 5 1.4 5.6 4.6"/></svg></i><b>Amigos</b><em class="g" id="mOnl" hidden>0</em></button>
+      <button class="sbtn cosbtn" data-a="cos"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.7-9-7.7z"/><circle cx="7.5" cy="11.5" r="1.3"/><circle cx="10" cy="7.3" r="1.3"/><circle cx="15" cy="7.8" r="1.3"/></svg></i><b>Visual</b></button>
     </div>
     <div class="lb-mid">
       <div class="lb-logo">Duelo <b>Holográfico</b></div>
@@ -1825,8 +1893,7 @@ html:has(#s-game:not([hidden])),html:has(#s-game:not([hidden])) body{overflow:hi
     <div class="lb-bot">
       <div class="lb-dw"><div id="lbDks"></div><button class="lb-deck" data-a="build" id="lbDeck" title="Seu deck"></button></div>
       <button class="battle" data-a="battle"><b>Batalhar</b><small id="lbBt">Online · Poder 600</small></button>
-      <button class="lb-tut" data-a="tut"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><path d="M12 17v.01"/></svg><span>Tutorial</span></button>
-      <button class="lb-tut lb-rules" data-a="rules"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg><span>Regras</span></button>
+      <button class="lb-help" data-a="help" title="Ajuda" aria-label="Ajuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><path d="M12 17v.01"/></svg></button>
     </div>
     <div id="mTribes" hidden></div><div id="mDeck" hidden></div>
   </div>
@@ -2010,7 +2077,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=19,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=20,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -2618,7 +2685,7 @@ function a3open(stage,loc,P,X,ar){
   for(const [u,x] of [[P,-2.4],[X,2.4]]){
    const sd=S.g[u.side],av=AVS.find(a=>a.id===sd.hero)||AVS[0],hand=x<0?-1:1;
    const humP=new THREE.Plane(V3(0,-1,0),100),monP=new THREE.Plane(V3(0,1,0),-100);
-   const hum=mkHuman(av,[humP],hand),mon=mkMonster(CARD[u.cid],[monP],hand);
+   const hum=mkHuman(av,[humP],hand),mon=skinMd(mkMonster(CARD[u.cid],[monP],hand),u.sk,[monP]);
    attachWeapon(hum,sd.w,[humP],false);attachWeapon(mon,sd.w,[monP],true);
    const grp=new THREE.Group();grp.rotation.order='ZYX';grp.position.set(x,.15,0);grp.rotation.y=x<0?Math.PI/2:-Math.PI/2;grp.add(hum.root,mon.root);sc.add(grp);
    const halo=new THREE.Mesh(gg('halo',()=>new THREE.TorusGeometry(.9,.05,6,40)),new THREE.MeshBasicMaterial({color:u.side==='p'?'#4ff0ff':'#ff5c8a',transparent:true,opacity:.85}));halo.rotation.x=Math.PI/2;halo.position.y=.03;grp.add(halo);
@@ -2753,7 +2820,7 @@ function b3sync(reach,tg,sel){
  B3.tiles.forEach((t,i)=>{const st=tg.has(i)?'tgt':reach.has(i)?'reach':(sel&&sel.alive&&sel.pos===i)?'sel':'';t.userData.st=st;t.material.emissive.set(st==='tgt'?'#ff2d6a':st==='reach'?'#17b6c8':st==='sel'?'#d4a017':'#000000');t.material.emissiveIntensity=st?.6:0});
  for(const u of gm.units){let o=B3.units.get(u.uid);
   if(!u.alive){if(o&&!o.dying){o.dying=true;const p=o.g.position.clone();p.y+=.5;B3.parts.emit('holo',p,40,1);const ob=o;tween(480,q=>ob.g.scale.setScalar(Math.max(.001,1-q))).then(()=>{B3.sc.remove(ob.g);disposeObj(ob.g);if(B3.units.get(u.uid)===ob)B3.units.delete(u.uid)})}continue}
-  if(!o){const mdl=mkMonster(CARD[u.cid],null,u.side==='p'?-1:1),msc=(mdl.glb?.62:.56)/Math.pow((MONX[u.cid]||{}).s||1,.75);mdl.root.scale.multiplyScalar(msc);const gp=new THREE.Group();gp.add(mdl.root);const ring=new THREE.Mesh(gg('bring',()=>new THREE.TorusGeometry(.68,.05,6,32)),new THREE.MeshBasicMaterial({color:u.side==='p'?'#4ff0ff':'#ff5c8a'}));ring.rotation.x=Math.PI/2;ring.position.y=.03;gp.add(ring);const spr=b3sprite();spr.sp.position.y=mdl.glb?mdl.h*msc+.32:mdl.h*.5+.42;gp.add(spr.sp);gp.userData.uid=u.uid;gp.rotation.y=u.side==='p'?Math.PI:0;const [x,z]=b3xz(u.pos);gp.position.set(x,0,z);B3.sc.add(gp);o={g:gp,mdl,ring,spr,pos:u.pos,key:'',ph:Math.random()*6};B3.units.set(u.uid,o)}
+  if(!o){const mdl=skinMd(mkMonster(CARD[u.cid],null,u.side==='p'?-1:1),u.sk,null),msc=(mdl.glb?.62:.56)/Math.pow((MONX[u.cid]||{}).s||1,.75);mdl.root.scale.multiplyScalar(msc);const gp=new THREE.Group();gp.add(mdl.root);const ring=new THREE.Mesh(gg('bring',()=>new THREE.TorusGeometry(.68,.05,6,32)),new THREE.MeshBasicMaterial({color:u.side==='p'?'#4ff0ff':'#ff5c8a'}));ring.rotation.x=Math.PI/2;ring.position.y=.03;gp.add(ring);const spr=b3sprite();spr.sp.position.y=mdl.glb?mdl.h*msc+.32:mdl.h*.5+.42;gp.add(spr.sp);gp.userData.uid=u.uid;gp.rotation.y=u.side==='p'?Math.PI:0;const [x,z]=b3xz(u.pos);gp.position.set(x,0,z);B3.sc.add(gp);o={g:gp,mdl,ring,spr,pos:u.pos,key:'',ph:Math.random()*6};B3.units.set(u.uid,o)}
   if(o.pos!==u.pos){const from=o.g.position.clone(),[x,z]=b3xz(u.pos),to=V3(x,0,z),ob=o;o.pos=u.pos;if(ob.mdl.ctl)ob.mdl.ctl.loop('walk');tween(560,p=>{ob.g.position.lerpVectors(from,to,p);ob.g.position.y=Math.sin(p*Math.PI)*(ob.mdl.ctl?.3:.55)},eio).then(()=>{if(ob.mdl.ctl)ob.mdl.ctl.loop('idle')})}
   const dim=u.moved&&u.side===gm.active,isSel=sel===u,key=[u.e,u.max,u.gearUp,dim,isSel].join();
   if(key!==o.key){o.key=key;b3draw(o.spr,u,dim);o.ring.material.color.set(isSel?'#ffd166':dim?'#4a5a62':u.side==='p'?'#4ff0ff':'#ff5c8a')}
@@ -2801,7 +2868,7 @@ function h3build(){
 async function h3test(){
  if(!H3.r||H3.busy)return;H3.busy=true;
  const cid=S.form[0]||S.deck.cri[0]||'c1';
- await need([MON_MDL[cid]],6000);H3.mon=mkMonster(CARD[cid],[H3.monP],-1);attachWeapon(H3.mon,S.hero.wp,[H3.monP],true);H3.piv.add(H3.mon.root);const top=Math.max(2.9,H3.mon.h+.5);if(H3.hum.ctl)H3.hum.ctl.once('raise',{back:false});
+ await need([MON_MDL[cid]],6000);H3.mon=skinMd(mkMonster(CARD[cid],[H3.monP],-1),cosSk(cid),[H3.monP]);attachWeapon(H3.mon,S.hero.wp,[H3.monP],true);H3.piv.add(H3.mon.root);const top=Math.max(2.9,H3.mon.h+.5);if(H3.hum.ctl)H3.hum.ctl.once('raise',{back:false});
  const ring=new THREE.Mesh(gg('ringT',()=>new THREE.TorusGeometry(.85,.045,8,40)),new THREE.MeshBasicMaterial({color:'#4ff0ff'}));ring.rotation.x=Math.PI/2;H3.piv.add(ring);
  sfx('scan');H3.monP.constant=-top;
  const sweep=(a,b)=>tween(1500,p=>{const h=a+(b-a)*p;ring.position.y=h;H3.humP.constant=h;H3.monP.constant=-h;if(Math.random()<.7)H3.parts.emit('holo',V3((Math.random()-.5)*1.2,h,(Math.random()-.5)*1.2),2,.3)});
@@ -2971,7 +3038,7 @@ function cardHTML(c,o={}){
 const backHTML=cw=>`<div class="card back"${cw?` style="--cw:${cw}px"`:''}><div class="cin">${LOGO}</div></div>`;
 
 /* ================= screens ================= */
-function show(scr){S.screen=scr;for(const id of ['menu','build','hero','setup','game','online','col','pass','tower'])$('#s-'+id).hidden=id!==scr;proShow(scr);
+function show(scr){S.screen=scr;try{document.body.dataset.scr=scr;cosBgApply()}catch(e){}for(const id of ['menu','build','hero','setup','game','online','col','pass','tower'])$('#s-'+id).hidden=id!==scr;proShow(scr);
  if(H3.view&&scr!=='hero')VIEWS.delete(H3.view);
  if(B3.view&&scr!=='game')VIEWS.delete(B3.view);
  window.scrollTo(0,0);render();
@@ -3142,7 +3209,7 @@ function newGame(){
   p:{hero:hav,w:hw,all:[...pd.atq],atk:shuffle([...pd.atq]),disc:[],hand:[],locs:shuffle([...pd.loc]),li:0,mug:[...pd.mug]},
   a:{hero:rav,w:rw,all:[...ad.atq],atk:shuffle([...ad.atq]),disc:[],hand:[],locs:shuffle([...ad.loc]),li:0,mug:[...ad.mug]},
   st:{p:{won:0,dmg:0},a:{won:0,dmg:0}},diff:S.diff};
- twApply(S.g);dpApply(S.g);
+ twApply(S.g);dpApply(S.g);cosUnits(S.g,null);
  draw('p');draw('a');
  log(`Duelo contra ${ad.name} (${DIFF[S.diff].n}). Rival: ${AVS.find(a=>a.id===rav).n} com ${WP[rw].n}.`);
  if(B3.r)b3reset();
@@ -3188,7 +3255,7 @@ function renderGame(){
   let gl='';if(gr){if(u.gearUp)gl=`<div class="gline">Equipamento: <b>${esc(gr.n)}</b>. ${eqTxt(gr.fx)}</div>`;else if(u.side==='p')gl=`<div class="gline">Equipamento oculto: <b>${esc(gr.n)}</b>. ${eqTxt(gr.fx)} Vale a partir do primeiro duelo.</div>`;else gl=`<div class="gline">Equipamento virado para baixo.</div>`}
   let tg='';if(u.side==='p'&&g.active==='p'&&!u.moved){const o=opts(u);const list=[...o.tg.keys()].map(ci=>unitAt(ci));if(list.length)tg=`<div class="tgts"><div class="mut"><span>Alvos ao alcance</span><span>Chance estimada</span></div>${list.map(t=>{const p=Math.max(5,Math.min(95,Math.round(wp(u,t,L,'p')*100)));return `<div><span>${esc(CARD[t.cid].n)}${edgeTag(u,t)}</span><b class="${p>=60?'hi':p>=45?'md':'lo'}">${p}%</b></div>`}).join('')}</div>`;else tg=`<div class="tgts mut">${g.combatDone?'Duelo deste turno já usado.':'Nenhum inimigo ao alcance. Mova para um hexágono iluminado.'}</div>`}
   $('#gScan').innerHTML=cardHTML(c,{u,loc:L})+wkLine(u)+gl+tg;if(UI.gtSel!==u.uid){UI.gtSel=u.uid;gtSet('scan')}
- }else $('#gScan').innerHTML=`<div class="empty">Toque numa criatura do tabuleiro para escanear atributos, equipamento e chance de vitória.</div>`;
+ }else $('#gScan').innerHTML=`<div class="empty">Toque numa criatura para ver os detalhes.</div>`;
  const sd=g.p;
  $('#gHand').innerHTML=sd.hand.map(id=>{const a=CARD[id];return `<button class="hrow ka" data-zoom="${id}" style="--ka:url(${kSrc(id)})"><span class="bp">${a.bp}</span><span><span class="nm">${esc(a.n)}</span><span class="ds">Base ${a.b} ${Object.entries(a.el||{}).map(([e,v])=>`${elIcon(e)}+${v}`).join(' ')}</span></span><span class="ds">${a.chk?ST[a.chk[0]].slice(0,3):a.chal?'Des.':''}</span></button>`}).join('')+`<div class="dcount">Deck ${sd.atk.length} · descarte ${sd.disc.length}. Usada nos duelos.</div>`;
  $('#gMug').innerHTML=g.p.mug.length?g.p.mug.map(id=>{const m=CARD[id];return `<button class="hrow mrow ka" data-zoom="${id}" style="--tc:${TR[m.tr].c};--ka:url(${kSrc(id)})"><span class="bp" style="color:var(--mug)">${m.cost}</span><span><span class="nm">${esc(m.n)}</span><span class="ds">${TR[m.tr].n}</span></span><span></span></button>`}).join(''):'<div class="mut" style="font-size:14px">Todas as magias foram usadas.</div>';
@@ -4136,7 +4203,7 @@ function renderOnline(){
  </div></div>`;
 }
 /* ---------- partida ---------- */
-function mySetup(){syncForm();const d=S.deck;return {v:DH_VER,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,hero:S.hero.av,w:WP[S.hero.wp]?S.hero.wp:'w1',form:[...S.form],gform:[...S.gform],atq:[...d.atq],loc:[...d.loc],mug:[...d.mug],clv:colLvs(S.form),pw:deckPower(),seed:(Math.random()*2**31)|0}}
+function mySetup(){syncForm();const d=S.deck;return {v:DH_VER,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,hero:S.hero.av,w:WP[S.hero.wp]?S.hero.wp:'w1',form:[...S.form],gform:[...S.gform],atq:[...d.atq],loc:[...d.loc],mug:[...d.mug],clv:colLvs(S.form),pw:deckPower(),sk:cosMySkins(S.form),seed:(Math.random()*2**31)|0}}
 function okSetup(s){const is=(a,t,n)=>Array.isArray(a)&&a.length===n&&a.every(id=>CARD[id]&&CARD[id].t===t);
  return s&&is(s.form,'cri',LIM.cri)&&Array.isArray(s.gform)&&s.gform.length===LIM.cri&&s.gform.every(id=>id==null||(CARD[id]&&CARD[id].t==='eq'))&&Array.isArray(s.atq)&&s.atq.length>=10&&s.atq.length<=30&&s.atq.every(id=>CARD[id]&&CARD[id].t==='atq')&&Array.isArray(s.loc)&&s.loc.length>=5&&s.loc.length<=15&&s.loc.every(id=>CARD[id]&&CARD[id].t==='loc')&&Array.isArray(s.mug)&&s.mug.length<=10&&s.mug.every(id=>CARD[id]&&CARD[id].t==='mug')&&Number.isInteger(s.seed)&&(s.clv==null||(typeof s.clv==='object'&&!Array.isArray(s.clv)&&Object.values(s.clv).every(x=>Number.isInteger(x)&&x>=1&&x<=5)))}
 async function netBegin(code,mid,host){
@@ -4172,7 +4239,7 @@ function newGameOnline(){
   p:{hero:me.hero,w:me.w,all:[...me.atq],atk:shuffle([...me.atq],R1),disc:[],hand:[],locs:shuffle([...me.loc],R1),li:0,mug:[...me.mug],R:R1},
   a:{hero:fh,w:fw,all:[...fo.atq],atk:shuffle([...fo.atq],R2),disc:[],hand:[],locs:shuffle([...fo.loc],R2),li:0,mug:[...fo.mug],R:R2},
   st:{p:{won:0,dmg:0},a:{won:0,dmg:0}},diff:1};
- dpApply(S.g);draw('p');draw('a');
+ dpApply(S.g);cosUnits(S.g,fo.sk&&typeof fo.sk==='object'?fo.sk:{});draw('p');draw('a');
  log(`Duelo online contra ${S.g.rivalName}. ${first==='p'?'Você começa.':'O rival começa.'}`);
  if(B3.r)b3reset();
  show('game');pushLobby();sfx('super');
@@ -4335,23 +4402,24 @@ function elAdv(el){const beats=BEATS[el],by=BEATBY[el];return `<div class="elx" 
 function statRow(k,v,base,max=100){const [n,d]=STX[k];return `<div class="sx"><div class="sx-h"><b>${n}</b><span>${v}${v>base?`<em> (+${v-base} pelo nível)</em>`:''}</span></div><u><i style="width:${Math.min(100,v/max*100)}%"></i></u><p>${d}</p></div>`}
 function inspectHTML(id){
  const c=CARD[id],w=WP[id],a=AVS.find(x=>x.id===id),r=RTY[id],own=ownedCard(id);
- const head=(title,sub)=>`<div class="ins-h r-${r||'c'}"><div class="ins-img">${typeof kArt==='function'&&KART.has(id)?kArt(id):thumb(id)}</div><div><h2>${esc(title)}</h2><div class="ins-tags">${rarTag(id)}<i class="ktag">${sub}</i>${own?'':'<i class="ktag lk">Bloqueado</i>'}</div>${r?`<p class="mut sm">${RAR[r].n}: ${RAR[r].d}</p>`:''}</div></div>`;
+ const head=(title,sub)=>`<div class="ins-h r-${r||'c'}"><div class="ins-img">${typeof kArt==='function'&&KART.has(id)?kArt(id):thumb(id)}</div><div><h2>${esc(title)}</h2><div class="ins-tags">${rarTag(id)}<i class="ktag">${sub}</i>${own?'':'<i class="ktag lk">Bloqueado</i>'}</div></div></div>`;
  let body='';
  if(c&&c.t==='cri'){
   const L=cardLvOf(id),P=lvProg(id),ab=c.ab,X=ABX[ab.k]||{cat:'Especial',d:()=>abTxt(ab)};
   body=head(c.n,`Criatura · ${TR[c.tr].n}`)+
-  `<div class="ins-lv"><b>Nível ${own?L:1}</b><u><i style="width:${P.max?100:own?P.cur/P.need*100:0}%"></i></u><span>${own?P.txt:'Obtenha esta criatura nas caixas'}</span><p class="mut sm">Cada nível acima do 1 dá +${LVB.e} de Energia e +${LVB.s} em todos os atributos. Cópias repetidas vindas das caixas sobem o nível. Poder desta carta: <b>${crPow(id)}</b>.</p></div>`+
-  supInfoHTML(id)+`<h3>Habilidade · <span class="cat">${X.cat}</span></h3><div class="abx"><b>${esc(ab.n)}</b><p>${fx(X.d,ab)}</p>${X.ex?`<p><i>Exemplo:</i> ${fx(X.ex,ab)}</p>`:''}${X.adv?`<p class="good">✔ ${fx(X.adv,ab)}</p>`:''}${X.con?`<p class="bad">✖ ${fx(X.con,ab)}</p>`:''}</div>`+
+  `<div class="ins-lv"><b>Nível ${own?L:1}</b><u><i style="width:${P.max?100:own?P.cur/P.need*100:0}%"></i></u><span>${own?P.txt:'Obtenha esta criatura nas caixas'}</span></div>`+
+  supInfoHTML(id)+`<h3>Habilidade · <span class="cat">${X.cat}</span></h3><div class="abx"><b>${esc(ab.n)}</b><p>${fx(X.d,ab)}</p>${X.adv?`<p class="good">✔ ${fx(X.adv,ab)}</p>`:''}${X.con?`<p class="bad">✖ ${fx(X.con,ab)}</p>`:''}</div>`+
   `<h3>Elementos e vantagens</h3><div class="elxs">${c.el.map(elAdv).join('')}</div>`+
   `<h3>Atributos</h3><div class="sxs">${statRow('e',c.e+(own?(L-1)*LVB.e:0),c.e,100)}${Object.keys(ST).map(s=>statRow(s,c[s]+(own?(L-1)*LVB.s:0),c[s])).join('')}<div class="sx"><div class="sx-h"><b>${STX.m[0]}</b><span>${c.m}</span></div><p>${STX.m[1]}</p></div></div>`;
  }else if(c&&c.t==='eq'){
-  body=head(c.n,'Equipamento')+`<h3>Efeito</h3><div class="abx"><p>${eqTxt(c.fx)}</p><p class="mut">O equipamento fica preso a uma criatura da sua formação e só é revelado no primeiro duelo dela, então o rival não sabe o que esperar.</p>${c.fx.el?`<p class="good">✔ Dá o elemento ${EL[c.fx.el].n}: a criatura passa a usar ataques de ${EL[c.fx.el].n} e entra no ciclo dele.</p>`:''}</div>${c.fx.el?`<h3>Elemento recebido</h3><div class="elxs">${elAdv(c.fx.el)}</div>`:''}`;
+  body=head(c.n,'Equipamento')+`<h3>Efeito</h3><div class="abx"><p>${eqTxt(c.fx)}</p>${c.fx.el?`<p class="good">✔ Dá o elemento ${EL[c.fx.el].n}: a criatura passa a usar ataques de ${EL[c.fx.el].n} e entra no ciclo dele.</p>`:''}</div>${c.fx.el?`<h3>Elemento recebido</h3><div class="elxs">${elAdv(c.fx.el)}</div>`:''}`;
  }else if(w){
-  body=head(w.n,'Arma do duelista')+`<h3>Efeito</h3><div class="abx"><p><b>${w.d}.</b></p><p class="mut">A arma acompanha o duelista na transformação e vale para todas as criaturas do deck durante a partida inteira.</p></div><p class="mut sm">A raridade indica só o quão difícil é conseguir a arma nas caixas; todas as armas foram equilibradas para valer o mesmo em partidas.</p>`;
+  body=head(w.n,'Arma do duelista')+`<h3>Efeito</h3><div class="abx"><p><b>${w.d}.</b></p></div>`;
  }else if(a){
   body=head(a.n,`Duelista · ${a.cls}`)+`<div class="abx"><p>${esc(a.d)}</p><p class="mut">O duelista é o seu personagem na arena: é ele quem se transforma em cada criatura. Cada duelista tem uma vantagem própria, que vale para as 6 criaturas do deck durante a partida inteira:</p>${dpTxt(a.id)}</div>`;
  }
  const acts=[];
+ if(c&&c.t==='cri'&&own)acts.push(`<button class="btn" data-a="cos" data-v="sk" data-c="${id}">Skins</button>`);
  if(c&&S.screen==='build'&&own){const t=c.t,n=cnt(S.deck[t],id);acts.push(`<button class="btn" data-a="rm" data-v="${id}" ${n?'':'disabled'}>Remover do deck</button><button class="btn pri" data-a="add" data-v="${id}" ${n||S.deck[t].length>=LIM[t]?'disabled':''}>Colocar no deck</button>`)}
  if(a&&own)acts.push(`<button class="btn pri" data-a="colav" data-v="${id}" ${S.hero.av===id?'disabled':''}>${S.hero.av===id?'Em uso':'Usar este duelista'}</button>`);
  if(w&&own)acts.push(`<button class="btn pri" data-a="colwp" data-v="${id}" ${S.hero.wp===id?'disabled':''}>${S.hero.wp===id?'Em uso':'Equipar esta arma'}</button>`);
@@ -4495,7 +4563,7 @@ function handHTML(g,p,a,loc,my){
  const canRc=my&&g.combat&&!(g.combat.rc&&g.combat.rc[p.side]);
  return g.p.hand.map((id,i)=>{const c=CARD[id],r=R[i],d=r.total,best=!bestDone&&d===mx&&mx>0&&R.some(x=>x.total<mx);if(best)bestDone=true;
   const els=Object.keys(c.el||{}),cls=r.eff>0?'sup':r.eff<0?'res':d===0?'zero':'';
-  const tag=r.eff>0?'▲ Super efetivo ×1,5':r.eff<0?'▼ Resistido ×0,6':els.length&&!els.some(e=>eA.has(e))?`Seu monstro não é de ${els.map(e=>EL[e].n).join('/')}`:'Dano normal';
+  const tag=r.eff>0?'▲ Super efetivo ×1,5':r.eff<0?'▼ Resistido ×0,6':els.length&&!els.some(e=>eA.has(e))?`Sem ${els.map(e=>EL[e].n).join('/')}`:'';
   return `<div class="hc9 ka ${cls}${best?' best':''}${last[i]!==id?' new':''}${my?' play':''}" style="--ec:${tint(c)};--i:${i-(g.p.hand.length-1)/2};--ka:url(${kSrc(id)})" ${my?`data-a="hi" data-v="${i}"`:''}>
    ${best?'<em class="h9-best">Melhor jogada</em>':''}
    <div class="h9-top"><b>${esc(c.n)}</b><i title="Pontos de construção">${c.bp} PC</i></div>
@@ -4634,7 +4702,7 @@ function msFlank(t,dt){
   const used=new Set(LB.fl.filter(f=>!f.dying).map(f=>f.id)),pool=ready.filter(id=>!used.has(id));
   const side=LB.fl.filter(f=>!f.dying).length<2?(LB.fl.some(f=>!f.dying&&f.side<0)?1:-1):(Math.random()<.5?-1:1);
   const old=LB.fl.find(f=>!f.dying&&f.side===side);if(old){old.dying=t}
-  if(pool.length){const id=pick(pool),md=mkMonster(CARD[id],null,1);const s=(md.glb?Math.min(.72,1.5/md.h):.6)*(wide?1:.7);md.root.scale.setScalar(.001);MS.sc.add(md.root);
+  if(pool.length){const id=pick(pool),md=skinMd(mkMonster(CARD[id],null,1),cosSk(id),null);const s=(md.glb?Math.min(.72,1.5/md.h):.6)*(wide?1:.7);md.root.scale.setScalar(.001);MS.sc.add(md.root);
    LB.fl.push({id,md,side,s,born:t,ph:Math.random()*6,nj:t+2+Math.random()*3});MS.parts.emit('holo',V3(side*x,1,z),30,1)}}
  for(const f of [...LB.fl]){const m=f.md,age=t-f.born;let k=Math.min(1,age/.6);if(f.dying){k=Math.max(0,1-(t-f.dying)/.5);if(k<=0){MS.sc.remove(m.root);disposeObj(m.root);LB.fl.splice(LB.fl.indexOf(f),1);continue}}
   m.root.scale.setScalar(f.s*eo(k)+.001);m.root.position.set(f.side*x,Math.max(0,Math.sin(t*2+f.ph))*.06,z);m.root.rotation.y=-f.side*.45+Math.sin(t*.7+f.ph)*.12;
@@ -4648,7 +4716,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -4682,7 +4750,7 @@ async function cineVictory(g){
  const hm=mkHuman(av,null,1);attachWeapon(hm,g.p.w,null,false);hm.root.position.set(0,.35,0);sc.add(hm.root);
  const ws=['win','raise'];const hloop=()=>{if(!hm.ctl)return 1.5;const k=ws[Math.floor(Math.random()*2)];return hm.ctl.once(k,{back:true})||1.2};let hNext=0;
  /* deck atrás, em arco */
- const mons=ids.map((id,i)=>{const n=ids.length,a=(i/(n-1||1)-.5)*Math.PI*.78,R=3.3;const md=mkMonster(CARD[id],null,1);const s=md.glb?Math.min(.8,1.55/md.h):.75;md.root.scale.multiplyScalar(s);
+ const mons=ids.map((id,i)=>{const n=ids.length,a=(i/(n-1||1)-.5)*Math.PI*.78,R=3.3;const md=skinMd(mkMonster(CARD[id],null,1),cosSk(id),null);const s=md.glb?Math.min(.8,1.55/md.h):.75;md.root.scale.multiplyScalar(s);
   md.root.position.set(Math.sin(a)*R,0,-Math.cos(a)*2.4-1.2);md.root.rotation.y=-a*.6;sc.add(md.root);md.ph=i*.7;md.base=md.root.position.y;md.next=.4+i*.25;return md});
  /* confete */
  const NC=260,cg=new THREE.PlaneGeometry(.09,.16),cm=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,vertexColors:false});own.push(cm);
@@ -4991,7 +5059,7 @@ function renderTower(){
  const el=$('#twBody');if(!el)return;
  const fl=TOWER.map((f,i)=>{const st=i<TWR.best?'done':i===TWR.best?'next':'lock',ar=ARENAS.find(a=>a.id===f.ar),tr=TR[f.rv];
   return `<div class="tw-f ${st}${f.boss?' boss':''}" style="--ac:${ar&&ar.sky?ar.sky[1]:'#4ff0ff'}"><div class="tw-n"><b>${i+1}</b><span>andar</span></div><div class="tw-i"><b>${esc(f.n)}${f.boss?' <em>Chefe</em>':''}</b><span>${esc(f.d)}</span><div class="tw-tags"><i>${tr?esc(tr.n):'Tribo surpresa'}</i><i>IA ${esc(DIFF[f.df].n)}</i>${f.lv?`<i>Criaturas +${f.lv} nível${f.lv>1?'s':''}</i>`:''}<i>${ar?esc(ar.n):''}</i></div></div><div class="tw-r"><span>+${f.xp} XP</span><span>${BOXN[f.box]}</span>${st==='done'?'<em class="ok">Vencido</em>':st==='next'?`<button class="btn pri" data-a="twgo" data-v="${i}">Desafiar</button>`:'<em>Bloqueado</em>'}</div></div>`}).reverse().join('');
- el.innerHTML=`<div class="tw-head pan"><div class="tw-prog"><b>${TWR.best}</b><span>de 10</span></div><div><b>Torre dos Desafios</b><p>Suba andar por andar contra rivais cada vez mais fortes. Cada andar vencido pela primeira vez dá XP do Passe e uma caixa. Os andares 5 e 10 têm chefes com mais energia. Use o seu deck atual (mude em <a href="#" data-a="setup">Formação</a>).</p><div class="ps-bar"><i style="width:${TWR.best*10}%"></i></div></div>${TWR.best<TOWER.length?`<button class="btn pri big" data-a="twgo" data-v="${TWR.best}">Desafiar andar ${TWR.best+1}</button>`:'<span class="tw-top">Torre completa!</span>'}</div><div class="tw-list">${fl}</div>`;
+ el.innerHTML=`<div class="tw-head pan"><div class="tw-prog"><b>${TWR.best}</b><span>de 10</span></div><div><b>Torre dos Desafios</b><p>Vença cada andar para ganhar XP e caixas.</p><div class="ps-bar"><i style="width:${TWR.best*10}%"></i></div></div>${TWR.best<TOWER.length?`<button class="btn pri big" data-a="twgo" data-v="${TWR.best}">Desafiar andar ${TWR.best+1}</button>`:'<span class="tw-top">Torre completa!</span>'}</div><div class="tw-list">${fl}</div>`;
 }
 /* créditos das músicas, sons e modelos */
 const TIPS10=['Golpes super efetivos causam 50% a mais de dano: olhe a etiqueta verde nas cartas.','A barra de Fúria enche com o dano causado e recebido. Cheia, libera o Golpe Supremo da criatura.','Fugir de um duelo custa 20% da energia, mas salva a criatura.','Você pode trocar 1 carta da mão por duelo.','Cada criatura tem um Golpe Supremo diferente: veja na coleção.','Na Torre, os andares 5 e 10 têm chefes com +25% de energia.','Atordoar o rival faz ele perder o próximo golpe.','Escudos absorvem dano antes da energia.','Cópias repetidas sobem o nível da criatura (até o nível 5).','Em Gráficos você escolhe entre Ultra, Alta, Média e Baixa.'];
@@ -5557,7 +5625,7 @@ function vsHTML(me,foe){
   return `<div class="vs-s ${cls}"><div class="vs-glow"></div><img class="vs-d" src="${window.DH_SRC?window.DH_SRC('art/d_'+a.id+'.webp'):'art/d_'+a.id+'.webp'}" alt="${esc(a.n)}" onerror="this.style.display='none'"><div class="vs-c"><small>${cls==='me'?'Você':'Rival'}</small><b>${esc(clean(x.n)||'Rival')}</b><span>${esc(a.n)} · Nível ${x.lv|0||1} · Poder ${x.pw|0||'?'}</span>${P?`<i>${P.ic} ${esc(P.n)}</i>`:''}</div></div>`};
  return `<div class="vs-scr"><div class="vs-bg"></div><div class="vs-flash"></div>${side(me,'me')}${side(foe,'foe')}<div class="vs-mid"><b>VS</b></div><div class="vs-top"><span>Oponente encontrado!</span></div><div class="vs-bot">Preparando a arena…</div></div>`;
 }
-window.DH_ART_API=()=>({weaponModel,gearModel,EQ,EL,TR,mkHuman,attachWeapon,mkMonster,need,AVS,WEAP,MON_MDL,HERO_MDL,CARD,gReady,DPK,bxModel:typeof bxModel!=="undefined"?bxModel:null,skyDome,hdSky,hdGround,buildEnv,buildProps,M3,ARENAS,rng,hash,HD,GFX,gg,CRI});
+window.DH_ART_API=()=>({skinMd,SKINS,weaponModel,gearModel,EQ,EL,TR,mkHuman,attachWeapon,mkMonster,need,AVS,WEAP,MON_MDL,HERO_MDL,CARD,gReady,DPK,bxModel:typeof bxModel!=="undefined"?bxModel:null,skyDome,hdSky,hdGround,buildEnv,buildProps,M3,ARENAS,rng,hash,HD,GFX,gg,CRI});
 
 /* ================= v16/v17: tela de deck em grade (3 criaturas, duelista no centro, 3 criaturas) + coleção embaixo ================= */
 const DKU={adv:false,pop:null,swap:null,rep:null,fx:null,skip:0,f6:(()=>{try{return !!localStorage.getItem('dh-f6')}catch(e){return true}})()};
@@ -5774,7 +5842,7 @@ function privHTML(){
  <p>Este texto explica, de forma simples, quais dados o Duelo Holográfico usa. O jogo não tem anúncios, não tem compras, não usa rastreadores e não pede seu nome real, e-mail ou telefone.</p>
  <h4>1. O que fica no seu aparelho</h4>
  <p>Seu progresso é guardado só no armazenamento local deste aparelho (navegador ou app):</p>
- <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha e progresso da Torre;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
+ <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
  <p>Não existe conta nem servidor do jogo guardando esses dados. Se você apagar os dados do navegador ou desinstalar o app, o progresso é perdido.</p>
  <h4>2. Jogar online</h4>
  <p>As partidas online usam a biblioteca PeerJS. Um servidor público de sinalização (<code>0.peerjs.com</code>) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN públicos podem ajudar na conexão.</p>
@@ -5797,6 +5865,123 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a="stwipe"
  if(now-WIPE19>6000){WIPE19=now;b.textContent='Toque de novo para confirmar';b.classList.add('pri');sfx('click');setTimeout(()=>{if(b.isConnected&&Date.now()-WIPE19>=6000){b.textContent='Apagar tudo';b.classList.remove('pri')}},6100);return}
  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('dh-'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(er){}
  window.DH_WIPED=1;toast('Dados apagados. Reiniciando…');setTimeout(()=>location.reload(),900);
+},true);
+
+/* ================= v20: cosméticos (fundos e skins de criaturas) ================= */
+const BGS=[
+ {id:'saguao',n:'Saguão Holográfico',q:{}},
+ {id:'floresta',n:'Floresta Viva',q:{}},
+ {id:'outono',n:'Bosque de Outono',q:{lv:2}},
+ {id:'pantano',n:'Pântano Nebuloso',q:{lv:3}},
+ {id:'recife',n:'Recife de Coral',q:{lv:4}},
+ {id:'pinhal',n:'Pinhal Gelado',q:{lv:5}},
+ {id:'cemiterio',n:'Cemitério Antigo',q:{lv:7}},
+ {id:'masmorra',n:'Masmorra',q:{wins:10}},
+ {id:'cratera',n:'Cratera Vulcânica',q:{tw:5}},
+ {id:'torres',n:'Torres do Crepúsculo',q:{pass:5}},
+ {id:'vitoria',n:'Aurora da Vitória',q:{tw:10}},
+];
+const SKINS=[
+ {id:'eclipse',n:'Eclipse',r:'r',q:{clv:2},d:'Tons escuros com brilho roxo'},
+ {id:'glacial',n:'Glacial',r:'r',q:{clv:3},d:'Gelo azul com reflexos'},
+ {id:'magma',n:'Magma',r:'e',q:{clv:4},d:'Rocha em brasa que solta faíscas'},
+ {id:'cristal',n:'Cristal',r:'e',q:{tw:5},d:'Corpo de cristal com brilhos em órbita'},
+ {id:'holo',n:'Holográfica',r:'l',q:{clv:5},d:'Arco-íris que muda de cor e aura de energia'},
+ {id:'ouro',n:'Dourada',r:'l',q:{tw:10},d:'Ouro puro, aura e raios de luz'},
+];
+const SKN=Object.fromEntries(SKINS.map(s=>[s.id,s]));
+const COS=(()=>{let c=null;try{c=JSON.parse(localStorage.getItem('dh-cos')||'null')}catch(e){}
+ if(!c||typeof c!=='object')c={};c.bg=BGS.some(b=>b.id===c.bg)?c.bg:'saguao';c.sk=c.sk&&typeof c.sk==='object'?c.sk:{};return c})();
+function cosSave(){try{localStorage.setItem('dh-cos',JSON.stringify(COS))}catch(e){}}
+function cosStat(){let lv=1,w=0,tw=0,ps=0;try{lv=lvOf(PROF.xp|0).lv}catch(e){}w=(PROF.w|0)+(PROF.ow|0);try{tw=TWR.best|0}catch(e){}try{ps=passTier()|0}catch(e){}return {lv,w,tw,ps}}
+function cosReq(q,cid){const s=cosStat();
+ if(q.lv&&s.lv<q.lv)return `Nível ${q.lv} de jogador`;
+ if(q.wins&&s.w<q.wins)return `${q.wins} vitórias (${s.w}/${q.wins})`;
+ if(q.tw&&s.tw<q.tw)return `Andar ${q.tw} da Torre`;
+ if(q.pass&&s.ps<q.pass)return `Nível ${q.pass} do Passe`;
+ if(q.clv&&cid&&(!ownedCard(cid)||cardLvOf(cid)<q.clv))return `Criatura no nível ${q.clv}`;
+ return '';}
+const bgOk=id=>{const b=BGS.find(x=>x.id===id);return !!b&&!cosReq(b.q)};
+const skOk=(cid,sk)=>!!SKN[sk]&&ownedCard(cid)&&!cosReq(SKN[sk].q,cid);
+const cosSk=cid=>{const s=COS.sk[cid];return s&&skOk(cid,s)?s:null};
+function cosMySkins(cids){const o={};for(const id of cids||[]){const s=cosSk(id);if(s)o[id]=s}return o}
+const cosSrc=p=>window.DH_SRC?window.DH_SRC(p):p;
+/* fundo: camada fixa atrás das telas de menu */
+function cosBgApply(){let el=document.getElementById('cosBg');if(!el){el=document.createElement('div');el.id='cosBg';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
+ const id=bgOk(COS.bg)?COS.bg:'saguao';if(el.dataset.id!==id){el.dataset.id=id;el.style.backgroundImage=`url("${cosSrc('art/bg/'+id+'.webp')}")`}}
+/* unidades da partida: skins de cada lado */
+function cosUnits(g,foe){const R=Math.random;
+ for(const u of g.units){
+  if(u.side==='p'){u.sk=cosSk(u.cid);continue}
+  if(foe){const s=foe[u.cid];u.sk=typeof s==='string'&&SKN[s]?s:null;continue}
+  const d=g.diff|0,boss=g.tw&&g.tw.boss;let p=boss?.8:d>=2?.45:d===1?.22:0;
+  u.sk=R()<p?pick(boss?['magma','cristal','holo','ouro']:d>=2?['eclipse','glacial','magma','cristal']:['eclipse','glacial']):null}}
+/* aplica a skin no modelo 3D (materiais + efeitos). Devolve o próprio modelo. */
+let SKTEX=null;
+function skGlow(){if(SKTEX)return SKTEX;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gd=g.createRadialGradient(32,32,0,32,32,32);gd.addColorStop(0,'rgba(255,255,255,1)');gd.addColorStop(.3,'rgba(255,255,255,.6)');gd.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gd;g.fillRect(0,0,64,64);SKTEX=new THREE.CanvasTexture(c);return SKTEX}
+function skinMd(md,sk,planes){
+ if(!md||!sk||!SKN[sk]||!window.THREE)return md;
+ try{
+  const T=THREE,mats=[];
+  const TGT={eclipse:'#5a32a8',glacial:'#a8dcff',magma:'#3a1c12',cristal:'#bff4ff',holo:'#ffffff',ouro:'#ffc23a'}[sk];
+  const tg=new T.Color(TGT);
+  md.root.traverse(o=>{if(!o.isMesh||o.userData.skfx)return;const arr=Array.isArray(o.material);const ms=(arr?o.material:[o.material]).map(m0=>{if(!m0)return m0;const m=m0.clone();
+   const AMT={eclipse:.72,glacial:.82,magma:.88,cristal:.72,holo:.3,ouro:.92}[sk];
+   if(m.color&&m.color.getHex()!==0x000000){const ob=m.onBeforeCompile;m.onBeforeCompile=(sh,rd)=>{if(ob)ob.call(m,sh,rd);sh.uniforms.skT={value:tg};sh.uniforms.skA={value:AMT};
+    sh.fragmentShader=sh.fragmentShader.replace('void main() {','uniform vec3 skT;uniform float skA;\nvoid main() {').replace('#include <map_fragment>','#include <map_fragment>\n{float skl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,skT*(.3+skl*1.35),skA);}')};
+    const ok=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):null;m.customProgramCacheKey=()=>(ok?ok():'')+'|sk20'}
+   if('metalness' in m){if(sk==='ouro'){m.metalness=.35;m.roughness=.32}else if(sk==='cristal'){m.metalness=.25;m.roughness=.1}else if(sk==='glacial'){m.roughness=.3}}
+   if(m.emissive){const E={eclipse:['#6a3aff',.28],glacial:['#4fc8ff',.14],magma:['#ff4a10',.3],cristal:['#6af0ff',.3],holo:['#ff3ad9',.55],ouro:['#ffb030',.28]}[sk];m.emissive.set(E[0]);m.emissiveIntensity=E[1]}
+   m.needsUpdate=true;mats.push(m);return m});o.material=arr?ms:ms[0]});
+  const h=md.h||1.8,fx=new T.Group();fx.userData.skfx=1;md.root.add(fx);
+  const add=(col,o)=>new T.PointsMaterial({map:skGlow(),color:col,size:o,transparent:true,depthWrite:false,blending:T.AdditiveBlending,clippingPlanes:planes||null,vertexColors:false});
+  const mkPts=(n,col,size,init)=>{const g=new T.BufferGeometry(),p=new Float32Array(n*3),d=[];for(let i=0;i<n;i++){const v=init(i);p.set([v[0],v[1],v[2]],i*3);d.push(v)}g.setAttribute('position',new T.BufferAttribute(p,3));const P=new T.Points(g,add(col,size));P.frustumCulled=false;P.userData.skfx=1;P.userData.d=d;fx.add(P);return P};
+  const ringM=(col,o)=>new T.MeshBasicMaterial({color:col,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,clippingPlanes:planes||null});
+  let tick=null;const t0=performance.now();
+  if(sk==='eclipse'){const P=mkPts(18,'#9a6aff',.16,i=>[Math.cos(i)*.7,Math.random()*h,Math.sin(i)*.5,i]);tick=t=>{const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i];a.setXYZ(i,Math.cos(d[3]+t*.6)*.75,(d[1]+t*.25)%h,Math.sin(d[3]+t*.6)*.55)}a.needsUpdate=true}}
+  if(sk==='glacial'){const P=mkPts(22,'#dff6ff',.12,i=>[0,0,0,i*.9,Math.random()*h]);tick=t=>{const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i];const y=(d[4]-t*.35)%h;a.setXYZ(i,Math.cos(d[3])*.8,y<0?y+h:y,Math.sin(d[3])*.6)}a.needsUpdate=true}}
+  if(sk==='magma'){const P=mkPts(40,'#ff7a2a',.14,i=>[(Math.random()-.5)*1.2,Math.random()*h*1.3,(Math.random()-.5)*.9,Math.random()]);
+   const fl=new T.Mesh(new T.CircleGeometry(.95,32),ringM('#ff5a14',.35));fl.rotation.x=-Math.PI/2;fl.position.y=.03;fl.userData.skfx=1;fx.add(fl);
+   tick=t=>{const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i];const y=(d[1]+t*(.5+d[3]*.6))%(h*1.3);a.setXYZ(i,d[0]+Math.sin(t*2+i)*.06,y,d[2])}a.needsUpdate=true;const k=.22+.18*Math.sin(t*3.2);for(const m of mats)if(m.emissive)m.emissiveIntensity=k;fl.material.opacity=.25+.15*Math.sin(t*3.2)}}
+  if(sk==='cristal'){const P=mkPts(26,'#c8faff',.15,i=>[0,0,0,i/26*6.283,.3+Math.random()*h*.9]);
+   tick=t=>{const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i],aa=d[3]+t*(i%2?.9:-.7);a.setXYZ(i,Math.cos(aa)*.85,d[4]+Math.sin(t*2+i)*.08,Math.sin(aa)*.65)}a.needsUpdate=true;P.material.size=.12+.05*Math.sin(t*6)}}
+  if(sk==='holo'){const P=mkPts(46,'#ffffff',.15,i=>[0,0,0,i/46*6.283,Math.random()*h]);const rg=[];
+   for(let i=0;i<3;i++){const r=new T.Mesh(new T.TorusGeometry(.8+i*.12,.018,6,64),ringM('#ff3ad9',.7));r.position.y=h*(.2+i*.3);r.rotation.x=Math.PI/2;r.userData.skfx=1;fx.add(r);rg.push(r)}
+   const fl=new T.Mesh(new T.RingGeometry(.7,1.05,48),ringM('#4ff0ff',.45));fl.rotation.x=-Math.PI/2;fl.position.y=.03;fl.userData.skfx=1;fx.add(fl);const c=new T.Color();
+   tick=t=>{const hu=(t*.15)%1;c.setHSL(hu,1,.55);mats.forEach((m,i)=>{if(m.emissive)m.emissive.setHSL((hu+i*.19)%1,1,.5)});rg.forEach((r,i)=>{r.material.color.setHSL((hu+i*.22)%1,1,.6);r.rotation.z=t*(i%2?.8:-.6);r.position.y=h*(.15+((i*.33+t*.12)%1)*.8)});fl.material.color.copy(c);
+    const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i],aa=d[3]+t*.8;a.setXYZ(i,Math.cos(aa)*.95,(d[4]+t*.4)%h,Math.sin(aa)*.75)}a.needsUpdate=true;P.material.color.setHSL((hu+.5)%1,1,.7)}}
+  if(sk==='ouro'){const P=mkPts(40,'#ffd76a',.15,i=>[(Math.random()-.5)*1.4,Math.random()*h*1.2,(Math.random()-.5)*1.1,Math.random()]);
+   const gl=new T.Sprite(new T.SpriteMaterial({map:skGlow(),color:'#ffcf5a',transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false,clippingPlanes:planes||null}));gl.scale.set(h*1.6,h*1.6,1);gl.position.set(0,h*.55,-.4);gl.userData.skfx=1;fx.add(gl);
+   const hr=new T.Mesh(new T.TorusGeometry(.9,.022,6,64),ringM('#ffd76a',.7));hr.rotation.x=Math.PI/2;hr.position.y=h*.5;hr.userData.skfx=1;fx.add(hr);
+   const fl=new T.Mesh(new T.CircleGeometry(1.05,40),ringM('#ffb42a',.32));fl.rotation.x=-Math.PI/2;fl.position.y=.03;fl.userData.skfx=1;fx.add(fl);
+   tick=t=>{const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i];a.setXYZ(i,d[0],(d[1]+t*(.3+d[3]*.4))%(h*1.2),d[2])}a.needsUpdate=true;gl.material.opacity=.35+.12*Math.sin(t*2);hr.position.y=h*(.15+.7*((t*.25)%1));hr.material.opacity=.7*(1-((t*.25)%1));fl.material.opacity=.25+.1*Math.sin(t*2.4)}}
+  if(tick){const host=fx.children.find(o=>o.isPoints);if(host){host.onBeforeRender=()=>{try{tick((performance.now()-t0)/1000)}catch(e){}};tick(0)}}
+  md.sk=sk;md.skMats=mats;
+ }catch(e){console.warn('skin',sk,e)}
+ return md}
+/* tela de cosméticos */
+const CV={tab:'bg',cid:null};
+function cosOpen(tab,cid){CV.tab=tab||CV.tab||'bg';if(cid)CV.cid=cid;if(!CV.cid||!ownedCard(CV.cid))CV.cid=(S.deck&&S.deck.cri.find(ownedCard))||CRI.find(c=>ownedCard(c.id)).id;openModal(cosHTML());sfx('click')}
+function cosHTML(){
+ const tabs=`<div class="stabs cv-tabs"><button class="${CV.tab==='bg'?'on':''}" data-a="cvtab" data-v="bg">Fundos</button><button class="${CV.tab==='sk'?'on':''}" data-a="cvtab" data-v="sk">Skins</button></div>`;
+ let body='';
+ if(CV.tab==='bg'){body=`<div class="cv-bgs">${BGS.map(b=>{const why=cosReq(b.q),on=COS.bg===b.id;return `<button class="cv-bg ${on?'on':''} ${why?'lock':''}" data-a="cvbg" data-v="${b.id}" ${why?'aria-disabled="true"':''}><img src="${cosSrc('art/bg/'+b.id+'-t.webp')}" alt="" loading="lazy" draggable="false"><b>${esc(b.n)}</b>${why?`<i>🔒 ${esc(why)}</i>`:on?'<i class="ok">Em uso</i>':''}</button>`}).join('')}</div>`}
+ else{const own=CRI.filter(c=>ownedCard(c.id));const c=CARD[CV.cid];const cur=COS.sk[CV.cid]||'';
+  body=`<div class="cv-cri">${own.map(x=>`<button class="cv-ci ${x.id===CV.cid?'on':''}" data-a="cvcri" data-v="${x.id}" title="${esc(x.n)}">${kArt(x.id)}${COS.sk[x.id]&&cosSk(x.id)?`<i class="r-${SKN[COS.sk[x.id]].r}"></i>`:''}</button>`).join('')}</div>
+  <h3 class="cv-n">${esc(c.n)}</h3>
+  <div class="cv-sks">${[{id:'',n:'Padrão',r:'c',q:{},d:'Visual original'},...SKINS].map(s=>{const why=s.id?cosReq(s.q,CV.cid):'',on=cur===s.id||(!s.id&&!cosSk(CV.cid));return `<button class="cv-sk r-${s.r} ${on?'on':''} ${why?'lock':''}" data-a="cvsk" data-v="${s.id}" ${why?'aria-disabled="true"':''}><span class="cv-im"><img src="${cosSrc('art/s/'+CV.cid+(s.id?'-'+s.id:'')+'.webp')}" alt="" loading="lazy" draggable="false" onerror="this.style.visibility='hidden'"></span><b>${esc(s.n)}</b><small>${s.id?RAR[s.r].n:'Original'}</small>${why?`<i>🔒 ${esc(why)}</i>`:on?'<i class="ok">Em uso</i>':''}</button>`}).join('')}</div>`}
+ return `<div class="box cv"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Visual</h2>${tabs}<div class="cv-body">${body}</div><div class="row"><button class="btn pri" data-a="close">Concluir</button></div></div>`}
+function cosRefresh(){const m=document.querySelector('.box.cv');if(m){const sc=m.querySelector('.cv-body')?.scrollTop||0;openModal(cosHTML());const b=document.querySelector('.box.cv .cv-body');if(b)b.scrollTop=sc}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ const H={
+  cos:()=>cosOpen(v||'bg',b.dataset.c),
+  help:()=>{openModal(`<div class="box hlp"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Ajuda</h2><div class="row"><button class="btn pri" data-a="tut">Tutorial</button><button class="btn" data-a="rules">Regras</button></div></div>`);sfx('click')},
+  cvtab:()=>{CV.tab=v;cosRefresh();sfx('click')},
+  cvcri:()=>{CV.cid=v;cosRefresh();sfx('click')},
+  cvbg:()=>{const bg=BGS.find(x=>x.id===v);const why=bg&&cosReq(bg.q);if(why){toast('Bloqueado: '+why);sfx('deny');return}COS.bg=v;cosSave();cosBgApply();cosRefresh();sfx('click')},
+  cvsk:()=>{if(v){const why=cosReq(SKN[v].q,CV.cid);if(why){toast('Bloqueada: '+why);sfx('deny');return}COS.sk[CV.cid]=v}else delete COS.sk[CV.cid];cosSave();cosRefresh();sfx(v&&SKN[v].r!=='r'?'gem':'click');try{if(typeof MS!=='undefined'){MS.last='';MS.next=0}}catch(er){}},
+ };
+ if(H[a]){e.preventDefault();e.stopImmediatePropagation();H[a]()}
 },true);
 
 /* ================= cutscenes ================= */
@@ -5911,7 +6096,7 @@ async function msSwap(t){
  let it=pick(pool);for(let k=0;k<4&&pool.length>1&&(it.a||it.c).id===MS.last;k++)it=pick(pool);MS.last=(it.a||it.c).id;
  MS.busy=true;$('#mShow').classList.add('live');
  const pIn=new THREE.Plane(V3(0,1,0),-100);
- const md=it.a?mkHuman(it.a,[pIn],-1):mkMonster(it.c,[pIn],-1);md.isMon=!!it.c;md.pl=pIn;
+ const md=it.a?mkHuman(it.a,[pIn],-1):skinMd(mkMonster(it.c,[pIn],-1),cosSk(it.c.id),[pIn]);md.isMon=!!it.c;md.pl=pIn;
  if(it.a)attachWeapon(md,WP[S.hero.wp]?S.hero.wp:'w1',[pIn],false);
  if(md.glb)md.root.scale.setScalar(it.a?1.05:Math.min(1,2.3/md.h));
  MS.piv.add(md.root);
