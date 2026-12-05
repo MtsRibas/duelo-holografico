@@ -2030,6 +2030,31 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
 .ar-msg{border:3px solid var(--ol)!important;background:rgba(14,32,80,.88)!important}
 .ar-msg .big{text-shadow:var(--tso-s)}
 
+/* ===== v24: menos coisa na tela + abas Ataques/Magias ===== */
+#gLocP,#gMugP,#gTabs [data-gt=loc],#gTabs [data-gt=mug],.ar-locc,.h9-rc,.ar-rc,.hud .hs,.crow .mg,#bTabs [data-v=mug],#bTabs [data-v=loc]{display:none!important}
+#arena .ar-bottom>div:last-child{display:none!important}
+#arena .ar-bottom{grid-template-columns:minmax(0,1fr)!important;max-width:820px}
+#arHandT{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.atabs{display:inline-flex;gap:6px}
+.atab{font:400 16px/1 var(--disp);color:#fff;text-shadow:var(--tso-s);padding:8px 16px;border-radius:12px;border:3px solid var(--ol);cursor:pointer;
+ background:linear-gradient(180deg,#5e6f96,#3e4c70);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 var(--ol)}
+.atab.on{background:linear-gradient(180deg,#7cc4ff 0,#4a99f5 48%,#2f7be6 52%,#2a6bd2 100%)}
+.atab.sp.on{background:linear-gradient(180deg,#d39bff 0,#a35cf0 48%,#8a3fe0 52%,#7330c4 100%)}
+.atab em{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;background:#fff;color:#4a1f8a;font:900 12px/1 'Nunito',sans-serif;font-style:normal;text-shadow:none;border:2px solid var(--ol)}
+.atab-st{font:400 15px var(--disp);color:#dce8ff;text-shadow:var(--tso-s)}
+.atab-st.my{color:#ffd23f;animation:pop 1.6s ease-in-out infinite}
+.hc9.spl9{background:radial-gradient(90% 60% at 50% 34%,color-mix(in srgb,var(--ec) 45%,transparent),transparent),linear-gradient(180deg,#3a2a7a,#21184a)!important;border-color:var(--ec)!important}
+.spl9 .h9-top i{background:#7330c4;color:#fff}
+.spl9 .sp-ic{width:46px;height:46px;margin:2px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--ec);border:3px solid var(--ol);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.spl9 .sp-ic svg{width:26px;height:26px;fill:#fff;filter:drop-shadow(0 1.5px 0 var(--ol))}
+.spl9 p{margin:2px 0 0;font:700 11.5px/1.25 'Nunito',sans-serif;color:#eef2ff;text-align:center}
+.spl9 .sp-u{display:block;text-align:center;font:800 11px 'Nunito',sans-serif;font-style:normal;color:#ffd23f}
+.spl9.used{filter:grayscale(.85) brightness(.6);cursor:default}
+.spl9.used .sp-u{color:#cfd6e6}
+.i2-ab.spl p{margin:3px 0 0;font-size:12.5px;line-height:1.3}
+@media (max-width:600px){.ar-hh{flex-wrap:wrap!important;row-gap:6px}.ar-hh h3{display:contents!important}.ar-hh .ar-ctl{width:auto;margin-left:auto}.atab{padding:7px 12px;font-size:15px}}
+@media (max-height:440px){.i2-ab.spl p{font-size:11.5px;line-height:1.2;margin-top:1px}.i2-ab.spl small{margin-bottom:0}}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -2203,7 +2228,6 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
     <p>Antes da partida você escolhe um duelista humano e um armamento. Ao entrar na arena, o duelista se transforma na criatura que vai lutar e leva o armamento junto. O armamento dá um bônus a todas as suas criaturas (atributo, energia ou defesa).</p>
     <h3>Seu turno</h3>
     <ul>
-      <li>O topo do seu deck de <b>Locais</b> é revelado. Ele define a <b>iniciativa</b> (quem ataca primeiro nos duelos: Coragem, Poder, Sabedoria, Velocidade ou um elemento) e um efeito de arena.</li>
       <li>Cada criatura pode se mover 1 espaço (criaturas velozes, 2). Toque nela no tabuleiro 3D e depois num hexágono iluminado.</li>
       <li>Mover-se para o espaço de um inimigo abre a <b>Arena 1x1</b>. Só um duelo por turno.</li>
       <li>Toque em <b>Encerrar turno</b> quando terminar.</li>
@@ -2213,9 +2237,9 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
     <h3>Arena</h3>
     <ul>
       <li>Os <b>equipamentos</b> das duas criaturas são revelados e passam a valer até o fim da partida.</li>
-      <li>Quem vence a iniciativa joga primeiro. Os lados alternam jogando uma carta da mão de <b>Ataque</b> (3 cartas, recompradas do deck de 20).</li>
-      <li>Dano = base + bônus dos elementos que a criatura possui + testes de atributo (ex.: Coragem 60) + desafios (diferença sobre o oponente) + efeitos de local, multiplicado pelo ciclo dos elementos, menos a defesa do alvo.</li>
-      <li>Antes de atacar, você pode lançar <b>Magias</b> pagando contadores da criatura em combate. A magia precisa ser da mesma tribo ou neutra. Cada magia é usada uma vez.</li>
+      <li>A criatura com mais Velocidade joga primeiro. Os lados alternam jogando uma carta da mão de <b>Ataque</b> (3 cartas, recompradas do deck de 20).</li>
+      <li>Dano = base da carta + bônus dos elementos que a criatura possui, multiplicado pelo ciclo dos elementos (×1,5 ou ×0,6), menos a defesa do alvo.</li>
+      <li>No lugar de atacar, você pode abrir a aba <b>Magias</b>: cada criatura tem duas magias próprias. Elas causam pouco dano (5), mas aplicam efeitos como veneno, queimadura, fraqueza, cegueira ou vulnerabilidade. Cada magia pode ser usada uma vez por duelo.</li>
       <li>O dano permanece após o duelo. O vencedor ocupa o espaço do derrotado. A partir do 10º golpe, a fadiga aumenta o dano.</li>
     </ul>
     <h3>Ciclo dos elementos</h3>
@@ -2259,7 +2283,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=23,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=24,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -2360,7 +2384,7 @@ const DIFF=[
 
 /* ================= text ================= */
 const abTxt=a=>({armor:`Reduz ${a.v} do dano de cada ataque recebido.`,elb:`Seus ataques de ${EL[a.el]?.n} causam +${a.v}.`,regen:`Recupera ${a.v} de energia no início do seu turno.`,intim:`O oponente perde ${a.v} de ${ST[a.s]} no duelo.`,first:'Sempre ataca primeiro, ignorando a iniciativa do local.',vamp:`Recupera ${a.v} de energia ao causar dano.`,swift:'Veloz: pode se mover até 2 espaços por turno.',hunt:`Predador: ataques super efetivos causam +${a.v} de dano.`,ward:'Sem fraqueza: ataques super efetivos contra ela causam dano normal.',pure:'Seus ataques nunca são resistidos pelo ciclo dos elementos.',thorns:`Quem causar dano a ela perde ${a.v} de energia.`}[a.k]||'');
-function eqTxt(f){const p=[];for(const s in ST)if(f[s])p.push(`+${f[s]} ${ST[s]}`);if(f.e)p.push(`+${f.e} Energia`);if(f.el)p.push(`Ganha ${EL[f.el].n}`);if(f.elb)p.push(`Ataques de ${EL[f.elb[0]].n} +${f.elb[1]}`);if(f.m)p.push(`+${f.m} contador de Magia`);if(f.armor)p.push(`Reduz ${f.armor} de dano recebido`);if(f.regen)p.push(`Recupera ${f.regen} por turno`);return p.join('. ')+'.'}
+function eqTxt(f){const p=[];for(const s in ST)if(f[s])p.push(`+${f[s]} ${ST[s]}`);if(f.e)p.push(`+${f.e} Energia`);if(f.el)p.push(`Ganha ${EL[f.el].n}`);if(f.elb)p.push(`Ataques de ${EL[f.elb[0]].n} +${f.elb[1]}`);if(f.atk)p.push(`+${f.atk} de dano nos ataques`);if(f.spl)p.push(`Magias causam +${f.spl} de dano`);if(f.armor)p.push(`Reduz ${f.armor} de dano recebido`);if(f.regen)p.push(`Recupera ${f.regen} por turno`);return p.join('. ')+'.'}
 function mugTxt(f){const p=[];if(f.dmg)p.push(`Causa ${f.dmg} de dano ao oponente`);if(f.heal)p.push(`Cura ${f.heal}`);if(f.buff)p.push(Object.entries(f.buff).map(([k,v])=>`+${v} ${ST[k]}`).join(' e ')+' neste duelo');if(f.deb)p.push(`Oponente perde ${f.deb} em todos os atributos neste duelo`);if(f.allEl)p.push('Ganha todos os elementos neste duelo');return p.join('. ')+'.'}
 function atkTxt(a){const p=[];if(a.chk)p.push(`<b>${ST[a.chk[0]]} ${a.chk[1]}:</b> +${a.chk[2]}`);if(a.chal)p.push(`<b>Desafio ${ST[a.chal[0]]} ${a.chal[1]}:</b> +${a.chal[2]}`);if(a.heal)p.push(`Cura ${a.heal} ao causar dano`);if(a.gain)p.push(`+${a.gain} contador de Magia`);if(a.pierce)p.push('Ignora redução de dano');if(a.conv)p.push(`+${a.conv} por elemento do atacante`);return p.length?p.join('<br>'):'Golpe direto, sem testes.'}
 const initName=l=>ST[l.init]||EL[l.init].n;
@@ -3075,6 +3099,7 @@ function computeDamage(a,A,D,loc,fat=0){
  if(a.chk){const [s,min,v]=a.chk;if(stat(A,s,D,loc)>=min){parts.push([`${ST[s]} ${min}`,v]);sum+=v}}
  if(a.chal){const [s,df,v]=a.chal;if(stat(A,s,D,loc)-stat(D,s,A,loc)>=df){parts.push([`Desafio ${ST[s]}`,v]);sum+=v}}
  if(a.conv){const v=a.conv*eA.size;if(v){parts.push(['Convergência',v]);sum+=v}}
+ {const ga=(gfx(A).atk||0)+(wfx(A).atk||0);if(ga){parts.push(['Equipamento',ga]);sum+=ga}}
  if(loc&&loc.fx.atkAll){parts.push(['Arena',loc.fx.atkAll]);sum+=loc.fx.atkAll}
  if(S.g&&A.uid&&A.pos!=null&&(CELLS[A.pos]||{}).t==='altar'){parts.push(['Altar',ALTAR_DMG]);sum+=ALTAR_DMG}
  if(fat){parts.push(['Fadiga',fat]);sum+=fat}
@@ -3211,7 +3236,7 @@ function cardHTML(c,o={}){
  if(c.t==='cri'){
   const u=o.u,sv=s=>u?stat(u,s,o.opp,o.loc):c[s],els=u?elsOf(u):new Set(c.el),m=u?u.m:c.m;
   badge=`<span class="cb">${u?`${Math.max(0,u.e)}/${u.max}`:'E '+c.e}</span>`;sub=`Criatura · ${TR[c.tr].n}`;
-  body=`<div class="cst">${Object.keys(ST).map(s=>{const v=sv(s);return `<div><span>${STs[s]}</span><b class="${v>c[s]?'up':v<c[s]?'dn':''}">${v}</b><i style="--v:${Math.min(100,v)}%"></i></div>`}).join('')}</div><div class="crow"><span class="els">${Object.keys(EL).map(e=>`<i class="${els.has(e)?'on':''}" style="--ec:${EL[e].c}" title="${EL[e].n}">${elIcon(e)}</i>`).join('')}</span><span class="mg" title="Contadores de magia">${Array.from({length:Math.max(m,c.m,1)},(_,i)=>`<i class="${i<m?'':'off'}"></i>`).join('')}</span></div><div class="ctx"><b>${esc(c.ab.n)}:</b> ${abTxt(c.ab)}</div>`;
+  body=`<div class="cst">${['vel'].map(s=>{const v=sv(s);return `<div><span>${STs[s]}</span><b class="${v>c[s]?'up':v<c[s]?'dn':''}">${v}</b><i style="--v:${Math.min(100,v)}%"></i></div>`}).join('')}</div><div class="crow"><span class="els">${Object.keys(EL).map(e=>`<i class="${els.has(e)?'on':''}" style="--ec:${EL[e].c}" title="${EL[e].n}">${elIcon(e)}</i>`).join('')}</span><span class="mg" title="Contadores de magia">${Array.from({length:Math.max(m,c.m,1)},(_,i)=>`<i class="${i<m?'':'off'}"></i>`).join('')}</span></div><div class="ctx"><b>${esc(c.ab.n)}:</b> ${abTxt(c.ab)}</div>`;
  }else if(c.t==='eq'){sub='Equipamento';body=`<div class="ctx">${eqTxt(c.fx)}</div><div class="cft">Revelado no primeiro duelo</div>`}
  else if(c.t==='mug'){badge=`<span class="cb" style="color:var(--mug)">${'●'.repeat(c.cost)||'0'}</span>`;sub=`Magia · ${TR[c.tr].n}`;body=`<div class="ctx">${mugTxt(c.fx)}</div><div class="cft">Custo: ${c.cost} contador${c.cost>1?'es':''}</div>`}
  else if(c.t==='atq'){badge=`<span class="cb" title="Pontos de construção">${c.bp} PC</span>`;sub='Ataque';body=`<div class="abig"><b>${c.b}</b><span>dano base</span></div><div class="aels">${Object.entries(c.el||{}).map(([e,v])=>`<span style="--ec:${EL[e].c}">${elIcon(e)}+${v}</span>`).join('')}</div><div class="ctx">${atkTxt(c)}</div>`}
@@ -3373,6 +3398,7 @@ async function aiStrike(cur,opp,loc,lvl){
  if(aiRecycle(cur,opp,loc,lvl)){renderArena();await sleep(400);dm=hd();best=Math.max(...dm)}
  if(aiFlee(cur,opp,loc,lvl,best))return;
  if(aiSup(cur,opp,loc,lvl,best)){await doSupreme(cur,opp,loc);return}
+ {const k=aiSpell(cur,opp,lvl,best);if(k!=null){await castSpell(cur,opp,k);return}}
  const castable=sd.mug.filter(id=>canCast(cur,id,loc));let cast=null;
  if(castable.length){
   if(lvl===0){if(Math.random()<.22)cast=castable[0]}
@@ -3405,14 +3431,14 @@ function newGame(){
  const g=S.g;g.busy=true;cineIntro().then(()=>{if(S.g!==g||g.over)return;g.busy=false;startTurn('p')});
 }
 function startTurn(side){
- const g=S.g;if(!g||g.over)return;
+ const g=S.g;if(!g||g.over)return;if(!g.nomug){g.nomug=1;g.p.mug=[];g.a.mug=[]}
  g.active=side;if(side===(g.first||'p'))g.round++;
  if(g.round>40){endByLimit();return}
  const sd=g[side];g.loc=sd.locs[sd.li%sd.locs.length];sd.li++;
  g.combatDone=false;g.sel=null;UI.cache.clear();
  for(const u of alive(side)){u.moved=false;const r=regenOf(u);if(r&&u.e<u.max){const h=Math.min(r,u.max-u.e);u.e+=h;log(`${CARD[u.cid].n} recupera ${h}.`,side)}}
  for(const u of alive(side)){if(CELLS[u.pos].t==='fonte'&&u.e<u.max){const h=Math.min(FONTE_HEAL,u.max-u.e);u.e+=h;log(`${CARD[u.cid].n} bebe da Fonte e recupera ${h}.`,side);setTimeout(()=>bFloat(u,'+'+h,'#7dffa8'),450)}}
- draw(side);log(`${side==='p'?'Seu turno':'Turno do rival'}: ${CARD[g.loc].n}.`,side);
+ draw(side);log(side==='p'?'Seu turno.':'Turno do rival.',side);
  renderGame();b3loc(CARD[g.loc]);sfx('turn');flashLoc();cineTurn(side);
  if(g.net){if(side==='a')netTurn();else if(window.DH_AUTOPLAY)aiTurn(side)}
  else if(side==='a'||window.DH_AUTOPLAY)aiTurn(side);
@@ -3426,7 +3452,7 @@ function finish(w){
  const box=g.net?netOverHTML(g,w,xp):g.tower?twOver(g,w,xp):`<div class="box over"><h2 class="${w==='p'?'win':'lose'}">${w==='p'?'Vitória':'Derrota'}</h2><p>${w==='p'?`Você derrotou ${esc(g.rivalName)} no nível ${DIFF[g.diff].n}.`:`${esc(g.rivalName)} dominou a arena desta vez.`}</p><div class="stats"><div><b>${g.round}</b><span>rodadas</span></div><div><b>${g.st.p.won}</b><span>duelos vencidos</span></div><div><b>${g.st.p.dmg}</b><span>dano causado</span></div><div><b>${alive('p').length}</b><span>criaturas restantes</span></div></div>${xpLine(xp)}<div class="row"><button class="btn pri" data-a="again">Revanche</button><button class="btn" data-a="setupback">Mudar formação</button><button class="btn" data-a="menu">Menu</button></div></div>`;
  (w==='p'?cineVictory(g):cineEnd(w)).then(()=>{if(S.g===g)openModal(box)});
 }
-function flashLoc(){if(RM||window.DH_AUTOPLAY)return;const w=$('#gBoardWrap');w.querySelector('.locflash')?.remove();const d=document.createElement('div');d.className='locflash';d.innerHTML=cardHTML(CARD[S.g.loc])+`<div class="t" style="color:${S.g.active==='p'?'var(--cy)':'var(--rose)'}">${S.g.active==='p'?'Seu local':'Local do rival'}</div>`;w.appendChild(d);setTimeout(()=>d.remove(),1900)}
+function flashLoc(){return;if(RM||window.DH_AUTOPLAY)return;const w=$('#gBoardWrap');w.querySelector('.locflash')?.remove();const d=document.createElement('div');d.className='locflash';d.innerHTML=cardHTML(CARD[S.g.loc])+`<div class="t" style="color:${S.g.active==='p'?'var(--cy)':'var(--rose)'}">${S.g.active==='p'?'Seu local':'Local do rival'}</div>`;w.appendChild(d);setTimeout(()=>d.remove(),1900)}
 
 /* ================= game render ================= */
 function renderGame(){
@@ -3473,9 +3499,9 @@ function renderBoard(){
 const fatigue=()=>{const s=S.g.combat?S.g.combat.strikes:0;return s>=10?(s-9)*3:0};
 function openArena(A,D,loc,arena){
  const ar=$('#arena');ar.hidden=false;document.body.style.overflow='hidden';
- const P=A.side==='p'?A:D,X=P===A?D:A;arena=arena||ARENAS[0];UI.ar={p:P,a:X,loc,arena,three:false};UI.egh={};
+ const P=A.side==='p'?A:D,X=P===A?D:A;arena=arena||ARENAS[0];UI.ar={p:P,a:X,loc,arena,three:false};UI.egh={};UI.atab='atk';
  if(B3.view)VIEWS.delete(B3.view);
- ar.innerHTML=`<canvas id="fx"></canvas><div class="arflash" id="arFlash"></div><div class="ar-head"><h2 data-zoom="${loc.id}">${esc(arena.n)} <small>· ${esc(loc.n)}</small></h2><span class="mut" id="arSub"></span></div><div class="ar-stage" id="arStage"><div class="hud p" id="hp"></div><div class="hud a" id="ha"></div><div class="ar-locc" data-zoom="${loc.id}">${cardHTML(loc)}</div><div class="ar-msg" id="arMsg"></div></div><div class="ar-bottom"><div><div class="ar-hh"><h3 id="arHandT">Sua mão de ataque</h3><div class="ar-ctl" id="arCtl"></div></div><div class="ar-hand h9" id="arHand"></div></div><div><h3>Magias</h3><div id="arMug"></div></div></div>`;
+ ar.innerHTML=`<canvas id="fx"></canvas><div class="arflash" id="arFlash"></div><div class="ar-head"><h2 data-zoom="${loc.id}">${esc(arena.n)}</h2><span class="mut" id="arSub"></span></div><div class="ar-stage" id="arStage"><div class="hud p" id="hp"></div><div class="hud a" id="ha"></div><div class="ar-locc" data-zoom="${loc.id}">${cardHTML(loc)}</div><div class="ar-msg" id="arMsg"></div></div><div class="ar-bottom"><div><div class="ar-hh"><h3 id="arHandT">Sua mão de ataque</h3><div class="ar-ctl" id="arCtl"></div></div><div class="ar-hand h9" id="arHand"></div></div><div><h3>Magias</h3><div id="arMug"></div></div></div>`;
  UI.ar.three=a3open($('#arStage'),loc,P,X,arena);music(arMusic(arena));
  if(!UI.ar.three)$('#arStage').classList.add('flat');
  renderArena();
@@ -3490,9 +3516,9 @@ function renderArena(){
  hp.innerHTML=hudHTML(p,a,loc);ha.innerHTML=hudHTML(a,p,loc);ghRun();
  hp.classList.toggle('act',turn===p.uid);ha.classList.toggle('act',turn===a.uid);
  const my=UI.wait&&!UI.anim;
- $('#arSub').innerHTML=`Iniciativa por ${initName(loc)} · golpe ${g.combat?g.combat.strikes+1:1}${fatigue()?` · fadiga +${fatigue()}`:''}${muChip(p,a)}`;
- $('#arHandT').innerHTML=my?'<span class="yourturn">Sua vez<span class="yt-l">: escolha um ataque</span></span>':(turn===a.uid?'Vez do rival…':'Sua mão de ataque');
- $('#arHand').innerHTML=supHTML(p,a,loc,my)+handHTML(g,p,a,loc,my);const ctl=$('#arCtl');if(ctl)ctl.innerHTML=arCtlHTML(g,p,my);
+ $('#arSub').innerHTML=`Golpe ${g.combat?g.combat.strikes+1:1}${fatigue()?` · fadiga +${fatigue()}`:''}${muChip(p,a)}`;
+ $('#arHandT').innerHTML=atabHTML(p,my,turn===a.uid);
+ $('#arHand').innerHTML=UI.atab==='sp'?splHTML(p,a,my):supHTML(p,a,loc,my)+handHTML(g,p,a,loc,my);const ctl=$('#arCtl');if(ctl)ctl.innerHTML=arCtlHTML(g,p,my);
  $('#arMug').innerHTML=g.p.mug.length?g.p.mug.map(id=>{const m=CARD[id],why=castWhy(p,id,loc),ok=my&&!why;return `<button class="mugb ka" data-a="mug" data-v="${id}" style="--tc:${TR[m.tr].c};--ka:url(${kSrc(id)})" ${ok?'':'disabled'} title="${esc(why)}"><b>${esc(m.n)} · ${mugCost(id,loc)} ●</b><span>${mugTxt(m.fx)}${why?` ${why}.`:''}</span></button>`}).join('')+`<div class="dcount">Contadores de ${esc(CARD[p.cid].n)}: ${p.m}</div>`:'<div class="mut" style="font-size:14px">Sem magias restantes.</div>';
 }
 function setMsg(big,small='',parts){const m=$('#arMsg');if(!m)return;m.innerHTML=`<span class="big">${big}</span>${small}${parts?`<div class="pts">${parts.map(([l,v])=>`<span class="${v<0?'neg':''}">${esc(l)} ${v>=0?'+':''}${v}</span>`).join('')}</div>`:''}`}
@@ -3535,6 +3561,7 @@ async function doStrike(cur,opp,idx,loc){
  if(S.g.net&&cur.side==='p')netRec(['st',idx,S.g[cur.side].hand[idx]]);
  const g=S.g,sd=g[cur.side],id=sd.hand.splice(idx,1)[0],a=CARD[id];sd.disc.push(id);
  const r=computeDamage(a,cur,opp,loc,fatigue());
+ if(cur.sx&&cur.sx.miss){const m=cur.sx.miss,miss=dRoll(cur,opp,id)<m.p;if(--m.t<=0)delete cur.sx.miss;if(miss){r.total=0;r.parts=[['Errou o golpe',0]];r.eff=0;r.sx=null;r.miss=1}}
  const src=cur.side==='p'?($('#arHand')||hudEl(cur)):hudEl(cur);
  renderArena();setMsg(`${esc(CARD[cur.cid].n)}: ${esc(a.n)}`,'');
  await flyCard(cardHTML(a),src,$('#arMsg'));
@@ -3543,7 +3570,7 @@ async function doStrike(cur,opp,idx,loc){
  if(A3.st){A3.st.kb=.25+Math.min(.85,r.total/34);await a3attack(cur,opp,used,r)}
  else{flash(kind==='holo'?'#4ff0ff':EL[kind].c);used.length?used.forEach(e=>fxAt(opp,e,44)):fxAt(opp,'holo',36);await sleep(220)}
  opp.e-=r.total;g.st[cur.side].dmg+=r.total;if(cur.side==='p'){passEv('dmg',r.total);if(r.eff>0&&r.total)passEv('sup',1)}if(g.combat&&g.combat.dm)g.combat.dm[cur.uid]=(g.combat.dm[cur.uid]|0)+r.total;sxConsume(cur,opp,r);fuGain(cur,r.total*1.5);fuGain(opp,r.total*2.5);
- {const big=r.total&&(r.eff>0||r.total>=opp.max*.3);floatAt(opp,r.total?'-'+r.total:'0',kind==='holo'?'#ffffff':EL[kind].c,big?'big pop':r.total?'':'miss');if(big)arPunch()}if(r.total){hitFx(opp);sfx('hit');sfx('hurt');impactFx(opp,kind,r.total)}effFx(opp,r.eff,kind);
+ {const big=r.total&&(r.eff>0||r.total>=opp.max*.3);floatAt(opp,r.total?'-'+r.total:r.miss?'Errou!':'0',kind==='holo'?'#ffffff':EL[kind].c,big?'big pop':r.total?'':'miss');if(big)arPunch()}if(r.total){hitFx(opp);sfx('hit');sfx('hurt');impactFx(opp,kind,r.total)}effFx(opp,r.eff,kind);
  setMsg(`${esc(CARD[cur.cid].n)}: ${esc(a.n)}`,`${r.total} de dano${r.eff>0?' · <b class="sup">Super efetivo!</b>':r.eff<0?' · <b class="res">Resistido</b>':''}`,r.parts);
  let extra='';
  if(a.heal&&r.total>0){const h=Math.min(a.heal,cur.max-cur.e);if(h){cur.e+=h;extra+=` Cura ${h}.`}}
@@ -3557,7 +3584,7 @@ async function doStrike(cur,opp,idx,loc){
 function playerStrike(cur,opp,loc){return new Promise(res=>{UI.wait={cur,opp,loc,res};UI.anim=false;renderArena()})}
 async function onHand(i){
  const w=UI.wait;if(!w||UI.anim)return;UI.anim=true;renderArena();
- await doStrike(w.cur,w.opp,i,w.loc);TUT.strikes++;UI.wait=null;UI.anim=false;w.res();
+ await doStrike(w.cur,w.opp,i,w.loc);TUT.strikes++;UI.atab='atk';UI.wait=null;UI.anim=false;w.res();
 }
 async function onMug(id){
  const w=UI.wait;if(!w||UI.anim||!canCast(w.cur,id,w.loc))return;UI.anim=true;renderArena();
@@ -3566,7 +3593,7 @@ async function onMug(id){
 }
 async function runCombat(A,D){
  const g=S.g;if(g.net&&A.side==='p')netRec(['at',A.uid,D.uid,A.pos]);g.busy=true;g.combatDone=true;g.idle=0;A.moved=true;g.sel=null;
- const loc=CARD[g.loc];A.bf={};D.bf={};A.sx={};D.sx={};A.fu=0;D.fu=0;g.combat={a:A.uid,d:D.uid,strikes:0,turn:null,rc:{},dm:{},fled:null,again:0};UI.hlast=null;UI.fleeArm=false;
+ const loc=CARD[g.loc];A.bf={};D.bf={};A.sx={};D.sx={};A.fu=0;D.fu=0;A.spu={};D.spu={};g.combat={a:A.uid,d:D.uid,strikes:0,turn:null,rc:{},dm:{},fled:null,again:0};UI.hlast=null;UI.fleeArm=false;
  log(`${CARD[A.cid].n} desafia ${CARD[D.cid].n}!`,A.side);
  renderGame();sfx('scan');const arena=pickArena();
  if(HAS3){const sd=s=>[HERO_MDL[g[s].hero]];await need([arena.env,MON_MDL[A.cid],MON_MDL[D.cid],...sd('p'),...sd('a'),'weapons'],7000);if(S.g!==g)return}
@@ -3574,7 +3601,7 @@ async function runCombat(A,D){
  await cineVS(UI.ar.p,UI.ar.a,arena,loc);if(S.g!==g)return;
  const P=UI.ar.p,X=UI.ar.a,hn=u=>(AVS.find(a=>a.id===g[u.side].hero)||AVS[0]).n;
  if(A3.st){setMsg('Transformação',`${esc(hn(P))} vira ${esc(CARD[P.cid].n)} · ${esc(hn(X))} vira ${esc(CARD[X.cid].n)}`);await a3transform();if(S.g!==g)return}
- setMsg('Arena: '+esc(arena.n),`Local ${esc(loc.n)}: ${locTxt(loc)}`);await sleep(1100);
+ setMsg('Arena: '+esc(arena.n),'');await sleep(700);
  for(const u of [A,D])if(u.gid&&!u.gearUp)await revealGear(u);
  if(loc.fx.heal){for(const u of [A,D]){const h=Math.min(loc.fx.heal,u.max-u.e);u.e+=h;if(h){floatAt(u,'+'+h,'#7dffa8');fxAt(u,'heal',20)}}sfx('heal');setMsg('Efeito do local',locTxt(loc));renderArena();await sleep(900)}
  if(loc.fx.drain){for(const u of [A,D]){u.e-=loc.fx.drain;floatAt(u,'-'+loc.fx.drain,'#fff6a0');hitFx(u)}sfx('hit');setMsg('Efeito do local',locTxt(loc));renderArena();await sleep(900)}
@@ -3679,6 +3706,8 @@ document.addEventListener('click',e=>{
   case 'fast':S.fast=!S.fast;SPD=S.fast?.45:1;renderGame();break;
   case 'quit':if(S.g&&S.g.net&&!S.g.over){openModal(`<div class="box"><h2>Desistir do duelo online?</h2><p>Sair agora conta como derrota: o rival vence por desistência.</p><div class="row"><button class="btn pri" data-a="netff">Desistir</button><button class="btn" data-a="close">Continuar jogando</button></div></div>`);break}openModal(`<div class="box"><h2>Sair da partida?</h2><p>A partida atual será perdida.</p><div class="row"><button class="btn pri" data-a="menu">Sair para o menu</button><button class="btn" data-a="close">Continuar jogando</button></div></div>`);break;
   case 'hi':onHand(+v);break;
+  case 'atab':UI.atab=v==='sp'?'sp':'atk';sfx('click');renderArena();break;
+  case 'spl':onSpell(+v);break;
   case 'mug':onMug(v);break;
  }
 });
@@ -4454,6 +4483,7 @@ async function netStrike(cur,opp,loc){
   else if(a[0]==='rc'){const sd=g[cur.side];let i=sd.hand.indexOf(a[2]);if(i<0)i=a[1]|0;rcApply(cur.side,i);renderArena()}
   else if(a[0]==='fl'){fleeApply(cur);setMsg(`${esc(CARD[cur.cid].n)} foge do duelo!`,'O rival preferiu escapar.');return}
   else if(a[0]==='su'){await doSupreme(cur,opp,loc);return}
+  else if(a[0]==='sp'){await castSpell(cur,opp,a[1]|0);return}
   else if(a[0]==='st'){const sd=g[cur.side];let i=sd.hand.indexOf(a[2]);if(i<0)i=Math.max(0,Math.min(a[1]|0,sd.hand.length-1));await doStrike(cur,opp,i,loc);return}
   else console.warn('ação inesperada no duelo',a);
  }
@@ -4904,7 +4934,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Magias próprias</b> para cada criatura`,`<b>Jogo mais simples</b>: só a vantagem de elementos`,`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -5109,14 +5139,16 @@ function sxMod(A,D,r){
  const a=A&&A.sx,d=D&&D.sx;if(!a&&!d)return r;
  const o={};
  if(a&&a.rage&&r.total>0){r.parts.push(['Fúria',a.rage]);r.total+=a.rage;o.rage=1}
- if(a&&a.weak&&r.total>0){const x=Math.ceil(r.total/2);r.parts.push(['Pavor',-x]);r.total-=x;o.weak=1}
+ if(a&&a.weak&&r.total>0){const x=Math.ceil(r.total*(a.weak.p||.5));r.parts.push([a.weak.p<.5?'Enfraquecido':'Pavor',-x]);r.total-=x;o.weak=1}
+ if(d&&d.vuln&&r.total>0){r.parts.push(['Vulnerável',d.vuln.v]);r.total+=d.vuln.v;o.vuln=1}
  if(d&&d.evade&&r.total>0){r.parts.push(['Esquiva',-r.total]);r.total=0;o.evade=1}
  if(d&&d.shield&&r.total>0){const x=Math.min(d.shield,r.total);r.parts.push(['Escudo',-x]);r.total-=x;o.absorb=x}
  r.sx=o;return r;
 }
 function sxConsume(A,D,r){const o=r.sx;if(!o)return;
  if(o.rage)delete A.sx.rage;
- if(o.weak){A.sx.weak--;if(A.sx.weak<=0)delete A.sx.weak}
+ if(o.weak){A.sx.weak.t--;if(A.sx.weak.t<=0)delete A.sx.weak}
+ if(o.vuln){D.sx.vuln.t--;if(D.sx.vuln.t<=0)delete D.sx.vuln}
  if(o.evade)delete D.sx.evade;
  if(o.absorb){D.sx.shield-=o.absorb;if(D.sx.shield<=0)delete D.sx.shield}
 }
@@ -5138,7 +5170,9 @@ function sxChips(u){const x=u.sx||{},L=[];
  if(x.stun)L.push('<i class="sxc stn" title="Perde o próximo golpe">Atordoado</i>');
  if(x.shield)L.push(`<i class="sxc shd" title="Absorve dano">Escudo ${x.shield}</i>`);
  if(x.evade)L.push('<i class="sxc evd" title="O próximo ataque recebido erra">Esquiva</i>');
- if(x.weak)L.push(`<i class="sxc wk" title="Causa metade do dano">Pavor ${x.weak}</i>`);
+ if(x.weak)L.push(`<i class="sxc wk" title="Causa menos dano">${x.weak.p<.5?'Fraco':'Pavor'} ${x.weak.t}</i>`);
+ if(x.miss)L.push(`<i class="sxc evd" title="Pode errar o golpe">Cego ${x.miss.t}</i>`);
+ if(x.vuln)L.push(`<i class="sxc brn" title="Recebe dano extra">Vulnerável ${x.vuln.t}</i>`);
  if(x.rage)L.push(`<i class="sxc rg" title="Dano extra no próximo golpe">Fúria +${x.rage}</i>`);
  return L.length?`<div class="sxl">${L.join('')}</div>`:'';
 }
@@ -5176,7 +5210,8 @@ async function doSupreme(cur,opp,loc){
  if(f.burn&&opp.e>0){opp.sx.burn={v:f.burn[0],t:f.burn[1],n:f.bn||'Queimadura'};ex.push(`${f.bn||'Queimadura'} por ${f.burn[1]} turnos`)}
  if(f.stun&&opp.e>0){opp.sx.stun=1;ex.push('rival atordoado')}
  if(f.evade){cur.sx.evade=1;ex.push(f.weak?'rival cego':'esquiva preparada')}
- if(f.weak&&opp.e>0){opp.sx.weak=(opp.sx.weak|0)+f.weak;if(!f.evade)ex.push('rival com pavor')}
+ if(f.weak&&opp.e>0){opp.sx.weak={t:f.weak,p:.5};if(!f.evade)ex.push('rival com pavor')}
+ if(f.blind&&opp.e>0){opp.sx.miss={t:f.blind,p:.5};ex.push('rival paralisado')}
  if(f.shield){cur.sx.shield=(cur.sx.shield|0)+f.shield;ex.push(`escudo de ${f.shield}`)}
  if(f.rage){cur.sx.rage=f.rage;ex.push(`+${f.rage} no próximo golpe`)}
  if(f.heal){const h=Math.min(f.heal,cur.max-cur.e);if(h){cur.e+=h;floatAt(cur,'+'+h,'#7dffa8');fxAt(cur,'heal',30);sfx('heal')}ex.push(`cura ${h}`)}
@@ -5212,7 +5247,7 @@ const TOWER=[
  {n:'Sentinela Gelada',rv:'vale',df:1,lv:1,ar:'pinhal',xp:130,box:'comum',d:'Defesa alta e paciência infinita.'},
  {n:'Bruxa do Pântano',rv:'abismo',df:2,lv:1,ar:'pantano',xp:140,box:'rara',d:'Joga com o deck mais otimizado.'},
  {n:'Senhor da Masmorra',rv:'sombra',df:2,lv:2,ar:'masmorra',xp:150,box:'comum',d:'Criaturas dois níveis acima.'},
- {n:'Tempestade Dourada',rv:'dunas',df:2,lv:2,ar:'torres',xp:160,box:'rara',d:'Velocidade absurda e golpes duplos.'},
+ {n:'Tempestade Dourada',rv:'dunas',df:2,lv:2,ar:'torres',xp:160,box:'rara',d:'Velocidade absurda e golpes fortes.'},
  {n:'Arconte do Crepúsculo',rv:'rand',df:2,lv:3,ar:'torres',xp:300,box:'lendaria',boss:1,hero:'iara',d:'Chefe final: +25% de energia e níveis no máximo.'},
 ];
 const TWR=(()=>{let t=null;try{t=JSON.parse(localStorage.getItem('dh-tower')||'null')}catch(e){}if(!t||t.v!==1)t={v:1,best:0,wins:0,runs:0};t.next=null;t.prev=null;return t})();
@@ -5879,7 +5914,7 @@ function dk16Render(){
    ${[3,4,5].map(dkSlot).join('')}
   </div>
   <div class="kstat"><span>Poder do deck <b>${deckPower(d)}</b></span><span>Energia média <b>${avgE(d)}</b></span>${p.length?`<span class="bad">${esc(p[0])}</span>`:''}</div>
-  <div class="kfoot"><input id="dkName" maxlength="24" value="${esc(d.name)}" aria-label="Nome do deck" autocomplete="off"><button class="btn" data-a="dkadv">Magias, ataques e locais</button></div>
+  <div class="kfoot"><input id="dkName" maxlength="24" value="${esc(d.name)}" aria-label="Nome do deck" autocomplete="off"><button class="btn" data-a="dkadv">Ataques</button></div>
  </div>
  <div class="kpan kcol">
   <div class="kbar"><b>Coleção</b><span>Encontradas: ${own.length}/${CRI.length}</span></div>
@@ -6187,14 +6222,14 @@ function arTag(me,...roots){const sp=new THREE.Sprite(new THREE.SpriteMaterial({
 /* detalhes da criatura: tudo numa tela só */
 function insCri(id,c,own,L,P,X,ab){
  const lvB=k=>own?(L-1)*(k==='e'?LVB.e:LVB.s):0,pct=v=>Math.min(100,v);
- const st=['e','cor','pod','sab','vel'].map(k=>{const v=(k==='e'?c.e:c[k])+lvB(k);return `<div class="i2s"><span>${STX[k][0]}</span><b>${v}</b><u><i style="width:${pct(v)}%"></i></u></div>`}).join('')+`<div class="i2s" title="${esc(STX.m[1])}"><span>Magias</span><b>${c.m}</b></div>`;
+ const st=['e','vel'].map(k=>{const v=(k==='e'?c.e:c[k])+lvB(k);return `<div class="i2s"><span>${STX[k][0]}</span><b>${v}</b><u><i style="width:${pct(v)}%"></i></u></div>`}).join('');
  const el=c.el.map(e=>`<span style="--ec:${EL[e].c}"><b>${elIcon(e)}${EL[e].n}</b><em class="up">Forte: ${EL[BEATS[e]].n}</em><em class="dn">Fraco: ${EL[BEATBY[e]].n}</em></span>`).join('');
  const S2=SUP[id];
  return `<div class="i2"><div class="i2c">
   <div class="i2-lv"><b>Nível ${own?L:1}</b><u><i style="width:${P.max?100:own?P.cur/P.need*100:0}%"></i></u><span>${own?(P.max?'Máx':`${P.cur}/${P.need}`):'Bloqueada'}</span></div>
   <div class="i2-st">${st}</div><div class="i2-el">${el}</div></div>
   <div class="i2c"><div class="i2-ab"><small>Habilidade · ${X.cat}</small><b>${esc(ab.n)}</b><p>${fx(X.d,ab)}</p></div>
-  ${S2?`<div class="i2-ab sup"><small>Golpe Supremo</small><b>${esc(S2.n)}</b><p>${esc(S2.d)}</p></div>`:''}</div></div>`}
+  ${S2?`<div class="i2-ab sup"><small>Golpe Supremo</small><b>${esc(S2.n)}</b><p>${esc(S2.d)}</p></div>`:''}${splInfo(id)}</div></div>`}
 
 /* ================= v22: terreno e combate ================= */
 const TCOL={rock:['#151b20','#46525c'],fonte:['#0b3527','#7dffa8','#1fd17a'],altar:['#36290a','#ffd166','#d4a017']};
@@ -6221,6 +6256,112 @@ function ghW(u,pct){const G=UI.egh||(UI.egh={}),now=performance.now();let o=G[u.
  o.v=pct;return Math.max(cur(),pct)}
 function ghRun(){const G=UI.egh;if(!G||!UI.ar)return;requestAnimationFrame(()=>{if(!UI.ar)return;for(const [el,u] of [[$('#hp'),UI.ar.p],[$('#ha'),UI.ar.a]]){const e=el&&el.querySelector('.gh'),o=G[u.uid];if(!e||!o)continue;const el2=performance.now()-o.t;if(o.gh<=o.v||el2>=GH_HOLD+GH_RUN){e.style.width=o.v+'%';continue}const hold=Math.max(0,GH_HOLD-el2),run=Math.max(60,GH_HOLD+GH_RUN-Math.max(el2,GH_HOLD));e.style.transition=`width ${run}ms ease-out ${hold}ms`;e.style.width=o.v+'%'}})}
 function arPunch(){if(RM)return;const s=$('#arStage');if(!s)return;s.classList.remove('punch');void s.offsetWidth;s.classList.add('punch')}
+/* ================= v24: jogo mais simples + magias próprias ================= */
+(function v24data(){
+ // ataques: sem testes de atributo/desafios — o valor vira dano base
+ for(const a of ATQ){let x=0;if(a.chk){x+=a.chk[2];delete a.chk}if(a.chal){x+=a.chal[2];delete a.chal}if(a.conv){x+=a.conv*1.5;delete a.conv}if(a.gain){x+=8;delete a.gain}if(x)a.b+=Math.max(5,Math.round(x*.6/5)*5)}
+ // locais não fazem mais nada: iniciativa sempre pela Velocidade
+ for(const l of LOCS){l.fx={};l.init='vel'}
+ // equipamentos: Coragem/Poder viram dano, Sabedoria vira dano de magia
+ for(const q of EQ){const f=q.fx,at=((f.cor|0)+(f.pod|0))/5,sp=(f.sab|0)/5;delete f.cor;delete f.pod;delete f.sab;if(f.m){delete f.m;f.e=(f.e|0)+5}if(at)f.atk=Math.round(at);if(sp)f.spl=Math.round(sp)}
+ const W=(id,fx,d)=>{if(WP[id]){WP[id].fx=fx;WP[id].d=d}};
+ W('w1',{atk:2},'+2 de dano nos ataques de todas as criaturas');
+ W('w2',{e:10},'+10 de Energia máxima em todas as criaturas');
+ W('w4',{spl:3},'Magias de todas as criaturas causam +3 de dano');
+ if(CARD.c8)CARD.c8.ab={k:'armor',v:3,n:'Voz Oca'};
+ if(DPK.iara)Object.assign(DPK.iara,{d:'As magias das suas criaturas causam +2 de dano.',m:0,st:null,spl:2});
+ if(DPK.kael)Object.assign(DPK.kael,{d:'Ataques super efetivos causam +4 de dano.',st:null});
+ // Supremos sem turno extra
+ Object.assign(SUP.c1,{fx:{weak:2},d:'Raízes prendem o rival: ele causa metade do dano nos próximos 2 golpes.'});
+ Object.assign(SUP.c12,{b:18,fx:{rage:10},d:'Ataque brutal que ainda deixa +10 de dano para o próximo golpe.'});
+ Object.assign(SUP.c15,{fx:{blind:2},d:'Choque paralisante: o rival tem 50% de chance de errar os próximos 2 golpes.'});
+ SUP.c9.d='Golpe duplo: causa o dobro do dano.';
+})();
+function bestWeapon(cri){return 'w1'}
+const SP_DMG=5;
+const SPI={
+ dot:'<svg viewBox="0 0 24 24"><path d="M12 2c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/></svg>',
+ fire:'<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>',
+ weak:'<svg viewBox="0 0 24 24"><path d="M10 3h4v10h4l-6 8-6-8h4z"/></svg>',
+ miss:'<svg viewBox="0 0 24 24"><path d="M12 6c5 0 9 6 9 6s-4 6-9 6-9-6-9-6 4-6 9-6zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path d="M4 3l17 17-1.6 1.6L2.4 4.6z"/></svg>',
+ vuln:'<svg viewBox="0 0 24 24"><path d="M12 2l8 3v7c0 5-4 9-8 10-4-1-8-5-8-10V5z"/><path d="M13 6l-3 6h3l-2 6" fill="none" stroke="#0b1430" stroke-width="2"/></svg>',
+ drain:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>'};
+const SPFX={
+ veneno:{k:'dot',v:4,t:3,n:'Veneno',c:'#8be04a',ic:'dot',s:'veneno',d:'Envenena: 4 de dano no início dos próximos 3 turnos do rival.'},
+ queima:{k:'dot',v:4,t:3,n:'Queimadura',c:'#ff8a3a',ic:'fire',s:'queimadura',d:'Queima: 4 de dano no início dos próximos 3 turnos do rival.'},
+ fraco:{k:'weak',t:2,p:.4,c:'#b38cff',ic:'weak',s:'rival enfraquecido',d:'O rival causa 40% menos dano nos próximos 2 golpes.'},
+ cego:{k:'miss',t:2,p:.4,c:'#cfd8e6',ic:'miss',s:'rival cego',d:'O rival tem 40% de chance de errar os próximos 2 golpes.'},
+ vuln:{k:'vuln',t:2,v:6,c:'#ff5c8a',ic:'vuln',s:'rival vulnerável',d:'O rival recebe +6 de dano nos próximos 2 golpes.'},
+ dreno:{k:'drain',v:8,c:'#5fe08a',ic:'drain',s:'dreno',d:'Drena: você recupera 8 de energia.'}};
+const SPL={
+ c1:[['Raízes Pegajosas','fraco'],['Seiva Ácida','veneno']],
+ c2:[['Pólen Ofuscante','cego'],['Brisa Cortante','vuln']],
+ c3:[['Esporos Tóxicos','veneno'],['Nuvem Sonolenta','fraco']],
+ c4:[['Farpas','vuln'],['Espinhos Venenosos','veneno']],
+ c5:[['Brasa Maldita','queima'],['Olhar Sombrio','fraco']],
+ c6:[['Fumaça Negra','cego'],['Lâmina Envenenada','veneno']],
+ c7:[['Mordida Drenante','dreno'],['Grito Ósseo','fraco']],
+ c8:[['Maldição','vuln'],['Feitiço Turvo','cego']],
+ c9:[['Rajada de Areia','cego'],['Pena Afiada','vuln']],
+ c10:[['Ferroada','veneno'],['Olhar Paralisante','fraco']],
+ c11:[['Miragem','cego'],['Calor do Deserto','queima']],
+ c12:[['Bafo Ardente','queima'],['Provocação','vuln']],
+ c13:[['Bolha Sufocante','fraco'],['Gole Vital','dreno']],
+ c14:[['Pinçada','vuln'],['Lama do Fundo','cego']],
+ c15:[['Choque Leve','fraco'],['Estática','vuln']],
+ c16:[['Jato de Tinta','cego'],['Tentáculo Drenante','dreno']]};
+const splOf=u=>SPL[u.cid]||[['Pulso Mágico','fraco'],['Toque Sombrio','vuln']];
+function splBonus(u){return (gfx(u).spl||0)+(wfx(u).spl||0)+((dpOf(u)||{}).spl||0)}
+// sorteio igual nos dois aparelhos (online): depende só do estado do duelo
+function dRoll(cur,opp,id){const k=`${S.g&&S.g.combat?S.g.combat.strikes:0}|${cur.cid}|${opp.cid}|${cur.e}|${opp.e}|${id}`;let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h/4294967296}
+function atabHTML(p,my,rival){const n=splOf(p).filter((s,i)=>!(p.spu&&p.spu[i])).length;
+ return `<span class="atabs"><button class="atab ${UI.atab!=='sp'?'on':''}" data-a="atab" data-v="atk">Ataques</button><button class="atab sp ${UI.atab==='sp'?'on':''}" data-a="atab" data-v="sp">Magias<em>${n}</em></button></span><span class="atab-st${my?' my':''}">${my?'Sua vez!':rival?'Vez do rival…':''}</span>`}
+function splHTML(p,a,my){const bon=splBonus(p);
+ return splOf(p).map(([n,k],i)=>{const F=SPFX[k],used=p.spu&&p.spu[i],ok=my&&!used;
+  return `<div class="hc9 spl9${ok?' play':''}${used?' used':''}" style="--ec:${F.c}" ${ok?`data-a="spl" data-v="${i}"`:''}><div class="h9-top"><b>${esc(n)}</b><i>Magia</i></div><div class="sp-ic">${SPI[F.ic]}</div><div class="h9-dmg"><b>${SP_DMG+bon}</b><span>de dano</span></div><p>${esc(F.d)}</p><em class="sp-u">${used?'Já usada neste duelo':'1 vez por duelo'}</em></div>`}).join('')}
+function splInfo(id){const L=SPL[id];if(!L)return '';return `<div class="i2-ab spl"><small>Magias · 5 de dano + efeito</small>${L.map(([n,k])=>`<p><b style="color:${SPFX[k].c}">${esc(n)}</b>: ${esc(SPFX[k].d)}</p>`).join('')}</div>`}
+async function castSpell(cur,opp,i){
+ const g=S.g,sp=splOf(cur)[i];if(!g||!sp||(cur.spu&&cur.spu[i]))return;
+ if(g.net&&cur.side==='p')netRec(['sp',i]);
+ cur.spu=cur.spu||{};cur.spu[i]=1;const F=SPFX[sp[1]],n=sp[0];if(cur.side==='p')passEv('mg',1);
+ renderArena();setMsg(`${esc(CARD[cur.cid].n)}: ${esc(n)}`,'Magia');sfx('mugic');flash(F.c);
+ if(A3.st)await a3mugic(cur,opp,{tr:CARD[cur.cid].tr,n,fx:{dmg:1,heal:F.k==='drain'?1:0}});else{fxAt(cur,'mugic',40);await sleep(350)}
+ if(S.g!==g)return;
+ const d=SP_DMG+splBonus(cur);opp.e-=d;g.st[cur.side].dmg+=d;if(g.combat&&g.combat.dm)g.combat.dm[cur.uid]=(g.combat.dm[cur.uid]|0)+d;
+ if(cur.side==='p')passEv('dmg',d);fuGain(cur,d*1.5);fuGain(opp,d*2.5);
+ floatAt(opp,'-'+d,F.c);hitFx(opp);sfx('hit');
+ cur.sx=cur.sx||{};opp.sx=opp.sx||{};
+ if(opp.e>0){
+  if(F.k==='dot')opp.sx.burn={v:F.v,t:F.t,n:F.n};
+  else if(F.k==='weak')opp.sx.weak={t:F.t,p:F.p};
+  else if(F.k==='miss')opp.sx.miss={t:F.t,p:F.p};
+  else if(F.k==='vuln')opp.sx.vuln={t:F.t,v:F.v};
+ }
+ if(F.k==='drain'){const h=Math.min(F.v,cur.max-cur.e);if(h){cur.e+=h;setTimeout(()=>{floatAt(cur,'+'+h,'#7dffa8');fxAt(cur,'heal',24)},350)}}
+ setMsg(`${esc(CARD[cur.cid].n)}: ${esc(n)}`,`${d} de dano · ${esc(F.s)}`);
+ log(`${CARD[cur.cid].n} lança ${n}: ${d} de dano (${F.s}).`,cur.side);
+ g.combat.strikes++;renderArena();await sleep(900);
+}
+async function onSpell(i){
+ const w=UI.wait;if(!w||UI.anim||(w.cur.spu&&w.cur.spu[i]))return;UI.anim=true;renderArena();
+ await castSpell(w.cur,w.opp,i);TUT.strikes++;UI.atab='atk';UI.wait=null;UI.anim=false;w.res();
+}
+/* IA: magia quando o efeito vale mais que um golpe comum */
+function aiSpell(cur,opp,lvl,best){
+ const L=splOf(cur),av=L.map((s,i)=>i).filter(i=>!(cur.spu&&cur.spu[i]));if(!av.length)return null;
+ const d=SP_DMG+splBonus(cur);if(best>=opp.e)return null;
+ if(lvl===0)return Math.random()<.2?pick(av):null;
+ const x=opp.sx||{},hp=cur.e/cur.max;let bi=null,bs=-1;
+ for(const i of av){const k=SPFX[L[i][1]].k;let v=0;
+  if(k==='dot'&&!x.burn&&opp.e>14)v=.55;
+  else if((k==='weak'&&!x.weak)||(k==='miss'&&!x.miss))v=opp.e>12?.5+(hp<.6?.25:0):0;
+  else if(k==='vuln'&&!x.vuln&&opp.e>best+6)v=.45;
+  else if(k==='drain'&&cur.e<=cur.max-5)v=.25+(1-hp)*.7;
+  v-=Math.max(0,best-18)*.02;if(v>bs){bs=v;bi=i}}
+ if(bi==null)return null;
+ return bs>=(lvl===1?.58:.48)&&(lvl>1||Math.random()<.65)?bi:null;
+}
+
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
 const cineOn=()=>!window.DH_AUTOPLAY&&!RM;
@@ -6242,7 +6383,7 @@ async function cineIntro(){
 function cineTurn(side){
  if(!cineOn()||!S.g)return;
  const g=S.g,d=document.createElement('div');d.className='tban '+side;
- d.innerHTML=`<b>${side==='p'?'Seu turno':'Turno do rival'}</b><span>Rodada ${g.round} · ${esc(CARD[g.loc].n)}</span>`;
+ d.innerHTML=`<b>${side==='p'?'Seu turno':'Turno do rival'}</b><span>Rodada ${g.round}</span>`;
  document.body.appendChild(d);setTimeout(()=>d.remove(),1900);
  b3wave(side==='p'?'#4ff0ff':'#ff5c8a');
 }
@@ -6251,7 +6392,7 @@ async function cineVS(P,X,arena,loc){
  const g=S.g,hn=u=>heroOf(u.side).n,L=cineLayer();newSkip();
  const pl=u=>{const c=CARD[u.cid];return `<div class="cn-pl ${u.side}" style="--c:${TR[c.tr].c}"><small>${esc(hn(u))} se transforma em</small><b>${esc(c.n)}</b><span>${esc(TR[c.tr].n)} · ${Math.max(0,u.e)} de energia</span></div>`};
  L.className='on vs';
- L.innerHTML=`<div class="cn-skip">Toque para pular</div><div class="cn-arena"><small>Arena</small><b>${esc(arena.n)}</b><span>Local: ${esc(loc.n)}</span></div><div class="cn-split">${pl(P)}<div class="cn-x">VS</div>${pl(X)}</div>`;
+ L.innerHTML=`<div class="cn-skip">Toque para pular</div><div class="cn-arena"><small>Arena</small><b>${esc(arena.n)}</b></div><div class="cn-split">${pl(P)}<div class="cn-x">VS</div>${pl(X)}</div>`;
  bars(true);sfx('whoosh');
  await cwait(1150);if(S.g!==g)return cineClose(L);L.classList.add('s2');sfx('gong');sfx('boom');if(A3.st)A3.st.shake=.35;
  await cwait(1700);await cineClose(L);
@@ -6351,15 +6492,14 @@ const TUT={on:false,i:0,el:null,tick:null,shown:-1,strikes:0,arenaSeen:false};
 const TSTEPS=[
  {id:'b0',ph:'b',t:'Bem-vindo ao tutorial! Você vai jogar uma partida de verdade contra a IA Iniciante, com dicas em cada etapa.',btn:'Começar'},
  {id:'b1',ph:'b',sel:'#gBoardWrap',t:'Este é o tabuleiro. Suas seis criaturas (anel azul) começam embaixo, em triângulo. As do rival (anel rosa) ficam em cima. No meio há Rochas (bloqueiam), Fontes (curam) e o Altar (+5 de dano).',btn:'Próximo'},
- {id:'b2',ph:'b',sel:'#gLocP',t:'A cada turno um Local é revelado. Ele decide quem ataca primeiro nos duelos (a iniciativa) e aplica um efeito na arena.',btn:'Próximo'},
  {id:'b3',ph:'b',sel:'#gBoardWrap',t:'Toque em uma das suas criaturas para selecioná-la.',wait:()=>{const u=S.g&&S.g.sel&&unitById(S.g.sel);return u&&u.side==='p'}},
  {id:'b4',ph:'b',sel:'#gScanP',t:'O Scanner mostra a criatura selecionada: energia, Coragem, Poder, Sabedoria, Velocidade, elementos e habilidade. Embaixo aparecem os alvos ao alcance e a chance de vitória.',btn:'Próximo'},
  {id:'b5',ph:'b',sel:'#gBoardWrap',t:'Hexágonos azuis mostram para onde ela pode andar. Um hexágono vermelho é um inimigo ao alcance: tocar nele abre um duelo. Mova uma criatura agora.',wait:()=>S.g&&S.g.units.some(u=>u.side==='p'&&u.moved)},
  {id:'b6',ph:'b',sel:'#gEnd',t:'Cada criatura age uma vez por turno e só acontece um duelo por turno. Avance em direção ao rival e toque em Encerrar turno quando terminar.',btn:'Entendi'},
- {id:'a1',ph:'a',sel:'#arStage',t:'Duelo! Os duelistas viraram as criaturas. Equipamentos ocultos foram revelados e quem tem a iniciativa ataca primeiro. Os lados alternam golpes.',btn:'Próximo'},
+ {id:'a1',ph:'a',sel:'#arStage',t:'Duelo! Os duelistas viraram as criaturas. Equipamentos ocultos foram revelados e a criatura mais rápida ataca primeiro. Os lados alternam golpes.',btn:'Próximo'},
  {id:'ae',ph:'a',sel:'#arHand',t:`Ciclo dos elementos: Água apaga Fogo, Fogo consome Ar, Ar desgasta Terra e Terra absorve Água. Cartas com o selo ▲ são super efetivas (×1,5); com ▼, resistidas (×0,6).${elWheel(220)}`,btn:'Próximo',need:()=>!!UI.wait},
  {id:'a2',ph:'a',sel:'#arHand',t:'Sua vez: escolha uma carta de ataque. O número embaixo de cada carta mostra o dano estimado contra o oponente.',need:()=>!!UI.wait,wait:()=>TUT.strikes>0},
- {id:'a3',ph:'a',sel:'#arMug',t:'Magias gastam contadores (●) da criatura e podem causar dano ou curar. Use quando fizer diferença. Continue atacando até alguém cair.',btn:'Entendi'},
+ {id:'a3',ph:'a',sel:'#arHandT',t:'Na aba Magias ficam as magias da sua criatura: causam pouco dano, mas enfraquecem, cegam ou envenenam o rival. Cada uma pode ser usada uma vez por duelo.',btn:'Entendi'},
  {id:'f',ph:'f',t:'Muito bem! Vença duelos até derrotar as seis criaturas do rival. As regras completas ficam no botão Regras. Boa sorte!',btn:'Concluir'},
 ];
 function tutStart(){
