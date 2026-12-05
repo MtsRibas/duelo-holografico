@@ -1850,6 +1850,41 @@ body[data-scr=game] #cosBg,body[data-scr=setup] #cosBg{opacity:0}
 @media (max-width:560px){.cv-sks{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cv-sk{padding:4px 4px 8px}.cv-sk b{font-size:13px}.cv-sk i{font-size:10px}.cv-bgs{grid-template-columns:1fr 1fr;gap:8px}.cv-bg b{font-size:12.5px;left:7px}.cv-bg i{font-size:9.5px;padding:2px 6px}.box.cv{padding:16px}}
 .box.cv{height:min(760px,92svh)}
 
+/* ===== v21: detalhes da criatura numa tela só ===== */
+.box.ins{width:min(780px,100%);padding:16px 18px}
+.box.ins .ins-h{flex-direction:row!important;text-align:left!important;gap:12px;padding:8px 10px;margin:0 0 10px;align-items:center}
+.box.ins .ins-img{width:84px!important;aspect-ratio:1;border-width:2px}
+.box.ins .ins-h h2{font-size:21px;margin:0 0 4px;line-height:1.1}
+.i2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.i2c{display:flex;flex-direction:column;gap:8px;min-width:0}
+.i2-lv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:12.5px;padding:7px 10px;border-radius:12px;background:rgba(0,0,0,.25)}
+.i2-lv span{color:var(--mut)}
+.i2-lv u,.i2s u{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;text-decoration:none}
+.i2-lv u i,.i2s u i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cy),#9ad8ff)}
+.i2-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.i2s{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 6px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.25);font-size:11px;min-width:0}
+.i2s span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.i2s b{font-size:14px}
+.i2s u{grid-column:1/-1}
+.i2-el{display:flex;flex-direction:column;gap:6px}
+.i2-el>span{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:12px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.25);border-left:3px solid var(--ec)}
+.i2-el b{display:flex;align-items:center;gap:5px;color:var(--ec)}
+.i2-el svg{width:16px;height:16px}
+.i2-el em{font-style:normal;font-weight:600}
+.i2-el .up{color:var(--ok)}.i2-el .dn{color:var(--rose)}
+.i2-ab{padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.25)}
+.i2-ab small{display:block;color:var(--mut);font:700 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.i2-ab b{font-size:14.5px}
+.i2-ab p{margin:2px 0 0;font-size:12.5px;line-height:1.35}
+.i2-ab.sup{box-shadow:inset 0 0 0 1px rgba(255,200,61,.35)}
+.i2-ab.sup small{color:var(--gold)}
+.box.ins>.row{margin-top:12px}
+@media (max-width:640px){.i2{grid-template-columns:1fr;gap:8px}.box.ins{padding:14px}.box.ins .ins-img{width:68px!important}.box.ins .ins-h h2{font-size:19px}.box.ins>.row .btn{padding-inline:12px}}
+.box.ins .ins-tags{justify-content:flex-start}
+@media (max-width:640px){.i2-ab p{font-size:12px}.i2s{padding:5px 7px}.box.ins .ins-h{margin-bottom:8px;padding:6px 8px}}
+@media (max-height:700px){.box.ins{padding:10px 12px}.box.ins .ins-h{padding:4px 8px;margin-bottom:6px}.box.ins .ins-img{width:52px!important}.box.ins .ins-h h2{font-size:17px;margin-bottom:2px}.i2,.i2c{gap:6px}.i2-lv{padding:4px 10px}.i2s{padding:4px 7px;gap:2px 6px}.i2s b{font-size:13px}.i2-el>span{padding:4px 10px}.i2-ab{padding:5px 9px}.i2-ab p{font-size:11.5px;line-height:1.3}.box.ins>.row{margin-top:8px}.box.ins>.row .btn{padding-block:7px}}
+@media (max-height:440px){.box.ins{max-height:96svh}.box.ins .ins-h .ktag{display:none}}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -2077,26 +2112,26 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=20,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=21,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
-['c1','Tharin, Sentinela do Musgo','vale',45,70,55,60,40,['terra'],1,{k:'armor',v:3,n:'Casca de Carvalho'}],
-['c2','Lyra Brisaverde','vale',55,55,65,80,80,['ar'],2,{k:'elb',el:'ar',v:10,n:'Canto do Vento'}],
-['c3','Orvalho, o Ancião','vale',40,60,35,75,40,['agua','terra'],3,{k:'thorns',v:3,n:'Esporos Urticantes'}],
-['c4','Brann Escudo-Raiz','vale',60,85,75,45,35,['terra'],0,{k:'ward',n:'Muralha Viva'}],
-['c5','Kraveth, Senhor das Cinzas','sombra',40,65,70,45,50,['fogo','terra'],1,{k:'hunt',v:5,n:'Coração de Brasa'}],
-['c6','Nyx Lâmina-Oca','sombra',60,55,65,55,90,['fogo'],1,{k:'first',n:'Golpe da Penumbra'}],
-['c7','Morgrul Devorador','sombra',40,75,80,35,35,['terra'],0,{k:'vamp',v:3,n:'Fome Insaciável'}],
-['c8','Vesper, a Sussurrante','sombra',65,45,45,90,60,['fogo','ar'],3,{k:'intim',s:'sab',v:20,n:'Voz Oca'}],
-['c9','Zahir Ventoveloz','dunas',50,60,75,55,95,['ar'],1,{k:'swift',n:'Passo de Miragem'}],
-['c10','Kessa Escorpiã','dunas',45,65,70,50,75,['fogo','terra'],1,{k:'pure',n:'Ferrão Venenoso'}],
-['c11','Ormun das Miragens','dunas',45,50,40,85,70,['ar','fogo'],2,{k:'intim',s:'vel',v:15,n:'Véu de Areia'}],
-['c12','Rasha Tempestade-Rubra','dunas',50,70,55,55,80,['fogo'],1,{k:'swift',n:'Corrida Rubra'}],
-['c13','Thalassa, Voz da Maré','abismo',45,55,60,90,55,['agua'],3,{k:'regen',v:8,n:'Maré Curativa'}],
-['c14','Kromar Casco-Negro','abismo',40,70,65,45,30,['agua','terra'],0,{k:'armor',v:2,n:'Carapaça Abissal'}],
-['c15','Nerila Enguia-Voltaica','abismo',45,60,60,60,85,['agua','ar'],1,{k:'elb',el:'agua',v:5,n:'Descarga'}],
-['c16','Abyssor, o Leviatã','abismo',40,65,95,60,35,['agua'],1,{k:'vamp',v:4,n:'Mandíbula Voraz'}],
+['c1','Tronco','vale',45,70,55,60,40,['terra'],1,{k:'armor',v:3,n:'Casca de Carvalho'}],
+['c2','Zuzu','vale',55,55,65,80,80,['ar'],2,{k:'elb',el:'ar',v:10,n:'Canto do Vento'}],
+['c3','Cogu','vale',40,60,35,75,40,['agua','terra'],3,{k:'thorns',v:3,n:'Esporos Urticantes'}],
+['c4','Espinho','vale',60,85,75,45,35,['terra'],0,{k:'ward',n:'Muralha Viva'}],
+['c5','Caveirão','sombra',40,65,70,45,50,['fogo','terra'],1,{k:'hunt',v:5,n:'Coração de Brasa'}],
+['c6','Capuz','sombra',60,55,65,55,90,['fogo'],1,{k:'first',n:'Golpe da Penumbra'}],
+['c7','Ossudo','sombra',40,75,80,35,35,['terra'],0,{k:'vamp',v:3,n:'Fome Insaciável'}],
+['c8','Bruxa','sombra',65,45,45,90,60,['fogo','ar'],3,{k:'intim',s:'sab',v:20,n:'Voz Oca'}],
+['c9','Asinha','dunas',50,60,75,55,95,['ar'],1,{k:'swift',n:'Passo de Miragem'}],
+['c10','Olhão','dunas',45,65,70,50,75,['fogo','terra'],1,{k:'pure',n:'Ferrão Venenoso'}],
+['c11','Galhudo','dunas',45,50,40,85,70,['ar','fogo'],2,{k:'intim',s:'vel',v:15,n:'Véu de Areia'}],
+['c12','Pimenta','dunas',50,70,55,55,80,['fogo'],1,{k:'swift',n:'Corrida Rubra'}],
+['c13','Gota','abismo',45,55,60,90,55,['agua'],3,{k:'regen',v:8,n:'Maré Curativa'}],
+['c14','Pinça','abismo',40,70,65,45,30,['agua','terra'],0,{k:'armor',v:2,n:'Carapaça Abissal'}],
+['c15','Choque','abismo',45,60,60,60,85,['agua','ar'],1,{k:'elb',el:'agua',v:5,n:'Descarga'}],
+['c16','Lulão','abismo',40,65,95,60,35,['agua'],1,{k:'vamp',v:4,n:'Mandíbula Voraz'}],
 ].map(([id,n,tr,e,cor,pod,sab,vel,el,m,ab])=>({id,t:'cri',n,tr,e,cor,pod,sab,vel,el,m,ab}));
 const EQ=[
 ['g1','Lâmina de Obsidiana','blade',{pod:15}],
@@ -2688,7 +2723,7 @@ function a3open(stage,loc,P,X,ar){
    const hum=mkHuman(av,[humP],hand),mon=skinMd(mkMonster(CARD[u.cid],[monP],hand),u.sk,[monP]);
    attachWeapon(hum,sd.w,[humP],false);attachWeapon(mon,sd.w,[monP],true);
    const grp=new THREE.Group();grp.rotation.order='ZYX';grp.position.set(x,.15,0);grp.rotation.y=x<0?Math.PI/2:-Math.PI/2;grp.add(hum.root,mon.root);sc.add(grp);
-   const halo=new THREE.Mesh(gg('halo',()=>new THREE.TorusGeometry(.9,.05,6,40)),new THREE.MeshBasicMaterial({color:u.side==='p'?'#4ff0ff':'#ff5c8a',transparent:true,opacity:.85}));halo.rotation.x=Math.PI/2;halo.position.y=.03;grp.add(halo);
+   const halo=new THREE.Mesh(gg('halo',()=>new THREE.TorusGeometry(.9,.05,6,40)),new THREE.MeshBasicMaterial({color:u.side==='p'?'#4ff0ff':'#ff5c8a',transparent:true,opacity:.85}));halo.rotation.x=Math.PI/2;halo.position.y=.03;grp.add(halo);grp.add(arTag(u.side==='p',mon.root,hum.root));
    F[u.uid]={u,grp,hum,mon,humP,monP,x,dir:x<0?1:-1,ph:R()*6,form:'hum',lock:false,dead:false,gear:null};
   }
   const st={sc,cam,F,parts,anims,pl,shake:0,intro:0,d:9,ringMat:new THREE.MeshBasicMaterial({color:'#4ff0ff'}),stage,ar,fl,fx:0,fz:0,punch:0,focus:null};
@@ -4115,7 +4150,7 @@ function p2pWire(c){
   if(d.t==='l'){const o={...d};delete o.t;if(!okLobby(o)||o.code!==code)return;
    if(!isFriend(code)&&!(o.fr||[]).includes(PROF.code)&&NET.foe!==code&&!(NET.out&&NET.out.to===code)&&!(MM.on||MM.found)){try{c.close()}catch(e){}return}
    {const cur=NET.conns.get(code);if(!cur||!cur.open)NET.conns.set(code,c)}NET.Lp.set(code,o);netRefresh()}
-  else if(d.t==='m'&&code===NET.foe){NET.Mp.set(code,d);matchIn(d)}
+  else if(d.t==='m'){NET.Mp.set(code,d);if(code===NET.foe)matchIn(d)}
  });
  const gone=()=>{if(NET.conns.get(code)===c){NET.conns.delete(code);NET.Lp.delete(code);netRefresh()}};
  c.on('close',gone);c.on('error',gone);
@@ -4207,19 +4242,20 @@ function mySetup(){syncForm();const d=S.deck;return {v:DH_VER,n:clean(PROF.nick)
 function okSetup(s){const is=(a,t,n)=>Array.isArray(a)&&a.length===n&&a.every(id=>CARD[id]&&CARD[id].t===t);
  return s&&is(s.form,'cri',LIM.cri)&&Array.isArray(s.gform)&&s.gform.length===LIM.cri&&s.gform.every(id=>id==null||(CARD[id]&&CARD[id].t==='eq'))&&Array.isArray(s.atq)&&s.atq.length>=10&&s.atq.length<=30&&s.atq.every(id=>CARD[id]&&CARD[id].t==='atq')&&Array.isArray(s.loc)&&s.loc.length>=5&&s.loc.length<=15&&s.loc.every(id=>CARD[id]&&CARD[id].t==='loc')&&Array.isArray(s.mug)&&s.mug.length<=10&&s.mug.every(id=>CARD[id]&&CARD[id].t==='mug')&&Number.isInteger(s.seed)&&(s.clv==null||(typeof s.clv==='object'&&!Array.isArray(s.clv)&&Object.values(s.clv).every(x=>Number.isInteger(x)&&x>=1&&x<=5)))}
 async function netBegin(code,mid,host){
- Object.assign(NET,{mid,foe:code,host,acts:[],wseq:0,rseq:0,inq:new Map(),wait:null,fs:null,started:false});NET.my=mySetup();NET.Mr.delete(code);NET.Mp.delete(code);
+ Object.assign(NET,{mid,foe:code,host,acts:[],wseq:0,rseq:0,inq:new Map(),wait:null,fs:null,started:false,foeSt:false});NET.my=mySetup();const early=[NET.Mp.get(code),NET.Mr.get(code)].filter(o=>o&&o.mid===mid);NET.Mr.delete(code);NET.Mp.delete(code);
  pushLobby();const l=lob(code);
  openModal(`<div class="box nwait"><h2>Preparando o duelo</h2><div class="vsrow">${avHTML(PROF.nick,PROF.col,'big')}<b>VS</b>${avHTML(l?l.n:'?',l?l.col:0,'big')}</div><p>Sincronizando decks com <b>${esc(clean(l&&l.n)||'o rival')}</b>…</p><div class="tbar ind"><i></i></div><div class="row"><button class="btn" data-a="netabort">Cancelar</button></div></div>`);
- if(NET.room){try{const r=await NET.room.join('dh-m-'+mid);NET.mroom=r;r.onPeers(()=>{for(const p of r.peers()){if(p.isMe)continue;const o=p.presence;if(o&&o.mid===mid&&o.code===code){NET.Mr.set(code,o);matchIn(o)}}});}catch(e){console.warn('sala da partida',e)}}
- pushMatch();p2pDial();
+ if(NET.room){try{const r=await NET.room.join('dh-m-'+mid);NET.mroom=r;const scan=()=>{for(const p of r.peers()){if(p.isMe)continue;const o=p.presence;if(o&&o.mid===mid&&o.code===code){NET.Mr.set(code,o);matchIn(o)}}};r.onPeers(scan);scan();}catch(e){console.warn('sala da partida',e)}}
+ pushMatch();p2pDial();for(const o of early)matchIn(o);
+ {const rt=setInterval(()=>{if(NET.mid!==mid||(NET.started&&NET.foeSt)){clearInterval(rt);return}pushMatch();if(!NET.started)p2pDial()},900)}
  setTimeout(()=>{if(NET.mid===mid&&!NET.started){netReset();closeModal();toast('Não foi possível iniciar o duelo. Tente de novo.')}},30000);
 }
-function pushMatch(){if(!NET.mid)return;const o={mid:NET.mid,code:PROF.code,s:NET.my,a:NET.acts,ts:Date.now()};
+function pushMatch(){if(!NET.mid)return;const o={mid:NET.mid,code:PROF.code,s:NET.my,a:NET.acts,st:NET.started?1:0,ts:Date.now()};
  if(NET.mroom)NET.mroom.presence(o).catch(e=>console.warn('presença da partida',e));
  const c=NET.conns.get(NET.foe);if(c&&c.open)try{c.send({t:'m',...o})}catch(e){}
 }
 function matchIn(o){
- if(!o||o.mid!==NET.mid)return;
+ if(!o||o.mid!==NET.mid)return;if(o.st)NET.foeSt=true;
  if(!NET.fs&&o.s&&(o.s.v|0)!==DH_VER){const nw=(o.s.v|0)>DH_VER;netReset();closeModal();if(nw){toast('Seu rival está numa versão mais nova. Atualize o jogo para jogar online.');updCheck('force')}else toast('O rival está com uma versão antiga do jogo e precisa atualizar.');return}
  if(!NET.fs&&o.s){if(!okSetup(o.s)){toast('O deck do rival não é válido.');netReset();closeModal();return}NET.fs=o.s}
  if(Array.isArray(o.a))for(const x of o.a){if(!Array.isArray(x)||!Array.isArray(x[1]))continue;const [q,act]=x;if(q>=NET.rseq&&!NET.inq.has(q)){NET.inq.set(q,act);if(act[0]==='ff'&&S.g&&S.g.net&&!S.g.over)netWin('ff')}}
@@ -4406,11 +4442,7 @@ function inspectHTML(id){
  let body='';
  if(c&&c.t==='cri'){
   const L=cardLvOf(id),P=lvProg(id),ab=c.ab,X=ABX[ab.k]||{cat:'Especial',d:()=>abTxt(ab)};
-  body=head(c.n,`Criatura · ${TR[c.tr].n}`)+
-  `<div class="ins-lv"><b>Nível ${own?L:1}</b><u><i style="width:${P.max?100:own?P.cur/P.need*100:0}%"></i></u><span>${own?P.txt:'Obtenha esta criatura nas caixas'}</span></div>`+
-  supInfoHTML(id)+`<h3>Habilidade · <span class="cat">${X.cat}</span></h3><div class="abx"><b>${esc(ab.n)}</b><p>${fx(X.d,ab)}</p>${X.adv?`<p class="good">✔ ${fx(X.adv,ab)}</p>`:''}${X.con?`<p class="bad">✖ ${fx(X.con,ab)}</p>`:''}</div>`+
-  `<h3>Elementos e vantagens</h3><div class="elxs">${c.el.map(elAdv).join('')}</div>`+
-  `<h3>Atributos</h3><div class="sxs">${statRow('e',c.e+(own?(L-1)*LVB.e:0),c.e,100)}${Object.keys(ST).map(s=>statRow(s,c[s]+(own?(L-1)*LVB.s:0),c[s])).join('')}<div class="sx"><div class="sx-h"><b>${STX.m[0]}</b><span>${c.m}</span></div><p>${STX.m[1]}</p></div></div>`;
+  body=head(c.n,`Criatura · ${TR[c.tr].n}`)+insCri(id,c,own,L,P,X,ab);
  }else if(c&&c.t==='eq'){
   body=head(c.n,'Equipamento')+`<h3>Efeito</h3><div class="abx"><p>${eqTxt(c.fx)}</p>${c.fx.el?`<p class="good">✔ Dá o elemento ${EL[c.fx.el].n}: a criatura passa a usar ataques de ${EL[c.fx.el].n} e entra no ciclo dele.</p>`:''}</div>${c.fx.el?`<h3>Elemento recebido</h3><div class="elxs">${elAdv(c.fx.el)}</div>`:''}`;
  }else if(w){
@@ -4675,7 +4707,7 @@ function renderPass(){
  el.innerHTML=`<div class="ps-head pan"><div class="ps-lv"><b>${t}</b><span>nível</span></div><div class="ps-i"><b>${esc(SEASON.n)}</b><div class="ps-bar"><i style="width:${t>=PTIERS?100:cur}%"></i></div><span>${t>=PTIERS?'Passe completo!':`${cur} / ${SEASON.per} XP para o nível ${t+1}`} · termina em ${seasonDays()} dias</span></div><button class="btn pri" data-a="pclaimall" ${passReady()?'':'disabled'}>Resgatar tudo</button></div>
  <div class="ps-track" id="psTrack">${tiers.join('')}</div>
  <div class="ps-grid"><div class="pan ps-m"><h3>Missões diárias <small>renovam à meia-noite</small></h3>${D.m.map(x=>{const M=MPOOL.find(y=>y.id===x.id);if(!M)return '';const done=x.p>=M.g;return `<div class="pm ${x.c?'got':done?'ready':''}"><div class="pm-i"><b>${esc(M.n)}</b><u><i style="width:${Math.min(100,x.p/M.g*100)}%"></i></u><span>${x.p} / ${M.g}</span></div><button class="btn ${done&&!x.c?'pri':''} sm" data-a="pmis" data-v="${x.id}" ${done&&!x.c?'':'disabled'}>${x.c?'Feito':`+${M.xp} XP`}</button></div>`}).join('')}</div>
- <div class="pan ps-how"><h3>Como ganhar XP do passe</h3><ul><li><b>Qualquer partida</b> conta, inclusive o Treino: vitória +120, derrota +50.</li><li><b>Cada duelo vencido</b> na arena: +10.</li><li><b>Missões diárias</b>: 3 por dia, de 60 a 160 XP.</li><li>A cada ${SEASON.per} XP você sobe um nível e libera uma recompensa: caixas, cópias para evoluir suas criaturas e itens exclusivos como <b>Thalassa</b>, <b>Yumi</b>, <b>Dante</b> e o lendário <b>Abyssor</b> no nível 30.</li></ul></div></div>`;
+ <div class="pan ps-how"><h3>Como ganhar XP do passe</h3><ul><li><b>Qualquer partida</b> conta, inclusive o Treino: vitória +120, derrota +50.</li><li><b>Cada duelo vencido</b> na arena: +10.</li><li><b>Missões diárias</b>: 3 por dia, de 60 a 160 XP.</li><li>A cada ${SEASON.per} XP você sobe um nível e libera uma recompensa: caixas, cópias para evoluir suas criaturas e itens exclusivos como <b>Gota</b>, <b>Yumi</b>, <b>Dante</b> e o lendário <b>Lulão</b> no nível 30.</li></ul></div></div>`;
  requestAnimationFrame(()=>{const tr=$('#psTrack'),n=tr&&tr.querySelector('.pt.ready,.pt.next');if(n)tr.scrollLeft=Math.max(0,n.offsetLeft-tr.clientWidth/2+n.clientWidth/2)});
 }
 function freeBox(){const x=Math.random(),t=x<.07?'lendaria':x<.35?'rara':'comum';giveBox(t,'Caixa grátis');COL.boxes.unshift(COL.boxes.pop());colSave()}
@@ -4716,7 +4748,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -4889,17 +4921,17 @@ function portraits(){
 /* A fúria enche com o dano causado (×1,5) e recebido (×2,5). Com 100 de fúria, a criatura pode usar o Golpe Supremo no lugar de uma carta. */
 const SUP={
  c1:{n:'Raízes Ancestrais',b:14,el:{terra:8},fx:{stun:1},d:'Raízes prendem o rival: ele perde o próximo golpe.'},
- c2:{n:'Ciclone Esmeralda',b:12,el:{ar:10},fx:{evade:1},d:'Lyra vira vento: o próximo ataque contra ela erra.'},
+ c2:{n:'Ciclone Esmeralda',b:12,el:{ar:10},fx:{evade:1},d:'Zuzu vira vento: o próximo ataque contra ela erra.'},
  c3:{n:'Chuva de Esporos',b:10,el:{agua:6,terra:6},fx:{burn:[4,3],bn:'Veneno'},d:'Envenena: 4 de dano no início dos próximos 3 turnos do rival.'},
  c4:{n:'Muralha de Pedra Viva',b:10,el:{terra:8},fx:{shield:22},d:'Ergue um escudo que absorve 22 de dano.'},
  c5:{n:'Erupção das Cinzas',b:14,el:{fogo:10},fx:{burn:[5,3],bn:'Queimadura'},d:'Queima: 5 de dano no início dos próximos 3 turnos do rival.'},
  c6:{n:'Mil Lâminas da Penumbra',b:18,el:{fogo:8},pierce:1,exe:[.4,14],d:'Ignora a defesa. +14 de dano se o rival estiver abaixo de 40% de energia.'},
- c7:{n:'Banquete Voraz',b:16,el:{terra:8},fx:{steal:1},d:'Morgrul recupera toda a energia que tirar do rival.'},
+ c7:{n:'Banquete Voraz',b:16,el:{terra:8},fx:{steal:1},d:'Ossudo recupera toda a energia que tirar do rival.'},
  c8:{n:'Sussurro do Vazio',b:14,el:{fogo:6,ar:6},fx:{weak:2},d:'Pavor: o rival causa metade do dano nos próximos 2 golpes.'},
- c9:{n:'Tempestade de Miragens',b:6,el:{ar:5},multi:2,d:'Zahir golpeia duas vezes seguidas.'},
+ c9:{n:'Tempestade de Miragens',b:6,el:{ar:5},multi:2,d:'Asinha golpeia duas vezes seguidas.'},
  c10:{n:'Ferrão Letal',b:12,el:{terra:6},pierce:1,fx:{burn:[6,3],bn:'Veneno'},d:'Ignora a defesa e envenena: 6 de dano por 3 turnos.'},
  c11:{n:'Véu de Areia Escaldante',b:12,el:{ar:6,fogo:6},fx:{evade:1,weak:1},d:'Cega o rival: o próximo ataque dele erra e o seguinte causa metade.'},
- c12:{n:'Investida Rubra',b:16,el:{fogo:10},fx:{again:1},d:'Rasha ataca e ganha um golpe extra logo em seguida.'},
+ c12:{n:'Investida Rubra',b:16,el:{fogo:10},fx:{again:1},d:'Pimenta ataca e ganha um golpe extra logo em seguida.'},
  c13:{n:'Maré Restauradora',b:10,el:{agua:8},fx:{heal:26},d:'Golpeia e recupera 26 de energia.'},
  c14:{n:'Carapaça do Abismo',b:12,el:{agua:6},fx:{shield:18,rage:8},d:'Escudo de 18 e +8 de dano no próximo golpe.'},
  c15:{n:'Descarga Voltaica',b:14,el:{agua:6,ar:6},fx:{stun:1},d:'Paralisa o rival: ele perde o próximo golpe.'},
@@ -5020,7 +5052,7 @@ const TOWER=[
  {n:'Guardiã das Dunas',rv:'dunas',df:0,lv:0,ar:'outono',xp:90,box:'comum',d:'Rápida e traiçoeira como a areia.'},
  {n:'Pescador do Abismo',rv:'abismo',df:1,lv:0,ar:'recife',xp:100,box:'comum',d:'Criaturas da água que se curam.'},
  {n:'Sombra Errante',rv:'sombra',df:1,lv:1,ar:'cemiterio',xp:110,box:'comum',d:'Ataca primeiro e drena energia.'},
- {n:'Kraveth, Rei das Cinzas',rv:'sombra',df:1,lv:1,ar:'cratera',xp:180,box:'rara',boss:1,hero:'dante',d:'Chefe: criaturas com +25% de energia.'},
+ {n:'Caveirão, Rei das Cinzas',rv:'sombra',df:1,lv:1,ar:'cratera',xp:180,box:'rara',boss:1,hero:'dante',d:'Chefe: criaturas com +25% de energia.'},
  {n:'Sentinela Gelada',rv:'vale',df:1,lv:1,ar:'pinhal',xp:130,box:'comum',d:'Defesa alta e paciência infinita.'},
  {n:'Bruxa do Pântano',rv:'abismo',df:2,lv:1,ar:'pantano',xp:140,box:'rara',d:'Joga com o deck mais otimizado.'},
  {n:'Senhor da Masmorra',rv:'sombra',df:2,lv:2,ar:'masmorra',xp:150,box:'comum',d:'Criaturas dois níveis acima.'},
@@ -5984,6 +6016,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(H[a]){e.preventDefault();e.stopImmediatePropagation();H[a]()}
 },true);
 
+/* etiqueta flutuante sobre a criatura na arena: VOCÊ (sua) e RIVAL */
+const ARTAG={};
+function arTagTex(me){const k=me?'me':'foe';if(ARTAG[k])return ARTAG[k];const W=256,H=150,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const c=me?'#4ff0ff':'#ff5c8a',t=me?'VOCÊ':'RIVAL';x.font='800 50px "Lilita One",Inter,system-ui,sans-serif';const tw=x.measureText(t).width,bw=tw+56,bx=(W-bw)/2;
+ x.fillStyle='rgba(6,10,28,.88)';x.strokeStyle=c;x.lineWidth=6;x.beginPath();if(x.roundRect)x.roundRect(bx,8,bw,78,39);else x.rect(bx,8,bw,78);x.fill();x.stroke();
+ x.fillStyle=c;x.beginPath();x.moveTo(W/2-20,92);x.lineTo(W/2+20,92);x.lineTo(W/2,122);x.closePath();x.fill();
+ x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,W/2,49);
+ const tx=new THREE.CanvasTexture(cv);if('sRGBEncoding' in THREE)tx.encoding=THREE.sRGBEncoding;return ARTAG[k]=tx}
+function arTag(me,...roots){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:arTagTex(me),transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false,sizeAttenuation:false}));
+ let h=2.2;try{for(const r of roots){const b=new THREE.Box3().setFromObject(r);if(isFinite(b.max.y))h=Math.max(h,b.max.y-r.getWorldPosition(new THREE.Vector3()).y)}}catch(e){}
+ h=Math.min(h,3.6)+.55;{const k=me?.15:.125;sp.scale.set(k,k*150/256,1)}sp.renderOrder=999;sp.position.y=h;sp.userData.arTag=1;
+ const t0=Math.random()*6;sp.onBeforeRender=()=>{sp.position.y=h+Math.sin(performance.now()/320+t0)*.07};return sp}
+/* detalhes da criatura: tudo numa tela só */
+function insCri(id,c,own,L,P,X,ab){
+ const lvB=k=>own?(L-1)*(k==='e'?LVB.e:LVB.s):0,pct=v=>Math.min(100,v);
+ const st=['e','cor','pod','sab','vel'].map(k=>{const v=(k==='e'?c.e:c[k])+lvB(k);return `<div class="i2s"><span>${STX[k][0]}</span><b>${v}</b><u><i style="width:${pct(v)}%"></i></u></div>`}).join('')+`<div class="i2s" title="${esc(STX.m[1])}"><span>Magias</span><b>${c.m}</b></div>`;
+ const el=c.el.map(e=>`<span style="--ec:${EL[e].c}"><b>${elIcon(e)}${EL[e].n}</b><em class="up">Forte: ${EL[BEATS[e]].n}</em><em class="dn">Fraco: ${EL[BEATBY[e]].n}</em></span>`).join('');
+ const S2=SUP[id];
+ return `<div class="i2"><div class="i2c">
+  <div class="i2-lv"><b>Nível ${own?L:1}</b><u><i style="width:${P.max?100:own?P.cur/P.need*100:0}%"></i></u><span>${own?(P.max?'Máx':`${P.cur}/${P.need}`):'Bloqueada'}</span></div>
+  <div class="i2-st">${st}</div><div class="i2-el">${el}</div></div>
+  <div class="i2c"><div class="i2-ab"><small>Habilidade · ${X.cat}</small><b>${esc(ab.n)}</b><p>${fx(X.d,ab)}</p></div>
+  ${S2?`<div class="i2-ab sup"><small>Golpe Supremo</small><b>${esc(S2.n)}</b><p>${esc(S2.d)}</p></div>`:''}</div></div>`}
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
 const cineOn=()=>!window.DH_AUTOPLAY&&!RM;

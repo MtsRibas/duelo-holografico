@@ -1,6 +1,6 @@
 # Duelo Holográfico — atualizações
 
-Este repositório guarda as atualizações do jogo **Duelo Holográfico** (versão atual: **20**).
+Este repositório guarda as atualizações do jogo **Duelo Holográfico** (versão atual: **21**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -12,9 +12,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 20
-- Novo menu Visual: escolha o fundo das telas e skins para cada criatura
-- 11 fundos para a tela inicial e os menus, liberados por nível, vitórias, Torre e Passe
-- 6 skins por criatura: Rara (Eclipse, Glacial), Épica com efeitos (Magma, Cristal) e Lendária com efeitos especiais (Holográfica, Dourada)
-- Seu rival online vê as suas skins, e a IA também usa skins nos níveis difíceis e nos chefes
-- Visual mais limpo: menos textos e botões repetidos no menu, coleção, deck, torre, passe e na batalha
+## Novidades da versão 21
+- Criaturas com nomes novos, curtos e fáceis de falar: Tronco, Zuzu, Cogu, Espinho, Caveirão, Capuz, Ossudo, Bruxa, Asinha, Olhão, Galhudo, Pimenta, Gota, Pinça, Choque e Lulão
+- Online: os dois jogadores entram no duelo ao mesmo tempo depois que a busca encontra o rival
+- Na arena, a etiqueta VOCÊ aparece em cima da sua criatura e RIVAL em cima da do adversário
+- Detalhes da criatura mais compactos: tudo cabe numa tela só, sem rolar
