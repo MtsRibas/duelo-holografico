@@ -1,0 +1,35 @@
+name: Publicar release
+# Recebe o EXE/APK em partes por um ramo temporário "bin-vNN", monta os arquivos
+# inteiros, confere o SHA-256, publica como Release (até 2 GB por arquivo) e apaga o ramo.
+on:
+  push:
+    branches: ['bin-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar arquivos e conferir SHA-256
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, os
+          m = json.load(open('release.json'))
+          os.makedirs('out', exist_ok=True)
+          for name, info in m['files'].items():
+              h = hashlib.sha256()
+              with open('out/' + name, 'wb') as o:
+                  for p in info['parts']:
+                      b = open(p, 'rb').read(); o.write(b); h.update(b)
+              assert h.hexdigest() == info['sha'], (name, h.hexdigest())
+              print('ok', name, os.path.getsize('out/' + name))
+          PY
+      - name: Publicar release e apagar o ramo temporário
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME#bin-}"
+          gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes 2>/dev/null || true
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "Duelo Holográfico $TAG" --notes-file notes.md --target main --latest
+          git push origin --delete "$GITHUB_REF_NAME"
