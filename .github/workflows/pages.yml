@@ -14,9 +14,20 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/web/montar.py _site
+      # Cópia em holobeasts.pages.dev (Cloudflare Pages, grátis). Só roda se o segredo
+      # CLOUDFLARE_API_TOKEN existir em Settings › Secrets and variables › Actions.
+      - name: Publicar no Cloudflare Pages
+        if: ${{ env.CF_TOKEN != '' }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ env.CF_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e915974a734c2837186bf102a5cbfd7c
+        run: npx --yes wrangler@3 pages deploy _site --project-name=holobeasts --branch=main --commit-dirty=true
       - name: Enviar para o ramo gh-pages
         run: |
           cd _site
