@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **26**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **27**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -17,8 +17,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 26
-- Online: troféus e ligas (Bronze, Prata, Ouro, Cristal e Lenda) — ganhe troféus vencendo partidas online
-- Online: tempo de turno — 60 s no tabuleiro e 25 s por golpe na arena; ao acabar, o turno passa sozinho
-- Online: emotes rápidos (Olá!, Bom jogo!, 😮, 🤔, 😅, 🔥) — dá para silenciar os do rival nas Configurações
-- Sua liga aparece no perfil, na barra do topo e na lista de amigos
+## Novidades da versão 27
+- Arena de combate bem maior no computador: ocupa a tela toda e as cartas não ficam mais cortadas
+- Relatório do duelo perdido redesenhado: cabe na tela sem precisar rolar, com dano comparado e dica de elemento
+- Novo botão Enviar feedback (no topo do menu e em Configurações): conte problemas e ideias direto para o criador do jogo
+- Site oficial novo: holobeasts.pages.dev

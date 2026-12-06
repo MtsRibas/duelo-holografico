@@ -2084,6 +2084,84 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
 .emo-m{display:block;width:100%;margin-top:10px;padding:7px;border-radius:10px;border:2px solid var(--ol,#0b1430);background:rgba(255,255,255,.14);color:#fff;font:800 12px 'Nunito',sans-serif;cursor:pointer}
 @media (max-width:600px){.emo-b.a{top:64px;right:10px}.emo-b.p{bottom:80px;left:10px}.gbar .ntc{margin-left:4px;padding:3px 8px;font-size:13px}}
 
+/* ===== v27: arena maior no PC + novo relatório do duelo ===== */
+@media (min-width:1001px) and (min-height:521px){
+ #arena .ar-head{max-width:none!important}
+ #arena .ar-stage{max-width:none!important}
+ #arena .ar-bottom{max-width:1180px!important}
+ #arena .ar-hand.h9{padding:16px 4px 16px!important;gap:16px!important}
+ #arena .hc9{flex-basis:250px!important}
+ #arena .h9-parts{display:none!important}
+}
+@media (min-width:1001px) and (min-height:860px){
+ #arena .hc9{flex-basis:270px!important}
+ #arena .h9-dmg b{font-size:42px}
+}
+#arRep{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px));background:rgba(5,6,22,.66);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:rpIn .28s ease-out}
+@keyframes rpIn{from{opacity:0}}
+#arRep .rp-card{position:relative;width:min(780px,100%);max-height:100%;display:flex;flex-direction:column;gap:14px;padding:20px 22px 18px;border-radius:24px;overflow:hidden;color:#fff;
+ background:radial-gradient(120% 60% at 50% 0%,rgba(255,92,138,.28),transparent 70%),linear-gradient(180deg,#26215a,#151a42);
+ border:3px solid #0b1030;box-shadow:0 0 0 2px rgba(255,92,138,.75),0 18px 50px rgba(0,0,0,.55);animation:rpPop .42s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rpPop{from{transform:translateY(24px) scale(.92);opacity:0}}
+#arRep .rp-hd{display:flex;align-items:center;gap:12px}
+#arRep .rp-k{flex:none;font:900 12px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:9px;background:#ff5c8a;color:#2a0614;box-shadow:0 2px 0 #9e1e48}
+#arRep .rp-hd h3{margin:0;font:400 clamp(19px,2.2vw,26px)/1.1 var(--disp);text-shadow:0 2px 0 rgba(0,0,0,.45);min-width:0}
+#arRep .rp-body{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:18px;min-height:0}
+#arRep .rp-foe{display:flex;flex-direction:column;gap:8px;min-width:0}
+#arRep .rp-img{aspect-ratio:1.2;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.14),rgba(0,0,0,.35));border:2px solid rgba(255,255,255,.12)}
+#arRep .rp-img img,#arRep .rp-img svg{width:100%;height:100%;object-fit:contain;display:block}
+#arRep .rp-foe b{font:400 20px/1.1 var(--disp)}
+#arRep .rp-els{display:flex;gap:5px;flex-wrap:wrap}
+#arRep .rp-ab{font-size:12.5px;line-height:1.35;color:#c9d4ff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#arRep .rp-info{display:flex;flex-direction:column;gap:12px;min-width:0}
+#arRep .rp-dm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.28)}
+#arRep .rp-dm span{font:800 13px Nunito,sans-serif;color:#c9d4ff;white-space:nowrap}
+#arRep .rp-dm b{font:400 22px/1 var(--disp);text-align:right;min-width:2ch}
+#arRep .rp-bar{height:12px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+#arRep .rp-bar i{display:block;height:100%;border-radius:8px;width:var(--w);background:linear-gradient(90deg,#3ee8ff,#4f9bff);animation:rpBar .8s .2s cubic-bezier(.2,.9,.3,1) both}
+#arRep .rp-bar.foe i{background:linear-gradient(90deg,#ff8a5c,#ff5c8a)}
+@keyframes rpBar{from{width:0}}
+#arRep .rp-why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+#arRep .rp-why li{position:relative;display:block;font-size:14px;line-height:1.35;padding:8px 10px 8px 41px;border-radius:12px;background:rgba(255,255,255,.05)}
+#arRep .rp-why li::before{content:'✖';position:absolute;left:10px;top:7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;background:#ff5c8a;color:#2a0614}
+#arRep .rp-why li.good::before{content:'✔';background:#5be38a;color:#06301a}
+#arRep .rp-why li.neu::before{content:'•';background:#8ea2ff;color:#10163a;font-size:16px}
+#arRep .rp-tip{display:flex;gap:9px;align-items:center;margin:0;font-size:14px;line-height:1.35;padding:9px 12px;border-radius:12px;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.35)}
+#arRep .rp-tip::before{content:'💡';flex:none;font-size:18px}
+#arRep .rp-ft{display:flex;align-items:center;gap:14px}
+#arRep .rp-ft .btn{min-width:170px}
+#arRep .rp-tm{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+#arRep .rp-tm i{display:block;height:100%;width:100%;background:rgba(255,255,255,.45);transform-origin:0 50%;animation:rpTm var(--rt,20s) linear forwards}
+@keyframes rpTm{to{transform:scaleX(0)}}
+@media (max-width:640px),(max-height:560px){
+ #arRep .rp-card{padding:14px 14px 12px;gap:10px;border-radius:18px}
+ #arRep .rp-body{grid-template-columns:minmax(0,1fr);gap:10px}
+ #arRep .rp-foe{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:10px;row-gap:4px}
+ #arRep .rp-img{grid-row:1/4;width:76px}
+ #arRep .rp-foe b{font-size:17px}
+ #arRep .rp-ab{-webkit-line-clamp:2;font-size:12px}
+ #arRep .rp-dm{padding:8px 10px}
+ #arRep .rp-why li{font-size:12.5px;padding:6px 8px 6px 38px}#arRep .rp-why li::before{top:5px;left:8px}
+ #arRep .rp-tip{font-size:12.5px;padding:7px 10px}
+ #arRep .rp-ft .btn{min-width:0;flex:none}
+}
+@media (max-height:430px){#arRep .rp-ab,#arRep .rp-tip{display:none}#arRep .rp-why li:nth-child(n+3){display:none}}
+/* feedback */
+.box.fb27{width:min(560px,100%);display:flex;flex-direction:column;gap:12px}
+.box.fb27 h2{margin:0}
+.box.fb27 p{margin:0}
+.fb-cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fb-cat button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:3px solid var(--ol,#0b1030);background:rgba(0,0,0,.28);color:#fff;font:400 15px var(--disp);cursor:pointer}
+.fb-cat button span{font-size:22px;line-height:1}
+.fb-cat button.on{background:linear-gradient(180deg,#7cc4ff,#2f7be6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 var(--ol,#0b1030)}
+.box.fb27 textarea,.box.fb27 input{width:100%;font:600 15px/1.45 Nunito,sans-serif;color:#fff;background:rgba(0,0,0,.32);border:2px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;resize:vertical;min-height:0;user-select:text;-webkit-user-select:text}
+.box.fb27 textarea{min-height:110px;max-height:40vh}
+.box.fb27 textarea:focus,.box.fb27 input:focus{outline:none;border-color:#7cc4ff}
+.fb-row{display:flex;gap:10px;align-items:center}
+.fb-row span{flex:none;font:700 12px Nunito,sans-serif;color:var(--mut)}
+.fb-err{color:#ffb3c7;font-weight:800;font-size:13.5px;min-height:0}
+.fb-err:empty{display:none}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -2096,6 +2174,7 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
   <button class="tb-chip boxbtn" data-a="boxes" title="Caixas para abrir"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 5h20v4H2zM12 5v15"/></svg><b data-boxn hidden>0</b><span>Caixas</span></button>
   <div class="grow"></div>
   <button class="tb-ic tb-fr" data-a="online" title="Amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.9-.2 5 1.4 5.6 4.6"/></svg><em id="tbOn">0</em></button>
+  <button class="tb-ic" data-a="feedback" title="Enviar feedback" aria-label="Enviar feedback"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg></button>
   <button class="tb-ic" data-a="settings" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <nav id="tabbar">
@@ -2314,7 +2393,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=26,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=27,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -2929,7 +3008,7 @@ function a3open(stage,loc,P,X,ar){
    F[u.uid]={u,grp,hum,mon,humP,monP,x,dir:x<0?1:-1,ph:R()*6,form:'hum',lock:false,dead:false,gear:null};
   }
   const st={sc,cam,F,parts,anims,pl,shake:0,intro:0,d:9,ringMat:new THREE.MeshBasicMaterial({color:'#4ff0ff'}),stage,ar,fl,fx:0,fz:0,punch:0,focus:null};
-  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;A3.r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();st.d=Math.max(7.6,4.9/(Math.tan(20*Math.PI/180)*cam.aspect))};
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;A3.r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();st.d=Math.max(6.1,4.9/(Math.tan(20*Math.PI/180)*cam.aspect))};
   st.ro=new ResizeObserver(fit);st.ro.observe(stage);fit();
   const tmp=V3();
   st.view={frame:(t,dt)=>{
@@ -4283,7 +4362,7 @@ function settingsPanel(tab){
  if(tab==='cred')body=credHTML();
  if(tab==='priv')body=privHTML();
  if(tab==='graf')body=`<div class="fld"><span>Qualidade 3D</span><div class="seg">${[['ultra','Ultra'],['alta','Alta'],['media','Média'],['baixa','Baixa']].map(([k,n])=>`<button class="${GFX.q===k?'on':''}" data-a="stgfx" data-v="${k}">${n}</button>`).join('')}</div></div><p class="mut sm"><b>Ultra:</b> texturas 4K, brilho intenso, sombras em alta definição. <b>Alta:</b> texturas 4K e brilho. <b>Média:</b> texturas 2K, sem brilho (padrão em celulares). <b>Baixa:</b> visual simples e sem sombras, para aparelhos modestos. Vale a partir da próxima cena 3D.</p>`;
- if(tab==='jogo')body=`<div class="fld"><span>Velocidade das animações</span><div class="seg"><button class="${!S.fast?'on':''}" data-a="stspd" data-v="0">Normal</button><button class="${S.fast?'on':''}" data-a="stspd" data-v="1">Rápida</button></div></div><div class="fld"><span>Tutorial</span><button class="btn" data-a="sttut">Mostrar de novo na próxima partida</button></div><div class="fld"><span>Progresso</span><button class="btn" data-a="streset">Zerar estatísticas</button></div><div class="fld"><span>Emotes do rival no online</span><div class="seg"><button class="${!EMOMUTE?'on':''}" data-a="stemo" data-v="0">Mostrar</button><button class="${EMOMUTE?'on':''}" data-a="stemo" data-v="1">Silenciar</button></div></div><div class="fld"><span>Ajuda</span><button class="btn" data-a="stbug">Relatar um problema</button><button class="btn" data-a="stsite">Site do jogo</button></div><p class="mut sm">O relato abre a página do projeto no GitHub (precisa de uma conta gratuita). Ele fica público: não escreva seu nome real, e-mail ou telefone.</p>`;
+ if(tab==='jogo')body=`<div class="fld"><span>Velocidade das animações</span><div class="seg"><button class="${!S.fast?'on':''}" data-a="stspd" data-v="0">Normal</button><button class="${S.fast?'on':''}" data-a="stspd" data-v="1">Rápida</button></div></div><div class="fld"><span>Tutorial</span><button class="btn" data-a="sttut">Mostrar de novo na próxima partida</button></div><div class="fld"><span>Progresso</span><button class="btn" data-a="streset">Zerar estatísticas</button></div><div class="fld"><span>Emotes do rival no online</span><div class="seg"><button class="${!EMOMUTE?'on':''}" data-a="stemo" data-v="0">Mostrar</button><button class="${EMOMUTE?'on':''}" data-a="stemo" data-v="1">Silenciar</button></div></div><div class="fld"><span>Ajuda</span><button class="btn pri" data-a="feedback">Enviar feedback</button><button class="btn" data-a="stbug">Relatar no GitHub</button><button class="btn" data-a="stsite">Site do jogo</button></div><p class="mut sm">O feedback chega direto para o criador do jogo. O relato no GitHub precisa de uma conta gratuita e fica público: não escreva seu nome real, e-mail ou telefone.</p>`;
  openModal(`<div class="box set6"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Configurações</h2><div class="stabs">${Object.entries(T).map(([k,n])=>`<button class="${k===tab?'on':''}" data-a="sttab" data-v="${k}">${n}</button>`).join('')}</div><div class="sbody">${body}</div><div class="row"><button class="btn pri" data-a="close">Concluir</button></div></div>`);
  {const o=document.querySelector('.set6 .stabs .on');if(o&&o.scrollIntoView)try{o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
  UI.stTab=tab;
@@ -4302,7 +4381,7 @@ document.addEventListener('click',e=>{
   sttut:()=>{try{localStorage.removeItem('dh-tut')}catch(e){}toast('O tutorial será oferecido na próxima partida.');sfx('click')},
   streset:()=>{Object.assign(PROF,{xp:0,w:0,l:0,ow:0,ol:0,best:0,streak:0});profSave();toast('Estatísticas zeradas.');sfx('click')},
   stbug:()=>{openExt('https://github.com/gabriel01dev/duelo-holografico/issues/new/choose');sfx('click')},
-  stsite:()=>{openExt('https://gabriel01dev.github.io/duelo-holografico/');sfx('click')},
+  stsite:()=>{openExt('https://holobeasts.pages.dev/');sfx('click')},
   copycode:()=>{const t=PROF.code;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Código copiado: '+t),()=>toast('Seu código: '+t));sfx('click')},
  };
  if(a==='close')nickCommit();
@@ -4874,7 +4953,7 @@ function aiFlee(cur,opp,loc,lvl,best){
  if(cur.e>hit||best>=opp.e||cur.e<=fleeCost(cur)||Math.random()>(lvl>1?.6:.35))return false;
  fleeApply(cur);setMsg(`${esc(CARD[cur.cid].n)} foge do duelo!`,`Perdeu ${fleeCost(cur)} de energia para escapar. Você não ganha o duelo, mas ele fica fraco.`);return true;
 }
-function duelReport(me,foe,loc){
+function duelReportOld(me,foe,loc){
  return new Promise(res=>{
   const m=$('#arMsg');if(!m||window.DH_AUTOPLAY){res();return}
   const fe=[...elsOf(foe)],me_=[...elsOf(me)],dm=(S.g.combat&&S.g.combat.dm)||{};
@@ -4992,7 +5071,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Troféus e ligas</b> no online`,`<b>Tempo de turno</b> e <b>emotes</b> nas partidas online`,`<b>Magias próprias</b> para cada criatura`,`<b>Jogo mais simples</b>: só a vantagem de elementos`,`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Arena maior</b> no computador e <b>relatório do duelo</b> novo`,`<b>Troféus e ligas</b> no online`,`<b>Tempo de turno</b> e <b>emotes</b> nas partidas online`,`<b>Magias próprias</b> para cada criatura`,`<b>Jogo mais simples</b>: só a vantagem de elementos`,`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -6116,7 +6195,7 @@ function credHTML(){
  <p class="lic"><b>MIT, ISC e BSD-3</b>: software livre; os avisos de copyright acompanham os arquivos do jogo. <code>${LIC19['MIT']}</code></p>
  <p class="lic">Nenhum autor listado aqui endossa este jogo.</p></div>`;
 }
-const PRIV19_DATA='5 de dezembro de 2026';
+const PRIV19_DATA='6 de dezembro de 2026';
 function privHTML(){
  return `<div class="priv">
  <p class="upd">Última atualização: ${PRIV19_DATA}</p>
@@ -6130,7 +6209,9 @@ function privHTML(){
  <p>Quando você está online, o jogo envia aos outros jogadores e ao saguão: apelido, cor do avatar, código de amigo, nível, duelista escolhido, poder do deck, seu status (livre, na fila ou em partida), convites e até 40 códigos de amigo. Durante uma partida são enviados o seu deck e as suas jogadas.</p>
  <p>Como em qualquer conexão direta pela internet, o <b>endereço IP</b> do seu aparelho pode ser visto pelo outro jogador e pelos servidores de conexão. O jogo não guarda IPs. Se não quiser compartilhar esses dados, jogue só contra o computador e na Torre.</p>
  <h4>3. Atualizações e arquivos</h4>
- <p>As versões para Windows e Android consultam o GitHub (<code>raw.githubusercontent.com</code>) para baixar atualizações. A versão para navegador fica hospedada no GitHub Pages (<code>gabriel01dev.github.io</code>) e carrega fontes do Google Fonts e bibliotecas do jsDelivr. Esses serviços recebem o seu IP como em qualquer acesso à internet e seguem as próprias políticas de privacidade.</p>
+ <p>As versões para Windows e Android consultam o GitHub (<code>raw.githubusercontent.com</code>) para baixar atualizações. A versão para navegador fica hospedada no Cloudflare Pages (<code>holobeasts.pages.dev</code>) e no GitHub Pages (<code>gabriel01dev.github.io</code>) e carrega fontes do Google Fonts e bibliotecas do jsDelivr. Esses serviços recebem o seu IP como em qualquer acesso à internet e seguem as próprias políticas de privacidade.</p>
+ <h4>Feedback</h4>
+ <p>Se você usar <b>Enviar feedback</b>, o jogo envia o texto que você escreveu, o tipo (problema, ideia ou outro), seu apelido, a versão do jogo, o tipo de aparelho (Windows, Android ou navegador), o tamanho da tela e, se você preencher, o contato para resposta. Isso fica guardado no Cloudflare (serviço que hospeda o site) e só o criador do jogo lê. O endereço IP não é guardado (só é usado por 1 minuto para evitar envios em massa). Os feedbacks são apagados depois de analisados, ou em até 12 meses. Para pedir a remoção de um feedback, envie outro feedback pedindo isso.</p>
  <h4>4. Crianças</h4>
  <p>O jogo não pede dados pessoais. Ainda assim, recomendamos que crianças joguem online com a orientação de um responsável e não usem o nome real como apelido.</p>
  <h4>5. Seus direitos (LGPD)</h4>
@@ -6500,6 +6581,76 @@ document.addEventListener('click',e=>{
  if(!b.closest('#emoPop'))emoPop(false);
 },true);
 
+/* ===== v27: relatório do duelo perdido (cabe na tela, sem rolar) ===== */
+function duelReport(me,foe,loc){
+ return new Promise(res=>{
+  const ar=$('#arena');if(!ar||window.DH_AUTOPLAY){res();return}
+  const fe=[...elsOf(foe)],me_=[...elsOf(me)],dm=(S.g.combat&&S.g.combat.dm)||{};
+  const why=[];
+  for(const e of fe){const r=elMatch(e,me);if(r>0)why.push(`<li>Ataques de <b style="color:${EL[e].c}">${EL[e].n}</b> do rival eram <b>super efetivos</b> contra ${esc(CARD[me.cid].n)} (×1,5).</li>`)}
+  for(const e of me_){const r=elMatch(e,foe);if(r<0)why.push(`<li>Seus ataques de <b style="color:${EL[e].c}">${EL[e].n}</b> eram <b>resistidos</b> por ${esc(CARD[foe.cid].n)} (×0,6).</li>`);else if(r>0)why.push(`<li class="good">Seus ataques de <b style="color:${EL[e].c}">${EL[e].n}</b> eram super efetivos, mas faltou energia ou sorte nas cartas.</li>`)}
+  const sp=['cor','pod','sab','vel'].filter(s=>stat(foe,s,me,loc)-stat(me,s,foe,loc)>=15);
+  if(sp.length)why.push(`<li>O rival tinha ${sp.map(s=>`<b>${ST[s]}</b> bem maior`).join(' e ')}, o que ativa os desafios das cartas dele.</li>`);
+  if(!why.length)why.push('<li class="neu">Os elementos estavam equilibrados: o rival venceu pela energia e pelas cartas.</li>');
+  const counters=[...new Set(fe.map(e=>BEATBY[e]))].filter(Boolean);
+  const ab=CARD[foe.cid].ab,a=dm[me.uid]|0,b=dm[foe.uid]|0,mx=Math.max(1,a,b),T=20000;
+  const old=$('#arRep');if(old)old.remove();
+  const o=document.createElement('div');o.id='arRep';o.style.setProperty('--rt',T+'ms');
+  o.innerHTML=`<div class="rp-card" role="dialog" aria-label="Relatório do duelo">
+   <div class="rp-hd"><span class="rp-k">Duelo perdido</span><h3>${esc(CARD[foe.cid].n)} venceu ${esc(CARD[me.cid].n)}</h3></div>
+   <div class="rp-body">
+    <div class="rp-foe"><div class="rp-img">${thumb(foe.cid)}</div><b>${esc(CARD[foe.cid].n)}</b><div class="rp-els">${elChips(foe)}</div><div class="rp-ab">Habilidade: <b style="font:inherit;font-weight:800">${esc(ab.n)}</b>${ABX[ab.k]?` — ${esc(fx(ABX[ab.k].d,ab))}`:''}</div></div>
+    <div class="rp-info">
+     <div class="rp-dm"><span>Você causou</span><div class="rp-bar"><i style="--w:${(a/mx*100).toFixed(0)}%"></i></div><b>${a}</b><span>Rival causou</span><div class="rp-bar foe"><i style="--w:${(b/mx*100).toFixed(0)}%"></i></div><b>${b}</b></div>
+     <ul class="rp-why">${why.slice(0,3).join('')}</ul>
+     ${counters.length?`<p class="rp-tip"><span>Dica: criaturas de ${counters.map(e=>`<b style="color:${EL[e].c}">${EL[e].n}</b>`).join(' ou ')} causam ×1,5 contra ${esc(CARD[foe.cid].n)}.</span></p>`:''}
+    </div>
+   </div>
+   <div class="rp-ft"><button class="btn pri" data-a="repok">Continuar</button><div class="rp-tm" title="Continua sozinho"><i></i></div></div>
+  </div>`;
+  ar.appendChild(o);
+  let done=false;const fin=()=>{if(done)return;done=true;o.remove();UI.repDone=null;res()};UI.repDone=fin;setTimeout(fin,T);
+ });
+}
+/* ===== v27: feedback dos jogadores ===== */
+const FB_URL='https://holobeasts.pages.dev/api/feedback';
+const FB={cat:'bug',busy:false};
+function fbPlat(){return window.DH_EXE?'windows':/Android/i.test(navigator.userAgent)?'android':/iPhone|iPad/i.test(navigator.userAgent)?'ios':'web'}
+function fbOpen(){
+ FB.cat='bug';sfx('click');
+ openModal(`<div class="box fb27"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Enviar feedback</h2>
+  <p class="mut">Achou um problema, tem uma ideia ou quer dizer o que achou? Quem lê é o criador do jogo.</p>
+  <div class="fb-cat">${[['bug','🐞','Problema'],['ideia','💡','Ideia'],['outro','💬','Outro']].map(([k,i,n])=>`<button class="${k===FB.cat?'on':''}" data-a="fbcat" data-v="${k}"><span>${i}</span>${n}</button>`).join('')}</div>
+  <textarea id="fbTx" maxlength="1500" rows="5" placeholder="Escreva aqui… (ex.: o que aconteceu e em qual tela)"></textarea>
+  <div class="fb-row"><input id="fbCt" maxlength="80" placeholder="Contato para resposta (opcional)" autocomplete="off"><span id="fbN">0/1500</span></div>
+  <input id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <p class="mut sm">Vão junto: seu apelido, a versão do jogo e o tipo de aparelho. Não escreva senhas, telefone ou endereço.</p>
+  <p class="fb-err" id="fbErr"></p>
+  <div class="row"><button class="btn pri" data-a="fbsend" id="fbGo">Enviar</button><button class="btn" data-a="close">Cancelar</button></div></div>`);
+ const t=$('#fbTx');t.addEventListener('input',()=>{$('#fbN').textContent=t.value.length+'/1500'});setTimeout(()=>t.focus(),60);
+}
+async function fbSend(){
+ if(FB.busy)return;const t=($('#fbTx')||{}).value||'',err=$('#fbErr');
+ if(t.trim().length<3){err.textContent='Escreva um pouco mais antes de enviar.';sfx('deny');return}
+ let last=0;try{last=+localStorage.getItem('dh-fb-last')||0}catch(e){}
+ if(Date.now()-last<60000){err.textContent='Espere um minuto para enviar outro feedback.';sfx('deny');return}
+ FB.busy=true;const b=$('#fbGo');b.disabled=true;b.textContent='Enviando…';err.textContent='';
+ try{
+  const r=await fetch(FB_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cat:FB.cat,t:t.trim(),ct:($('#fbCt').value||'').trim(),hp:$('#fbHp').value,n:PROF.nick||'',v:String(DH_VER),pl:fbPlat(),sc:innerWidth+'x'+innerHeight})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(r.status===429||j.e==='espere'?'Espere um minuto para enviar outro feedback.':'O servidor não respondeu. Tente de novo mais tarde.');
+  try{localStorage.setItem('dh-fb-last',String(Date.now()))}catch(e){}
+  closeModal27();toast('Feedback enviado. Obrigado!');sfx('win');
+ }catch(e){err.textContent=navigator.onLine===false?'Sem internet agora. Tente de novo quando estiver conectado.':(e.message||'Não deu para enviar.');sfx('deny')}
+ finally{FB.busy=false;const g=$('#fbGo');if(g){g.disabled=false;g.textContent='Enviar'}}
+}
+function closeModal27(){const m=$('#modal');if(m){m.hidden=true;m.innerHTML=''}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+ if(a==='feedback'){e.stopImmediatePropagation();fbOpen()}
+ else if(a==='fbcat'){e.stopImmediatePropagation();FB.cat=b.dataset.v;document.querySelectorAll('.fb-cat button').forEach(x=>x.classList.toggle('on',x===b));sfx('click')}
+ else if(a==='fbsend'){e.stopImmediatePropagation();fbSend()}
+},true);
+
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
 const cineOn=()=>!window.DH_AUTOPLAY&&!RM;
@@ -6713,7 +6864,7 @@ document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.clos
 }
 window.claude?.hot?.snapshot(()=>({S:JSON.parse(JSON.stringify(S))}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__DH={DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
+window.__DH={duelReport,DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
 }
 </script>
 </body></html>
