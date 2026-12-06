@@ -1,6 +1,7 @@
 // API do Holobeasts (Cloudflare Pages Functions + D1).
 // Conta simples (código de amigo + chave secreta do aparelho), Fundadores (100 primeiros),
-// clãs com chat e compras de cristais pelo Mercado Pago.
+// clãs com chat, compras de cristais pelo Mercado Pago e a carteira do jogador
+// (cristais, skins compradas e Passe Premium ficam no servidor).
 // Ligações: DB (D1). Segredo opcional: MP_TOKEN (Access Token de produção do Mercado Pago).
 
 const SITE = 'https://holobeasts.pages.dev';
@@ -31,13 +32,22 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS lim(k TEXT PRIMARY KEY, n INTEGER, exp INTEGER)`,
   `CREATE TABLE IF NOT EXISTS orders(ref TEXT PRIMARY KEY, code TEXT, pack TEXT, ts INTEGER, done INTEGER DEFAULT 0)`,
   `CREATE INDEX IF NOT EXISTS orders_code ON orders(code, done)`,
-  `CREATE TABLE IF NOT EXISTS pays(id TEXT PRIMARY KEY, ref TEXT, code TEXT, pack TEXT, cr INTEGER, amount REAL, ack INTEGER DEFAULT 0, ts INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS pays(id TEXT PRIMARY KEY, ref TEXT, code TEXT, pack TEXT, cr INTEGER, amount REAL, ack INTEGER DEFAULT 0, ts INTEGER, cred INTEGER DEFAULT 0, rv INTEGER DEFAULT 0)`,
   `CREATE INDEX IF NOT EXISTS pays_code ON pays(code, ack)`,
+  `CREATE TABLE IF NOT EXISTS wal(code TEXT PRIMARY KEY, cr INTEGER DEFAULT 0, h TEXT DEFAULT '[]', c TEXT DEFAULT '[]', pr TEXT DEFAULT '', pg TEXT DEFAULT '[]', dy TEXT DEFAULT '{}', mig INTEGER DEFAULT 0, fdg INTEGER DEFAULT 0, v INTEGER DEFAULT 0, up INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS txl(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, d INTEGER, why TEXT, ts INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS txl_code ON txl(code, id)`,
 ];
 let READY = false;
 async function ensure(db) {
   if (READY) return;
   await db.batch(SCHEMA.map((q) => db.prepare(q)));
+  // colunas novas em tabelas que já existiam (dá erro se já existem: tudo bem)
+  for (const q of ['ALTER TABLE pays ADD COLUMN cred INTEGER DEFAULT 0', 'ALTER TABLE pays ADD COLUMN rv INTEGER DEFAULT 0']) {
+    try {
+      await db.prepare(q).run();
+    } catch (e) {}
+  }
   READY = true;
 }
 
@@ -324,9 +334,25 @@ async function credit(db, pay) {
   if (!m) return false;
   const P = PACKS[m[2]];
   if (!P || Number(pay.transaction_amount) + 0.001 < P.price) return false;
+  const id = String(pay.id);
   await db.batch([
-    db.prepare('INSERT INTO pays(id,ref,code,pack,cr,amount,ack,ts) VALUES(?,?,?,?,?,?,0,?) ON CONFLICT(id) DO NOTHING').bind(String(pay.id), m[0], m[1], m[2], P.cr, Number(pay.transaction_amount), now()),
+    db.prepare('INSERT INTO pays(id,ref,code,pack,cr,amount,ack,ts,cred,rv) VALUES(?,?,?,?,?,?,0,?,0,0) ON CONFLICT(id) DO NOTHING').bind(id, m[0], m[1], m[2], P.cr, Number(pay.transaction_amount), now()),
     db.prepare('UPDATE orders SET done=1 WHERE ref=?').bind(m[0]),
+    db.prepare('INSERT INTO wal(code,up) VALUES(?,?) ON CONFLICT(code) DO NOTHING').bind(m[1], now()),
+    db.prepare("INSERT INTO txl(code,d,why,ts) SELECT code,cr,'compra '||id,? FROM pays WHERE id=? AND cred=0").bind(now(), id),
+    db.prepare('UPDATE wal SET cr=cr+(SELECT cr FROM pays WHERE id=?), v=v+1, up=? WHERE code=? AND EXISTS(SELECT 1 FROM pays WHERE id=? AND cred=0)').bind(id, now(), m[1], id),
+    db.prepare('UPDATE pays SET cred=1 WHERE id=?').bind(id),
+  ]);
+  return true;
+}
+// reembolso ou contestação: tira os cristais de volta (uma vez só)
+async function reverse(db, pay) {
+  if (!pay || !['refunded', 'charged_back'].includes(pay.status)) return false;
+  const id = String(pay.id);
+  await db.batch([
+    db.prepare("INSERT INTO txl(code,d,why,ts) SELECT code,-cr,'estorno '||id,? FROM pays WHERE id=? AND cred=1 AND rv=0").bind(now(), id),
+    db.prepare('UPDATE wal SET cr=cr-(SELECT cr FROM pays WHERE id=?), v=v+1, up=? WHERE code=(SELECT code FROM pays WHERE id=?) AND EXISTS(SELECT 1 FROM pays WHERE id=? AND cred=1 AND rv=0)').bind(id, now(), id, id),
+    db.prepare('UPDATE pays SET rv=1 WHERE id=? AND cred=1').bind(id),
   ]);
   return true;
 }
@@ -343,7 +369,7 @@ async function payRoute(path, req, env, db, ctx) {
     }
     if (env.MP_TOKEN && /^\d{1,20}$/.test(id) && (type === 'payment' || type === '')) {
       const pay = await mp(env, '/v1/payments/' + id);
-      await credit(db, pay);
+      if (!(await credit(db, pay))) await reverse(db, pay);
     }
     return new Response('ok', { status: 200 });
   }
@@ -388,13 +414,198 @@ async function payRoute(path, req, env, db, ctx) {
         }
       }
     }
-    const rs = await db.prepare('SELECT id,cr,pack FROM pays WHERE code=? AND ack=0 LIMIT 20').bind(p.code).all();
-    return J({ ok: true, items: rs.results || [], pend });
+    const rs = await db.prepare('SELECT id,cr,pack FROM pays WHERE code=? AND ack=0 AND cred=1 LIMIT 20').bind(p.code).all();
+    return J({ ok: true, items: rs.results || [], pend, w: walOut(await walGet(db, p.code)) });
   }
   if (path === 'pay/ack') {
     const ids = (Array.isArray(b.ids) ? b.ids : []).map(String).filter((x) => /^\d{1,20}$/.test(x)).slice(0, 20);
     if (ids.length) await db.prepare(`UPDATE pays SET ack=1 WHERE code=? AND id IN (${ids.map(() => '?').join(',')})`).bind(p.code, ...ids).run();
     return J({ ok: true });
+  }
+  return J({ ok: false, e: 'rota' }, 404);
+}
+
+
+// ---------- carteira (cristais, skins compradas e Passe Premium no servidor) ----------
+const SEASON = 's1';
+const AV_IDS = ['rafa', 'iara', 'dante', 'yumi', 'kael'];
+const SKR = { eclipse: 'r', glacial: 'r', magma: 'e', cristal: 'e', holo: 'l', ouro: 'l' };
+const HSP = { r: 250, e: 450, l: 750 };
+const CSP = { r: 120, e: 240, l: 480 };
+const CHP = { comum: 80, rara: 200, lendaria: 500 };
+const PR_PRICE = 500;
+const PTIERS = 30;
+const HSPREM = ['rafa:glacial', 'iara:cristal', 'dante:magma', 'yumi:eclipse', 'kael:holo', 'dante:ouro'];
+const prem = (i) => (i % 5 === 0 ? { hs: HSPREM[i / 5 - 1] } : i % 4 === 0 ? { box: i >= 20 ? 'lendaria' : 'rara' } : { cr: i < 10 ? 30 : i < 20 ? 40 : 50 });
+const dsPrice = (p) => Math.round((p * 0.7) / 10) * 10;
+// ganhos grátis por dia (o jogo roda no aparelho, então o servidor só aceita até estes limites)
+const EARN = { mis: { cr: 10, max: 3 }, win: { cr: 25, max: 1 }, lvl: { cr: 25, max: 4 } };
+const MIG_MAX = 1500;
+const dayBR = () => new Date(now() - 3 * 3600000).toISOString().slice(0, 10);
+const okH = (x) => typeof x === 'string' && /^[a-z]+:[a-z]+$/.test(x) && AV_IDS.includes(x.split(':')[0]) && SKR[x.split(':')[1]];
+const okC = (x) => typeof x === 'string' && /^[a-z][a-z0-9]{0,15}:[a-z]+$/.test(x) && SKR[x.split(':')[1]];
+const arr = (t) => {
+  try {
+    const a = JSON.parse(t || '[]');
+    return Array.isArray(a) ? a : [];
+  } catch (e) {
+    return [];
+  }
+};
+const obj = (t) => {
+  try {
+    const o = JSON.parse(t || '{}');
+    return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  } catch (e) {
+    return {};
+  }
+};
+async function walGet(db, code) {
+  await db.prepare('INSERT INTO wal(code,up) VALUES(?,?) ON CONFLICT(code) DO NOTHING').bind(code, now()).run();
+  const r = await db.prepare('SELECT * FROM wal WHERE code=?').bind(code).first();
+  return { cr: r.cr | 0, h: arr(r.h), c: arr(r.c), pr: r.pr || '', pg: arr(r.pg), dy: obj(r.dy), mig: r.mig | 0, fdg: r.fdg | 0, v: r.v | 0 };
+}
+const walOut = (w) => ({ cr: w.cr, h: w.h, c: w.c, pr: w.pr === SEASON ? 1 : 0, pg: w.pr === SEASON ? w.pg : [] });
+// grava a carteira só se ninguém mexeu nela no meio do caminho (evita gastar duas vezes)
+async function walPut(db, code, w0, w, why) {
+  const d = w.cr - w0.cr;
+  const r = await db
+    .prepare('UPDATE wal SET cr=cr+?, h=?, c=?, pr=?, pg=?, dy=?, mig=?, fdg=?, v=v+1, up=? WHERE code=? AND v=?')
+    .bind(d, JSON.stringify(w.h), JSON.stringify(w.c), w.pr, JSON.stringify(w.pg), JSON.stringify(w.dy), w.mig, w.fdg, now(), code, w0.v)
+    .run();
+  if (!(r.meta && r.meta.changes)) return false;
+  if (d) await db.prepare('INSERT INTO txl(code,d,why,ts) VALUES(?,?,?,?)').bind(code, d, String(why).slice(0, 40), now()).run();
+  return true;
+}
+async function walTx(db, code, fn) {
+  for (let i = 0; i < 4; i++) {
+    const w0 = await walGet(db, code);
+    const w = JSON.parse(JSON.stringify(w0));
+    const r = fn(w);
+    if (r && r.e) return { e: r.e, w: w0 };
+    if (await walPut(db, code, w0, w, (r && r.why) || '?')) return { w, r: r || {} };
+  }
+  return { e: 'ocupado' };
+}
+async function walRoute(path, req, db, p) {
+  if (req.method !== 'POST') return J({ ok: false, e: 'metodo' }, 405);
+  if (!(await limit(db, 'w:' + p.code, 90, 60000))) return J({ ok: false, e: 'limite' }, 429);
+  const b = await body(req);
+  if (path === 'wal') {
+    const m = b.mig && typeof b.mig === 'object' ? b.mig : null;
+    const x = await walTx(db, p.code, (w) => {
+      let why = 'sinc';
+      if (!w.mig) {
+        w.mig = 1;
+        if (m) {
+          // traz o que o jogador já tinha no aparelho antes da carteira existir (uma vez só)
+          w.cr += Math.max(0, Math.min(MIG_MAX, m.cr | 0));
+          w.h = [...new Set([...w.h, ...(Array.isArray(m.h) ? m.h : []).filter(okH)])].slice(0, 60);
+          w.c = [...new Set([...w.c, ...(Array.isArray(m.c) ? m.c : []).filter(okC)])].slice(0, 400);
+          if (m.pr) {
+            w.pr = SEASON;
+            w.pg = [...new Set([...w.pg, ...(Array.isArray(m.pg) ? m.pg : []).map((t) => t | 0).filter((t) => t >= 1 && t <= PTIERS)])];
+          }
+          if (m.fd) w.fdg = 1;
+          why = 'migração';
+        }
+      }
+      if (p.fd && !w.fdg) {
+        w.fdg = 1;
+        w.cr += 500;
+        why = 'Fundador';
+      }
+      return { why };
+    });
+    if (x.e) return J({ ok: false, e: x.e }, 409);
+    return J({ ok: true, w: walOut(x.w) });
+  }
+  if (path === 'earn') {
+    const k = String(b.w || '');
+    const E = EARN[k];
+    if (!E) return J({ ok: false, e: 'tipo' }, 400);
+    let got = 0;
+    const x = await walTx(db, p.code, (w) => {
+      const d = dayBR();
+      if (w.dy.d !== d) w.dy = { d };
+      const used = w.dy[k] | 0;
+      got = used < E.max ? E.cr : 0;
+      if (got) {
+        w.dy[k] = used + 1;
+        w.cr += got;
+      }
+      return { why: 'ganho ' + k };
+    });
+    if (x.e) return J({ ok: false, e: x.e }, 409);
+    return J({ ok: true, got, w: walOut(x.w) });
+  }
+  if (path === 'buy') {
+    const k = String(b.k || '');
+    const q = k.split(':');
+    let fx = null;
+    const x = await walTx(db, p.code, (w) => {
+      const d = dayBR();
+      if (w.dy.d !== d) w.dy = { d };
+      let price = 0;
+      if (q[0] === 'hs' && q.length === 3 && okH(q[1] + ':' + q[2])) {
+        const id = q[1] + ':' + q[2];
+        if (w.h.includes(id)) return { e: 'tem' };
+        price = HSP[SKR[q[2]]];
+        if (b.ds && !w.dy.ds) {
+          price = dsPrice(price);
+          w.dy.ds = 1;
+        }
+        w.h.push(id);
+      } else if (q[0] === 'cs' && q.length === 3 && okC(q[1] + ':' + q[2])) {
+        const id = q[1] + ':' + q[2];
+        if (w.c.includes(id)) return { e: 'tem' };
+        price = CSP[SKR[q[2]]];
+        w.c.push(id);
+      } else if (q[0] === 'ch' && CHP[q[1]]) {
+        const ck = 'ch_' + q[1];
+        if (w.dy[ck]) return { e: 'hoje' };
+        price = CHP[q[1]];
+        w.dy[ck] = 1;
+        fx = { box: q[1] };
+      } else if (q[0] === 'pr') {
+        if (w.pr === SEASON) return { e: 'tem' };
+        price = PR_PRICE;
+        w.pr = SEASON;
+        w.pg = [];
+      } else return { e: 'item' };
+      if (w.cr < price) return { e: 'cristais' };
+      w.cr -= price;
+      return { why: 'loja ' + k };
+    });
+    if (x.e) return J({ ok: false, e: x.e, w: x.w ? walOut(x.w) : undefined }, x.e === 'ocupado' ? 409 : 400);
+    return J({ ok: true, fx, w: walOut(x.w) });
+  }
+  if (path === 'prem') {
+    const ts = [...new Set((Array.isArray(b.ts) ? b.ts : []).map((t) => t | 0).filter((t) => t >= 1 && t <= PTIERS))];
+    let got = [];
+    const x = await walTx(db, p.code, (w) => {
+      got = [];
+      if (w.pr !== SEASON) return { e: 'premium' };
+      for (const t of ts) {
+        if (w.pg.includes(t)) continue;
+        w.pg.push(t);
+        const r = prem(t);
+        if (r.cr) {
+          w.cr += r.cr;
+          got.push({ t, cr: r.cr });
+        } else if (r.box) got.push({ t, box: r.box });
+        else if (w.h.includes(r.hs)) {
+          w.cr += 150;
+          got.push({ t, dup: r.hs, cr: 150 });
+        } else {
+          w.h.push(r.hs);
+          got.push({ t, hs: r.hs });
+        }
+      }
+      return { why: 'passe premium' };
+    });
+    if (x.e) return J({ ok: false, e: x.e, w: x.w ? walOut(x.w) : undefined }, x.e === 'ocupado' ? 409 : 400);
+    return J({ ok: true, got, w: walOut(x.w) });
   }
   return J({ ok: false, e: 'rota' }, 404);
 }
@@ -413,6 +624,11 @@ export async function onRequest(ctx) {
       return J({ ok: true, left: Math.max(0, FOUNDERS - (c.c | 0)) });
     }
     if (path.startsWith('pay/')) return await payRoute(path, req, env, db, ctx);
+    if (path === 'wal' || path === 'earn' || path === 'buy' || path === 'prem') {
+      const p = await auth(req, db);
+      if (!p) return J({ ok: false, e: 'conta' }, 401);
+      return await walRoute(path, req, db, p);
+    }
     if (path === 'clans' || path.startsWith('clan')) {
       const p = await auth(req, db);
       if (!p) return J({ ok: false, e: 'conta' }, 401);

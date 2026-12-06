@@ -14,12 +14,12 @@ a{color:var(--ac)} ul{padding-left:22px} nav{margin-bottom:16px}
 <nav><a href="./">← Jogar Holobeasts</a></nav>
 <div class="card"><h1>Política de privacidade</h1>
 
- <p class="upd">Última atualização: 6 de dezembro de 2026, v28</p>
+ <p class="upd">Última atualização: 6 de dezembro de 2026, v29</p>
  <p>Este texto explica, de forma simples, quais dados o Holobeasts usa. O jogo não tem anúncios, não usa rastreadores e não pede seu nome real, e-mail ou telefone. Existem compras opcionais de cristais (a moeda do jogo), feitas pelo Mercado Pago.</p>
  <h4>1. O que fica no seu aparelho</h4>
  <p>Seu progresso é guardado só no armazenamento local deste aparelho (navegador ou app):</p>
- <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos, cristais e itens comprados na loja;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
- <p>Esses dados não ficam em servidor. Se você apagar os dados do navegador ou desinstalar o app, o progresso é perdido (inclusive os cristais).</p>
+ <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
+ <p>Esses dados não ficam em servidor. Se você apagar os dados do navegador ou desinstalar o app, esse progresso é perdido. Cristais, skins compradas e Passe Premium ficam na sua conta (veja abaixo) e voltam com o código de recuperação.</p>
  <h4>2. Jogar online</h4>
  <p>As partidas online usam a biblioteca PeerJS. Um servidor de sinalização (o público do PeerJS, <code>0.peerjs.com</code>, ou um servidor próprio do projeto) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN (por exemplo do Google e da Cloudflare) ajudam na conexão e, quando a conexão direta não é possível, podem repassar os dados da partida. O jogo baixa do GitHub a lista desses servidores (<code>net.json</code>).</p>
  <p>Quando você está online, o jogo envia aos outros jogadores e ao saguão: apelido, cor do avatar, código de amigo, nível, duelista escolhido, poder do deck, seu status (livre, na fila ou em partida), convites e até 40 códigos de amigo. Durante uma partida são enviados o seu deck e as suas jogadas.</p>
@@ -33,10 +33,11 @@ a{color:var(--ac)} ul{padding-left:22px} nav{margin-bottom:16px}
  <p>As mensagens do chat do clã ficam guardadas no servidor (as 200 mais recentes de cada clã) e são vistas pelos membros do clã. O autor e o líder podem apagá-las. Links são removidos e palavras ofensivas são escondidas. Mensagens denunciadas são enviadas ao criador do jogo pelo feedback. Clãs sem membros são apagados com as mensagens.</p>
  <h4>Compras</h4>
  <p>As compras de cristais são processadas pelo Mercado Pago (Pix ou cartão), que segue a própria política de privacidade. O jogo não recebe os dados do cartão nem do pagador: guarda só o número do pagamento, o pacote comprado, o valor, o código de amigo e a data, para entregar os cristais e resolver problemas, pelo tempo exigido por lei.</p>
+ <p>A sua carteira fica na conta do servidor: saldo de cristais, skins compradas, Passe Premium e resgates do passe, contadores diários de cristais grátis e um histórico das entradas e saídas de cristais (motivo, quantidade e data), usado para resolver problemas e evitar fraudes. Se um pagamento for reembolsado ou contestado, os cristais dele são retirados.</p>
  <h4>4. Crianças</h4>
  <p>O jogo não pede dados pessoais. Recomendamos que crianças e adolescentes joguem online e usem o chat do clã com a orientação de um responsável, e não usem o nome real como apelido. Compras devem ser feitas por um responsável. Os baús vendidos na loja mostram tudo o que vem dentro antes da compra.</p>
  <h4>5. Seus direitos (LGPD)</h4>
- <p>Os dados do aparelho ficam sob o seu controle: você pode ver, mudar o apelido a qualquer momento e apagar tudo pelo botão em Configurações › Privacidade. Para apagar a conta do servidor (clã, mensagens e selo), saia do clã e peça a remoção em <b>Enviar feedback</b>, informando seu código de amigo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
+ <p>Os dados do aparelho ficam sob o seu controle: você pode ver, mudar o apelido a qualquer momento e apagar tudo pelo botão em Configurações › Privacidade. Para apagar a conta do servidor (clã, mensagens, selo e carteira, incluindo cristais e itens comprados), saia do clã e peça a remoção em <b>Enviar feedback</b>, informando seu código de amigo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
  <p>Esta política também está publicada em <code>gabriel01dev.github.io/duelo-holografico/privacidade.html</code>.</p>
  <h4>6. Mudanças</h4>
  <p>Se esta política mudar, a data acima será atualizada e a novidade aparecerá no jogo.</p>

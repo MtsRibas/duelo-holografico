@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **28**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **29**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -17,10 +17,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 28
-- Loja nova com cristais: skins de duelista, skins de criatura, baús do dia (você vê o que vem dentro antes de comprar) e o Passe Premium
-- Clãs: crie ou entre em um clã, converse no chat e desafie os membros para duelos
-- Pacote Fundador para os 100 primeiros jogadores: skin exclusiva, selo no perfil, Caixa Lendária e 500 cristais
-- Passe Premium com 30 recompensas extras: 720 cristais, 6 skins de duelista e caixas
-- Duelistas com nomes novos: Bran Garra-de-Urso, Mirela das Brumas, Sir Aldric, Lyra Flecha-Verde e Fen Sombraviva
-- Cristais grátis em missões diárias, na primeira vitória do dia e a cada nível
+## Novidades da versão 29
+- Cristais, skins compradas e Passe Premium agora ficam salvos na sua conta (no servidor), não só no aparelho
+- Com o código de recuperação (Configurações › Perfil) você recupera tudo em outro aparelho ou depois de limpar os dados
+- Compras com cristais e resgates do Passe Premium são conferidos pelo servidor (mais seguro contra trapaças)
+- O que você já tinha no aparelho é levado para a conta automaticamente na primeira vez que abrir esta versão
