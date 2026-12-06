@@ -7,7 +7,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 - `version.json`: versão, novidades e a lista de arquivos com o código de verificação (sha256) de cada um.
 - `files/`: os arquivos do jogo (página, sons, texturas, modelos 3D).
-- **Jogar no navegador:** <https://gabriel01dev.github.io/duelo-holografico/>
+- **Site oficial (downloads):** <https://gabriel01dev.github.io/duelo-holografico/>
+- **Jogar no navegador:** <https://gabriel01dev.github.io/duelo-holografico/jogar/>
 - **Relatar um problema ou sugerir algo:** aba *Issues* deste repositório.
 - **Servidor online próprio:** veja `servidor/LEIA-ME.md` e `net.json`.
 - **Política de privacidade:** <https://gabriel01dev.github.io/duelo-holografico/privacidade.html>
