@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **25**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **26**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -16,9 +16,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 25
-- O jogo agora se chama Holobeasts!
-- Criaturas com nomes em inglês: Barkling, Buzzle, Sporo, Bramblor, Ashskull, Duskhood, Gnawbone, Hexie, Flitwing, Stingeye, Dunehorn, Chilimp, Dewby, Snapclaw, Voltfin e Inkmaw (sua coleção e progresso continuam iguais)
-- Jogue também no navegador: gabriel01dev.github.io/duelo-holografico
-- Online mais estável: servidor de conexão próprio e mais servidores STUN/TURN
-- Configurações › Jogo: botões Relatar um problema e Site do jogo; política de privacidade publicada no site
+## Novidades da versão 26
+- Online: troféus e ligas (Bronze, Prata, Ouro, Cristal e Lenda) — ganhe troféus vencendo partidas online
+- Online: tempo de turno — 60 s no tabuleiro e 25 s por golpe na arena; ao acabar, o turno passa sozinho
+- Online: emotes rápidos (Olá!, Bom jogo!, 😮, 🤔, 😅, 🔥) — dá para silenciar os do rival nas Configurações
+- Sua liga aparece no perfil, na barra do topo e na lista de amigos

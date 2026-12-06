@@ -2055,6 +2055,35 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
 @media (max-width:600px){.ar-hh{flex-wrap:wrap!important;row-gap:6px}.ar-hh h3{display:contents!important}.ar-hh .ar-ctl{width:auto;margin-left:auto}.atab{padding:7px 12px;font-size:15px}}
 @media (max-height:440px){.i2-ab.spl p{font-size:11.5px;line-height:1.2;margin-top:1px}.i2-ab.spl small{margin-bottom:0}}
 
+/* ===== v26: troféus, tempo de turno e emotes ===== */
+.trb{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:6px;padding:1px 7px 1px 4px;border-radius:999px;background:color-mix(in srgb,var(--lc) 22%,#0b1430);border:2px solid var(--ol,#0b1430);font:900 12px/1.3 'Nunito',sans-serif;color:#fff;text-shadow:none;white-space:nowrap}
+.trb svg{width:15px;height:15px;fill:var(--lc);filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+.trb.big{font-size:16px;padding:3px 12px 3px 7px}.trb.big svg{width:22px;height:22px}
+.tb-tr{display:flex;align-items:center;flex:none}
+.tb-tr .trb{margin:0;font-size:16px;padding:6px 12px 6px 8px;border-width:3px;box-shadow:inset 0 2px 0 rgba(255,255,255,.18)}.tb-tr .trb svg{width:20px;height:20px}
+@media (max-width:600px){.tb-tr .trb{font-size:14px;padding:4px 9px 4px 6px}.tb-tr .trb svg{width:17px;height:17px}}
+.trl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px;font:800 16px 'Nunito',sans-serif}
+.trl .trb{margin:0}.trl.up b{color:#7dffa8}.trl.dn b{color:#ff8a9a}.trl span{color:#dce8ff;font-weight:700}
+.ntc{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:2px solid var(--ol,#0b1430);background:#24345e;color:#fff;font:900 14px/1 'Nunito',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.ntc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.ntc.my{background:#2a6bd2}.ntc.riv{background:#4a3a7a;color:#e6dcff}
+.ntc.low.my{background:#d6334b;animation:ntp .5s ease-in-out infinite alternate}
+@keyframes ntp{to{transform:scale(1.08)}}
+.gbar .ntc{margin-left:8px}
+.emob .ei{font-size:18px;line-height:1}
+.emo-b{position:fixed;z-index:9000;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px 14px 8px 10px;border-radius:18px;border:3px solid var(--ol,#0b1430);background:#fff;color:#14203f;box-shadow:0 4px 0 var(--ol,#0b1430),0 10px 26px rgba(0,0,0,.35);pointer-events:none;animation:emoIn .28s cubic-bezier(.2,1.4,.4,1),emoOut .4s ease-in 2.4s forwards}
+.emo-b i{grid-row:1/3;font-style:normal;font-size:30px;line-height:1}
+.emo-b b{font:800 11px 'Nunito',sans-serif;color:#5a6890}.emo-b span{font:900 16px 'Nunito',sans-serif}
+.emo-b.a{top:84px;right:18px}.emo-b.p{bottom:96px;left:18px}
+@keyframes emoIn{from{transform:scale(.3);opacity:0}}@keyframes emoOut{to{transform:translateY(-10px);opacity:0}}
+.emo-pop{position:fixed;z-index:9001;left:50%;bottom:90px;transform:translateX(-50%);width:min(360px,calc(100vw - 32px));padding:12px;border-radius:18px;border:3px solid var(--ol,#0b1430);background:linear-gradient(180deg,#3d62c9,#2a46a0);box-shadow:0 5px 0 var(--ol,#0b1430),0 16px 40px rgba(0,0,0,.45)}
+.emo-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.emo-g button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid var(--ol,#0b1430);background:#fff;color:#14203f;cursor:pointer;font:800 12px 'Nunito',sans-serif;box-shadow:0 3px 0 var(--ol,#0b1430)}
+.emo-g button i{font-style:normal;font-size:26px;line-height:1.1}
+.emo-g button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ol,#0b1430)}
+.emo-m{display:block;width:100%;margin-top:10px;padding:7px;border-radius:10px;border:2px solid var(--ol,#0b1430);background:rgba(255,255,255,.14);color:#fff;font:800 12px 'Nunito',sans-serif;cursor:pointer}
+@media (max-width:600px){.emo-b.a{top:64px;right:10px}.emo-b.p{bottom:80px;left:10px}.gbar .ntc{margin-left:4px;padding:3px 8px;font-size:13px}}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -2062,6 +2091,7 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
 <div id="boot" aria-hidden="true"><div class="bt-art"></div><div class="bt-in"><div class="bt-mark"><svg viewBox="0 0 64 64"><path d="M32 4 58 19v26L32 60 6 45V19z"/><path d="M32 16 46 24v16L32 48 18 40V24z"/></svg></div><div class="bt-t">Holo<b>beasts</b></div><div class="bt-bar"><i id="btBar"></i></div><div class="bt-s" id="btS">Iniciando…</div><div class="bt-tip" id="btTip"></div></div></div>
 <header id="tbar">
   <button class="tb-prof" data-a="prof" title="Seu perfil"><span class="lvring" id="tbRing"><i class="avt" id="tbAv">D</i><em id="tbLv">1</em></span><span class="tb-pi"><b id="tbNick">Duelista</b><u><i id="tbXp"></i></u></span></button>
+  <div class="tb-tr" id="tbTr" title="Troféus do online: ganhe vencendo duelos online e suba de liga (Bronze, Prata, Ouro, Cristal e Lenda)."></div>
   <div class="tb-chip pw" title="Poder do seu deck: soma do nível das 6 criaturas. É usado para encontrar oponentes parecidos."><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b id="tbPw">600</b><span>Poder</span></div>
   <button class="tb-chip boxbtn" data-a="boxes" title="Caixas para abrir"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 5h20v4H2zM12 5v15"/></svg><b data-boxn hidden>0</b><span>Caixas</span></button>
   <div class="grow"></div>
@@ -2195,6 +2225,7 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
     <div class="tinfo" id="gInfo"></div>
     <div class="grow"></div>
     <button class="btn pri" data-a="end" id="gEnd"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19.5 7"/></svg><span class="l">Encerrar turno</span></button>
+    <button class="btn emob" data-a="emo" id="gEmo" hidden title="Emotes" aria-label="Emotes"><span class="ei">😀</span></button>
     <button class="btn" data-a="fast" id="gFast" title="Velocidade"><svg viewBox="0 0 24 24"><path class="f" d="M3.5 6v12l8-6zM12.5 6v12l8-6z"/></svg><span class="l">1x</span></button>
     <button class="btn" data-a="snd" id="gSnd" title="Áudio"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="l">Áudio</span></button>
     <button class="btn" data-a="rules" title="Regras"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg><span class="l">Regras</span></button>
@@ -2283,7 +2314,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=25,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=26,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -3440,7 +3471,7 @@ function startTurn(side){
  for(const u of alive(side)){if(CELLS[u.pos].t==='fonte'&&u.e<u.max){const h=Math.min(FONTE_HEAL,u.max-u.e);u.e+=h;log(`${CARD[u.cid].n} bebe da Fonte e recupera ${h}.`,side);setTimeout(()=>bFloat(u,'+'+h,'#7dffa8'),450)}}
  draw(side);log(side==='p'?'Seu turno.':'Turno do rival.',side);
  renderGame();b3loc(CARD[g.loc]);sfx('turn');flashLoc();cineTurn(side);
- if(g.net){if(side==='a')netTurn();else if(window.DH_AUTOPLAY)aiTurn(side)}
+ if(g.net){ntTurn(side);if(side==='a')netTurn();else if(window.DH_AUTOPLAY)aiTurn(side)}
  else if(side==='a'||window.DH_AUTOPLAY)aiTurn(side);
 }
 function endTurn(){const g=S.g;if(!g||g.over)return;if(g.net&&g.active==='p')netRec(['end',[hsOf('p'),hsOf('a')]]);if(!g.combatDone)g.idle++;startTurn(foe(g.active))}
@@ -3581,7 +3612,7 @@ async function doStrike(cur,opp,idx,loc){
  log(`${CARD[cur.cid].n} usa ${a.n}: ${r.total} de dano${r.eff>0?' (super efetivo)':r.eff<0?' (resistido)':''}.${extra}`,cur.side);
  draw(cur.side);g.combat.strikes++;renderArena();await sleep(800);
 }
-function playerStrike(cur,opp,loc){return new Promise(res=>{UI.wait={cur,opp,loc,res};UI.anim=false;renderArena()})}
+function playerStrike(cur,opp,loc){if(S.g&&S.g.net)ntStrike(true);return new Promise(res=>{UI.wait={cur,opp,loc,res};UI.anim=false;renderArena()})}
 async function onHand(i){
  const w=UI.wait;if(!w||UI.anim)return;UI.anim=true;renderArena();
  await doStrike(w.cur,w.opp,i,w.loc);TUT.strikes++;UI.atab='atk';UI.wait=null;UI.anim=false;w.res();
@@ -4204,13 +4235,13 @@ function profSave(){try{localStorage.setItem('dh-prof',JSON.stringify(PROF))}cat
 function lvOf(xp){let lv=1,need=300;while(xp>=need){xp-=need;lv++;need=300*lv}return {lv,cur:xp,need}}
 const initials=n=>(String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'?').toUpperCase();
 function avHTML(nick,col,cls=''){return `<i class="avt ${cls}" style="--ac:${AVC[col%AVC.length]||AVC[0]}">${esc(initials(nick))}</i>`}
-function profBar(){const L=lvOf(PROF.xp),a=$('#tbAv');if(!a)return;a.textContent=initials(PROF.nick);a.style.setProperty('--ac',AVC[PROF.col]||AVC[0]);$('#tbNick').textContent=PROF.nick;$('#tbLv').textContent=L.lv;$('#tbXp').style.width=(L.cur/L.need*100).toFixed(1)+'%'}
+function profBar(){const L=lvOf(PROF.xp),a=$('#tbAv');if(!a)return;a.textContent=initials(PROF.nick);a.style.setProperty('--ac',AVC[PROF.col]||AVC[0]);$('#tbNick').textContent=PROF.nick;$('#tbLv').textContent=L.lv;$('#tbXp').style.width=(L.cur/L.need*100).toFixed(1)+'%';const t=$('#tbTr');if(t)t.innerHTML=trBadge(PROF.tr)}
 /* recompensa de XP ao fim da partida */
 function proResult(g,w){
  if(!g||g.xpDone)return null;g.xpDone=true;const before=lvOf(PROF.xp).lv,win=w==='p';
  let xp=g.net?(win?150:(g.quit?0:50)):0;
  if(TUT.on&&!COL.tutBox){COL.tutBox=1;giveBox('comum','Presente por concluir o tutorial')}
- PROF.xp+=xp;if(g.net){win?PROF.ow++:PROF.ol++}else{win?PROF.w++:PROF.l++}
+ PROF.xp+=xp;if(g.net){win?PROF.ow++:PROF.ol++;trApply(g,win)}else{win?PROF.w++:PROF.l++}
  PROF.streak=win?(PROF.streak||0)+1:0;PROF.best=Math.max(PROF.best||0,PROF.streak);profSave();
  const after=lvOf(PROF.xp);let nb=0;for(let l=before+1;l<=after.lv;l++){giveBox(boxFor(l),`Recompensa do nível ${l}`);nb++}return {xp,up:after.lv>before,lv:after.lv,L:after,nb,train:!g.net};
 }
@@ -4238,7 +4269,7 @@ function bootRun(){
 function profPanel(){
  const L=lvOf(PROF.xp),tot=PROF.w+PROF.l,otot=PROF.ow+PROF.ol;
  openModal(`<div class="box prof6"><button class="x" data-a="close" aria-label="Fechar">×</button><div class="ph">${avHTML(PROF.nick,PROF.col,'big')}<div><h2>${esc(PROF.nick)}</h2><div class="lvl">Nível ${L.lv}<u><i style="width:${(L.cur/L.need*100).toFixed(1)}%"></i></u><span>${L.cur} / ${L.need} XP</span></div></div></div>
- <div class="pstats"><div><b>${PROF.w}</b><span>vitórias contra a IA</span></div><div><b>${tot?Math.round(PROF.w/tot*100):0}%</b><span>taxa de vitória</span></div><div><b>${PROF.ow}</b><span>vitórias online</span></div><div><b>${otot?Math.round(PROF.ow/otot*100):0}%</b><span>taxa online</span></div><div><b>${PROF.best||0}</b><span>maior sequência</span></div><div><b>${PROF.xp}</b><span>XP total</span></div></div>
+ <div class="pstats"><div><b>${PROF.w}</b><span>vitórias contra a IA</span></div><div><b>${tot?Math.round(PROF.w/tot*100):0}%</b><span>taxa de vitória</span></div><div><b>${PROF.ow}</b><span>vitórias online</span></div><div><b>${otot?Math.round(PROF.ow/otot*100):0}%</b><span>taxa online</span></div><div><b>${PROF.best||0}</b><span>maior sequência</span></div><div><b>${PROF.tr|0}</b><span>troféus · liga ${ligaOf(PROF.tr)[1]}</span></div></div>
  <div class="fcode"><span>Seu código de amigo</span><b id="pfCode">${PROF.code}</b><button class="btn" data-a="copycode">Copiar</button></div>
  <div class="row"><button class="btn" data-a="settings">Editar perfil</button><button class="btn pri" data-a="close">Fechar</button></div></div>`);
 }
@@ -4252,7 +4283,7 @@ function settingsPanel(tab){
  if(tab==='cred')body=credHTML();
  if(tab==='priv')body=privHTML();
  if(tab==='graf')body=`<div class="fld"><span>Qualidade 3D</span><div class="seg">${[['ultra','Ultra'],['alta','Alta'],['media','Média'],['baixa','Baixa']].map(([k,n])=>`<button class="${GFX.q===k?'on':''}" data-a="stgfx" data-v="${k}">${n}</button>`).join('')}</div></div><p class="mut sm"><b>Ultra:</b> texturas 4K, brilho intenso, sombras em alta definição. <b>Alta:</b> texturas 4K e brilho. <b>Média:</b> texturas 2K, sem brilho (padrão em celulares). <b>Baixa:</b> visual simples e sem sombras, para aparelhos modestos. Vale a partir da próxima cena 3D.</p>`;
- if(tab==='jogo')body=`<div class="fld"><span>Velocidade das animações</span><div class="seg"><button class="${!S.fast?'on':''}" data-a="stspd" data-v="0">Normal</button><button class="${S.fast?'on':''}" data-a="stspd" data-v="1">Rápida</button></div></div><div class="fld"><span>Tutorial</span><button class="btn" data-a="sttut">Mostrar de novo na próxima partida</button></div><div class="fld"><span>Progresso</span><button class="btn" data-a="streset">Zerar estatísticas</button></div><div class="fld"><span>Ajuda</span><button class="btn" data-a="stbug">Relatar um problema</button><button class="btn" data-a="stsite">Site do jogo</button></div><p class="mut sm">O relato abre a página do projeto no GitHub (precisa de uma conta gratuita). Ele fica público: não escreva seu nome real, e-mail ou telefone.</p>`;
+ if(tab==='jogo')body=`<div class="fld"><span>Velocidade das animações</span><div class="seg"><button class="${!S.fast?'on':''}" data-a="stspd" data-v="0">Normal</button><button class="${S.fast?'on':''}" data-a="stspd" data-v="1">Rápida</button></div></div><div class="fld"><span>Tutorial</span><button class="btn" data-a="sttut">Mostrar de novo na próxima partida</button></div><div class="fld"><span>Progresso</span><button class="btn" data-a="streset">Zerar estatísticas</button></div><div class="fld"><span>Emotes do rival no online</span><div class="seg"><button class="${!EMOMUTE?'on':''}" data-a="stemo" data-v="0">Mostrar</button><button class="${EMOMUTE?'on':''}" data-a="stemo" data-v="1">Silenciar</button></div></div><div class="fld"><span>Ajuda</span><button class="btn" data-a="stbug">Relatar um problema</button><button class="btn" data-a="stsite">Site do jogo</button></div><p class="mut sm">O relato abre a página do projeto no GitHub (precisa de uma conta gratuita). Ele fica público: não escreva seu nome real, e-mail ou telefone.</p>`;
  openModal(`<div class="box set6"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Configurações</h2><div class="stabs">${Object.entries(T).map(([k,n])=>`<button class="${k===tab?'on':''}" data-a="sttab" data-v="${k}">${n}</button>`).join('')}</div><div class="sbody">${body}</div><div class="row"><button class="btn pri" data-a="close">Concluir</button></div></div>`);
  {const o=document.querySelector('.set6 .stabs .on');if(o&&o.scrollIntoView)try{o.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
  UI.stTab=tab;
@@ -4296,7 +4327,7 @@ function mb32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>1
 const MIR=CELLS.map(c=>CELLS.findIndex(d=>d.r===ROWS.length-1-c.r&&Math.abs(d.x+c.x)<.01));
 const swU=u=>(u[0]==='p'?'a':'p')+u.slice(1);
 /* ---------- estado de lobby ---------- */
-function myLobby(){const L=lvOf(PROF.xp);return {dh:1,v:DH_VER,h:S.hero.av,code:PROF.code,n:clean(PROF.nick),col:PROF.col|0,lv:L.lv,st:NET.mid?'game':(typeof MM!=='undefined'&&MM.on?'queue':'idle'),pw:deckPower(),mid:NET.mid||null,fr:NET.friends.slice(0,40).map(f=>f.code),inv:NET.inv,acc:NET.acc,dec:NET.dec,ts:Date.now()}}
+function myLobby(){const L=lvOf(PROF.xp);return {dh:1,v:DH_VER,h:S.hero.av,code:PROF.code,n:clean(PROF.nick),col:PROF.col|0,lv:L.lv,st:NET.mid?'game':(typeof MM!=='undefined'&&MM.on?'queue':'idle'),pw:deckPower(),tr:PROF.tr|0,mid:NET.mid||null,fr:NET.friends.slice(0,40).map(f=>f.code),inv:NET.inv,acc:NET.acc,dec:NET.dec,ts:Date.now()}}
 function pushLobby(){const o=myLobby();
  if(NET.room)NET.room.presence(o).catch(e=>console.warn('presença',e));
  for(const c of NET.conns.values())if(c.open)try{c.send({t:'l',...o})}catch(e){}
@@ -4429,7 +4460,7 @@ function frRow(code,o,kind){const st=kind==='req'?'on':stOf(code),n=clean(o.n)||
  const act=kind==='req'?`<button class="btn pri sm" data-a="netaddr" data-v="${code}">Aceitar</button><button class="btn sm ghost" data-a="netign" data-v="${code}">Ignorar</button>`
   :kind==='room'?`<button class="btn sm" data-a="netaddr" data-v="${code}">Adicionar</button><button class="btn pri sm" data-a="netch" data-v="${code}" ${st!=='on'||NET.mid?'disabled':''}>Desafiar</button>`
   :`<button class="btn pri sm" data-a="netch" data-v="${code}" ${st!=='on'||NET.mid?'disabled':''}>Desafiar</button><button class="btn sm ghost" data-a="netrm" data-v="${code}" title="Remover amigo" aria-label="Remover amigo">×</button>`;
- return `<div class="fr st-${st}">${avHTML(n,o.col|0)}<div class="fr-i"><b>${esc(n)}</b><span><i class="dot"></i>${stTxt} · Nível ${lv} · ${code}</span></div><div class="fr-a">${act}</div></div>`}
+ return `<div class="fr st-${st}">${avHTML(n,o.col|0)}<div class="fr-i"><b>${esc(n)}${o.tr!=null?trBadge(o.tr):''}</b><span><i class="dot"></i>${stTxt} · Nível ${lv} · ${code}</span></div><div class="fr-a">${act}</div></div>`}
 function renderOnline(){
  const el=$('#oBody');if(!el)return;const [sk,stx]=netStatus(),L=lvOf(PROF.xp);
  const fr=[...NET.friends].sort((a,b)=>({on:0,game:1,off:2}[stOf(a.code)]-{on:0,game:1,off:2}[stOf(b.code)])||a.n.localeCompare(b.n));
@@ -4437,7 +4468,7 @@ function renderOnline(){
  const keep=$('#oAdd')?$('#oAdd').value:'';
  el.innerHTML=`<div class="onl">
  <div class="ocol">
-  <div class="pan ome">${avHTML(PROF.nick,PROF.col,'big')}<div class="ome-i"><b>${esc(PROF.nick)}</b><span>Nível ${L.lv} · ${PROF.ow} vitórias online</span><div class="nst ${sk}"><i></i>${esc(stx)}</div></div></div>
+  <div class="pan ome">${avHTML(PROF.nick,PROF.col,'big')}<div class="ome-i"><b>${esc(PROF.nick)}</b><span>Nível ${L.lv} · Liga ${ligaOf(PROF.tr)[1]} ${trBadge(PROF.tr)}</span><div class="nst ${sk}"><i></i>${esc(stx)}</div></div></div>
   <div class="pan"><h3>Seu código de amigo</h3><div class="fcode"><b>${PROF.code}</b><button class="btn" data-a="copycode">Copiar</button></div><p class="mut sm">Envie este código para seus amigos. Quem tiver o código pode te adicionar e te desafiar.</p></div>
   <div class="pan"><h3>Adicionar amigo</h3><div class="addf"><input id="oAdd" placeholder="DH-XXXXXX" maxlength="9" autocomplete="off" spellcheck="false" value="${esc(keep)}"><button class="btn pri" data-a="netadd">Adicionar</button></div></div>
   ${reqs.length?`<div class="pan"><h3>Pedidos de amizade <em class="cnt">${reqs.length}</em></h3><div class="frl">${reqs.map(r=>frRow(r.code,r.l,'req')).join('')}</div></div>`:''}
@@ -4449,7 +4480,7 @@ function renderOnline(){
  </div></div>`;
 }
 /* ---------- partida ---------- */
-function mySetup(){syncForm();const d=S.deck;return {v:DH_VER,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,hero:S.hero.av,w:WP[S.hero.wp]?S.hero.wp:'w1',form:[...S.form],gform:[...S.gform],atq:[...d.atq],loc:[...d.loc],mug:[...d.mug],clv:colLvs(S.form),pw:deckPower(),sk:cosMySkins(S.form),seed:(Math.random()*2**31)|0}}
+function mySetup(){syncForm();const d=S.deck;return {v:DH_VER,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,hero:S.hero.av,w:WP[S.hero.wp]?S.hero.wp:'w1',form:[...S.form],gform:[...S.gform],atq:[...d.atq],loc:[...d.loc],mug:[...d.mug],clv:colLvs(S.form),pw:deckPower(),tr:PROF.tr|0,sk:cosMySkins(S.form),seed:(Math.random()*2**31)|0}}
 function okSetup(s){const is=(a,t,n)=>Array.isArray(a)&&a.length===n&&a.every(id=>CARD[id]&&CARD[id].t===t);
  return s&&is(s.form,'cri',LIM.cri)&&Array.isArray(s.gform)&&s.gform.length===LIM.cri&&s.gform.every(id=>id==null||(CARD[id]&&CARD[id].t==='eq'))&&Array.isArray(s.atq)&&s.atq.length>=10&&s.atq.length<=30&&s.atq.every(id=>CARD[id]&&CARD[id].t==='atq')&&Array.isArray(s.loc)&&s.loc.length>=5&&s.loc.length<=15&&s.loc.every(id=>CARD[id]&&CARD[id].t==='loc')&&Array.isArray(s.mug)&&s.mug.length<=10&&s.mug.every(id=>CARD[id]&&CARD[id].t==='mug')&&Number.isInteger(s.seed)&&(s.clv==null||(typeof s.clv==='object'&&!Array.isArray(s.clv)&&Object.values(s.clv).every(x=>Number.isInteger(x)&&x>=1&&x<=5)))}
 async function netBegin(code,mid,host){
@@ -4461,12 +4492,12 @@ async function netBegin(code,mid,host){
  {const rt=setInterval(()=>{if(NET.mid!==mid||(NET.started&&NET.foeSt)){clearInterval(rt);return}pushMatch();if(!NET.started)p2pDial()},900)}
  setTimeout(()=>{if(NET.mid===mid&&!NET.started){netReset();closeModal();toast('Não foi possível iniciar o duelo. Tente de novo.')}},30000);
 }
-function pushMatch(){if(!NET.mid)return;const o={mid:NET.mid,code:PROF.code,s:NET.my,a:NET.acts,st:NET.started?1:0,ts:Date.now()};
+function pushMatch(){if(!NET.mid)return;const o={mid:NET.mid,code:PROF.code,s:NET.my,a:NET.acts,st:NET.started?1:0,em:NET.emo||{n:0},ts:Date.now()};
  if(NET.mroom)NET.mroom.presence(o).catch(e=>console.warn('presença da partida',e));
  const c=NET.conns.get(NET.foe);if(c&&c.open)try{c.send({t:'m',...o})}catch(e){}
 }
 function matchIn(o){
- if(!o||o.mid!==NET.mid)return;if(o.st)NET.foeSt=true;
+ if(!o||o.mid!==NET.mid)return;if(o.st)NET.foeSt=true;emoIn(o);
  if(!NET.fs&&o.s&&(o.s.v|0)!==DH_VER){const nw=(o.s.v|0)>DH_VER;netReset();closeModal();if(nw){toast('Seu rival está numa versão mais nova. Atualize o jogo para jogar online.');updCheck('force')}else toast('O rival está com uma versão antiga do jogo e precisa atualizar.');return}
  if(!NET.fs&&o.s){if(!okSetup(o.s)){toast('O deck do rival não é válido.');netReset();closeModal();return}NET.fs=o.s}
  if(Array.isArray(o.a))for(const x of o.a){if(!Array.isArray(x)||!Array.isArray(x[1]))continue;const [q,act]=x;if(q>=NET.rseq&&!NET.inq.has(q)){NET.inq.set(q,act);if(act[0]==='ff'&&S.g&&S.g.net&&!S.g.over)netWin('ff')}}
@@ -4503,7 +4534,7 @@ async function netTurn(){
  }
 }
 async function netStrike(cur,opp,loc){
- const g=S.g;setMsg(`Vez de ${esc(g.rivalName)}`,'Aguardando o rival escolher o ataque…');
+ const g=S.g;ntStrike(false);setMsg(`Vez de ${esc(g.rivalName)}`,'Aguardando o rival escolher o ataque…');
  while(S.g===g&&!g.over){
   const a=await netNext(g);if(!a||S.g!==g||g.over)return;
   if(a[0]==='mg'&&CARD[a[1]]){await castMugic(cur,opp,a[1],loc);if(opp.e<=0)return}
@@ -4518,10 +4549,10 @@ async function netStrike(cur,opp,loc){
 function netWin(why){const g=S.g;if(!g||!g.net||g.over)return;g.wo=why;UI.wait=null;if(NET.wait){const w=NET.wait;NET.wait=null;w.res(null)}closeArena();g.combat=null;log(why==='ff'?`${g.rivalName} desistiu.`:`${g.rivalName} desconectou.`);finish('p')}
 function netForfeit(){const g=S.g;if(!g||!g.net||g.over)return;netRec(['ff']);g.over='a';g.quit=1;proResult(g,'a');setTimeout(netReset,4000)}
 function netReset(){const r=NET.mroom;NET.mroom=null;if(r)setTimeout(()=>{try{r.leave()}catch(e){}},3000);if(NET.dcT){clearTimeout(NET.dcT);NET.dcT=null}netBanner('');
- Object.assign(NET,{mid:null,started:false,acc:null,wait:null,inq:new Map()});pushLobby();netRefresh()}
+ Object.assign(NET,{mid:null,started:false,acc:null,wait:null,inq:new Map(),emo:{n:0},emIn:0});pushLobby();netRefresh()}
 function netOverHTML(g,w,xp){
  const why=g.wo==='ff'?`${esc(g.rivalName)} desistiu da partida.`:g.wo==='dc'?`${esc(g.rivalName)} desconectou. Vitória por W.O.`:w==='p'?`Você derrotou ${esc(g.rivalName)} no duelo online.`:`${esc(g.rivalName)} venceu o duelo online.`;
- return `<div class="box over"><h2 class="${w==='p'?'win':'lose'}">${w==='p'?'Vitória':'Derrota'}</h2><p>${why}</p><div class="stats"><div><b>${g.round}</b><span>rodadas</span></div><div><b>${g.st.p.won}</b><span>duelos vencidos</span></div><div><b>${g.st.p.dmg}</b><span>dano causado</span></div><div><b>${alive('p').length}</b><span>criaturas restantes</span></div></div>${xpLine(xp)}<div class="row"><button class="btn pri" data-a="netre" data-v="${NET.foe||''}">Revanche</button><button class="btn" data-a="online">Lobby online</button><button class="btn" data-a="menu">Menu</button></div></div>`;
+ return `<div class="box over"><h2 class="${w==='p'?'win':'lose'}">${w==='p'?'Vitória':'Derrota'}</h2><p>${why}</p><div class="stats"><div><b>${g.round}</b><span>rodadas</span></div><div><b>${g.st.p.won}</b><span>duelos vencidos</span></div><div><b>${g.st.p.dmg}</b><span>dano causado</span></div><div><b>${alive('p').length}</b><span>criaturas restantes</span></div></div>${trLine(g)}${xpLine(xp)}<div class="row"><button class="btn pri" data-a="netre" data-v="${NET.foe||''}">Revanche</button><button class="btn" data-a="online">Lobby online</button><button class="btn" data-a="menu">Menu</button></div></div>`;
 }
 /* ---------- ações dos botões ---------- */
 document.addEventListener('click',e=>{
@@ -4736,7 +4767,7 @@ function mmStop(keepUI){
  MM.prop=null;if(NET.inv&&NET.inv.mm){NET.inv=null;NET.out=null}
  if(!keepUI){const o=$('#mm');if(o)o.remove()}pushLobby();
 }
-function mmEntry(){return {v:DH_VER,h:S.hero.av,code:PROF.code,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,pw:deckPower()}}
+function mmEntry(){return {v:DH_VER,h:S.hero.av,code:PROF.code,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,pw:deckPower(),tr:PROF.tr|0}}
 /* ---------- P2P: saguão ---------- */
 function mmHubJoin(){
  if(!MM.on||MM.found||MM.hub||MM.hc)return;
@@ -4820,7 +4851,7 @@ function handHTML(g,p,a,loc,my){
 }
 function arCtlHTML(g,p,my){
  const rcUsed=g.combat&&g.combat.rc&&g.combat.rc[p.side];
- return `${my?`<button class="btn sm flee" data-a="flee" title="Seu monstro sai do duelo sem ser derrotado, mas perde ${fleeCost(p)} de energia">${UI.fleeArm?`Confirmar fuga (−${fleeCost(p)} energia)`:'Fugir do duelo'}</button>`:''}<span class="ar-rc">${rcUsed?'Troca de carta usada neste duelo':'↻ Você pode trocar 1 carta por duelo'}</span><button class="btn sm ghost" data-a="quit">Desistir da partida</button>`;
+ return `${my?`<button class="btn sm flee" data-a="flee" title="Seu monstro sai do duelo sem ser derrotado, mas perde ${fleeCost(p)} de energia">${UI.fleeArm?`Confirmar fuga (−${fleeCost(p)} energia)`:'Fugir do duelo'}</button>`:''}<span class="ar-rc">${rcUsed?'Troca de carta usada neste duelo':'↻ Você pode trocar 1 carta por duelo'}</span>${g.net?'<button class="btn sm emob" data-a="emo" title="Emotes" aria-label="Emotes"><span class="ei">😀</span></button>':''}<button class="btn sm ghost" data-a="quit">Desistir da partida</button>`;
 }
 function rcApply(side,i){
  const g=S.g,sd=g[side];if(!g.combat||(g.combat.rc&&g.combat.rc[side])||!sd.hand[i])return false;
@@ -4961,7 +4992,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Magias próprias</b> para cada criatura`,`<b>Jogo mais simples</b>: só a vantagem de elementos`,`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Troféus e ligas</b> no online`,`<b>Tempo de turno</b> e <b>emotes</b> nas partidas online`,`<b>Magias próprias</b> para cada criatura`,`<b>Jogo mais simples</b>: só a vantagem de elementos`,`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -6389,6 +6420,85 @@ function aiSpell(cur,opp,lvl,best){
  if(bi==null)return null;
  return bs>=(lvl===1?.58:.48)&&(lvl>1||Math.random()<.65)?bi:null;
 }
+
+/* ================= v26: online com troféus, tempo de turno e emotes ================= */
+/* ---------- troféus e ligas ---------- */
+function ligaList(){return [[0,'Bronze','#d9935a'],[300,'Prata','#cfdcec'],[700,'Ouro','#ffc93c'],[1200,'Cristal','#6fe3ff'],[2000,'Lenda','#ff7ad9']]}
+function ligaOf(t){t=t|0;let L=ligaList()[0];for(const x of ligaList())if(t>=x[0])L=x;return L}
+function trBadge(t,big){const L=ligaOf(t);return `<span class="trb${big?' big':''}" style="--lc:${L[2]}" title="Liga ${L[1]}"><svg viewBox="0 0 24 24"><path d="M6 3h12v2h3v3a5 5 0 0 1-5 5 5 5 0 0 1-3 2.6V18h3v3H8v-3h3v-2.4A5 5 0 0 1 8 13a5 5 0 0 1-5-5V5h3zm0 4H5v1a3 3 0 0 0 1.4 2.5zm12 0v3.5A3 3 0 0 0 19 8V7z"/></svg><b>${t|0}</b></span>`}
+/* ganho/perda: 30/20 base, ajustado pela diferença de troféus do rival */
+function trDelta(win,quit,rt){const mt=PROF.tr|0;rt=Number.isFinite(+rt)?+rt:mt;const d=Math.round((rt-mt)/25);
+ return win?Math.max(20,Math.min(40,30+d)):-Math.max(10,Math.min(30,20-d+(quit?5:0)))}
+function trApply(g,win){if(!g||!g.net||g.trd!=null)return;const b=PROF.tr|0,rt=NET.fs&&NET.fs.tr;PROF.tr=Math.max(0,b+trDelta(win,g.quit,rt));g.trd=PROF.tr-b;g.trL=[ligaOf(b)[1],ligaOf(PROF.tr)[1]]}
+function trLine(g){if(!g||g.trd==null)return '';const up=g.trd>=0,ch=g.trL&&g.trL[0]!==g.trL[1];
+ return `<div class="trl ${up?'up':'dn'}">${trBadge(PROF.tr,1)}<b>${up?'+':''}${g.trd} troféus</b><span>${ch?(up?'Subiu para a liga ':'Caiu para a liga ')+g.trL[1]+'!':'Liga '+ligaOf(PROF.tr)[1]}</span></div>`}
+
+/* ---------- tempo de turno (só no online) ---------- */
+const NT={b:null,s:null,rs:null,last:Date.now(),beep:-1};
+const NT_BOARD=60000,NT_STRIKE=25000;
+function ntOn(){const g=S.g;return !!(g&&g.net&&!g.over&&!window.DH_AUTOPLAY)}
+function ntTurn(side){NT.b={side,left:NT_BOARD*(window.DH_NTSCALE||1)};NT.s=null;NT.rs=null}
+function ntStrike(mine){const L=NT_STRIKE*(window.DH_NTSCALE||1);if(mine)NT.s={left:L};else NT.rs={left:L}}
+function ntFmt(ms){const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function ntChip(id,host,txt,cls){let e=document.getElementById(id);if(!txt){if(e)e.remove();return}
+ if(!e||e.parentNode!==host){if(e)e.remove();if(!host)return;e=document.createElement('span');e.id=id;host.appendChild(e)}
+ e.className='ntc '+cls;e.innerHTML=`<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>${txt}`}
+function ntTick(){
+ const now=Date.now(),dt=Math.min(1000,now-NT.last);NT.last=now;const g=S.g;
+ const emo=document.getElementById('gEmo');if(emo)emo.hidden=!(g&&g.net&&!g.over);
+ if(!ntOn()){NT.b=NT.s=NT.rs=null;ntChip('ntB',null,'');ntChip('ntA',null,'');return}
+ const arena=!!g.combat;
+ if(NT.b&&!arena&&!g.busy)NT.b.left-=dt;
+ if(NT.s&&UI.wait&&!UI.anim)NT.s.left-=dt;
+ if(NT.rs&&arena&&!UI.wait)NT.rs.left-=dt;
+ /* tabuleiro */
+ if(NT.b&&!arena){const my=NT.b.side==='p'&&g.active==='p',l=NT.b.left;
+  ntChip('ntB',document.querySelector('#scr-game .gbar')||document.querySelector('.gbar'),(my?'':'Rival ')+ntFmt(l),(my?'my':'riv')+(l<=10000?' low':''));
+  if(my&&l<=5000&&l>0){const s=Math.ceil(l/1000);if(s!==NT.beep){NT.beep=s;sfx('click')}}
+  if(my&&l<=0&&!g.busy){NT.b=null;toast('Tempo esgotado: turno encerrado.');sfx('deny');g.sel=null;endTurn()}
+ }else ntChip('ntB',null,'');
+ /* duelo na arena */
+ const host=document.querySelector('#arena .ar-hh');
+ if(arena&&NT.s&&UI.wait){const l=NT.s.left;ntChip('ntA',host,ntFmt(l),'my'+(l<=8000?' low':''));
+  if(l<=5000&&l>0){const s=Math.ceil(l/1000);if(s!==NT.beep){NT.beep=s;sfx('click')}}
+  if(l<=0&&!UI.anim){NT.s=null;ntAuto()}}
+ else if(arena&&NT.rs&&!UI.wait)ntChip('ntA',host,'Rival '+ntFmt(NT.rs.left),'riv'+(NT.rs.left<=8000?' low':''));
+ else ntChip('ntA',null,'');
+}
+/* tempo acabou na escolha do ataque: joga o ataque que causa mais dano */
+function ntAuto(){const w=UI.wait;if(!w||UI.anim)return;const sd=S.g[w.cur.side];if(!sd.hand.length)return;
+ let bi=0,bv=-1;const fat=fatigue();sd.hand.forEach((id,i)=>{const v=computeDamage(CARD[id],w.cur,w.opp,w.loc,fat).total;if(v>bv){bv=v;bi=i}});
+ toast('Tempo esgotado: o jogo escolheu o ataque mais forte.');UI.atab='atk';onHand(bi)}
+setInterval(ntTick,250);
+
+/* ---------- emotes ---------- */
+const EMO=[['oi','👋','Olá!'],['gg','🤝','Bom jogo!'],['uau','😮','Uau!'],['hm','🤔','Hmm…'],['ops','😅','Ops!'],['bora','🔥','Bora!']];
+let EMOMUTE=false;try{EMOMUTE=localStorage.getItem('dh-emomute')==='1'}catch(e){}
+let emoLast=0;
+function emoMute(v){EMOMUTE=!!v;try{localStorage.setItem('dh-emomute',EMOMUTE?'1':'0')}catch(e){}}
+function emoShow(side,k){const E=EMO.find(e=>e[0]===k);if(!E)return;if(side==='a'&&EMOMUTE)return;
+ document.querySelectorAll('.emo-b.'+side).forEach(x=>x.remove());
+ const d=document.createElement('div');d.className='emo-b '+side;d.innerHTML=`<i>${E[1]}</i><b>${side==='a'?esc(S.g&&S.g.rivalName||'Rival'):'Você'}</b><span>${E[2]}</span>`;
+ document.body.appendChild(d);if(side==='a')sfx('click');setTimeout(()=>d.remove(),2800)}
+function emoSend(k){const g=S.g;if(!g||!g.net||!NET.mid)return;
+ if(Date.now()-emoLast<2500){toast('Espere um instante para mandar outro emote.');return}
+ emoLast=Date.now();NET.emo={n:((NET.emo&&NET.emo.n)|0)+1,k};emoShow('p',k);emoPop(false);pushMatch()}
+function emoIn(o){if(!o||!o.em||typeof o.em!=='object')return;const n=o.em.n|0;if(n>(NET.emIn|0)){NET.emIn=n;emoShow('a',String(o.em.k||''))}}
+function emoPop(open){let p=document.getElementById('emoPop');if(!open){if(p)p.remove();return}
+ if(p){p.remove();return}
+ p=document.createElement('div');p.id='emoPop';p.className='emo-pop';
+ p.innerHTML=`<div class="emo-g">${EMO.map(e=>`<button data-a="emos" data-v="${e[0]}"><i>${e[1]}</i><span>${e[2]}</span></button>`).join('')}</div><button class="emo-m" data-a="emomute">${EMOMUTE?'Mostrar emotes do rival':'Silenciar emotes do rival'}</button>`;
+ document.body.appendChild(p)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');
+ if(!b){if(!e.target.closest('#emoPop'))emoPop(false);return}
+ const a=b.dataset.a,v=b.dataset.v||'';
+ if(a==='emo'){e.stopImmediatePropagation();emoPop(true);sfx('click');return}
+ if(a==='emos'){e.stopImmediatePropagation();emoSend(v);return}
+ if(a==='emomute'){e.stopImmediatePropagation();emoMute(!EMOMUTE);emoPop(false);toast(EMOMUTE?'Emotes do rival silenciados.':'Emotes do rival ativados.');return}
+ if(a==='stemo'){e.stopImmediatePropagation();emoMute(v==='1');settingsPanel('jogo');sfx('click');return}
+ if(!b.closest('#emoPop'))emoPop(false);
+},true);
 
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
