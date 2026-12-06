@@ -18,7 +18,7 @@ const PACKS = {
 const CORS = {
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET,POST,OPTIONS',
-  'access-control-allow-headers': 'content-type,x-code,x-key',
+  'access-control-allow-headers': 'content-type,x-code,x-key,x-painel',
   'access-control-max-age': '86400',
 };
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -110,7 +110,13 @@ async function auth(req, db) {
   if (!/^DH-[A-Z0-9]{6}$/.test(code) || !/^[0-9a-f]{32}$/.test(key)) return null;
   const p = await db.prepare('SELECT * FROM players WHERE code=?').bind(code).first();
   if (!p) return null;
-  return (await keyOk(db, p, key)) ? p : null;
+  if (!(await keyOk(db, p, key))) return null;
+  const t = now();
+  if (t - (Number(p.seen) || 0) > 60000) {
+    await db.prepare('UPDATE players SET seen=? WHERE code=?').bind(t, code).run();
+    p.seen = t;
+  }
+  return p;
 }
 async function keyOk(db, p, key) {
   const h = await sha('hb:' + key);
@@ -141,11 +147,11 @@ async function reg(req, env, db) {
   const ip = await sha('ip:' + ipOf(req));
   if (p) {
     if (!(await keyOk(db, p, key))) return J({ ok: false, e: 'codigo' }, 401);
-    await db.prepare('UPDATE players SET nick=?, col=?, lv=?, tr=? WHERE code=?').bind(nick, col, lv, tr, code).run();
+    await db.prepare('UPDATE players SET nick=?, col=?, lv=?, tr=?, seen=? WHERE code=?').bind(nick, col, lv, tr, t, code).run();
   } else {
     if (!(await limit(db, 'reg:' + ip, 30, 86400000))) return J({ ok: false, e: 'limite' }, 429);
     try {
-      await db.prepare('INSERT INTO players(code,kh,nick,col,lv,tr,created,seen) VALUES(?,?,?,?,?,?,?,?)').bind(code, kh, nick, col, lv, tr, t, 0).run();
+      await db.prepare('INSERT INTO players(code,kh,nick,col,lv,tr,created,seen) VALUES(?,?,?,?,?,?,?,?)').bind(code, kh, nick, col, lv, tr, t, t).run();
     } catch (e) {
       return J({ ok: false, e: 'codigo' }, 409);
     }
@@ -809,6 +815,56 @@ async function saveRoute(path, req, db) {
   return J({ ok: false, e: 'rota' }, 404);
 }
 
+// ---------- painel do dono (cabeçalho x-painel = PAINEL_SENHA) ----------
+async function admOk(req, env) {
+  const k = req.headers.get('x-painel') || '';
+  if (!env.PAINEL_SENHA || k.length < 8) return false;
+  const [a, b] = await Promise.all([sha('pn:' + k), sha('pn:' + env.PAINEL_SENHA)]);
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function admRoute(path, req, env, db) {
+  const ip = await sha('ip:' + ipOf(req));
+  const lk = 'adm:' + ip;
+  const bl = await db.prepare('SELECT n, exp FROM lim WHERE k=?').bind(lk).first();
+  if (bl && bl.exp > now() && bl.n >= 20) return J({ ok: false, e: 'limite' }, 429);
+  if (!(await admOk(req, env))) {
+    await limit(db, lk, 20, 900000);
+    return J({ ok: false, e: 'senha' }, 401);
+  }
+  if (path !== 'adm/stats') return J({ ok: false, e: 'rota' }, 404);
+  const t = now(), H = 3600000, D = 24 * H, OFF = 3 * H; // dias no horário de Brasília
+  const hoje = Math.floor((t - OFF) / D) * D + OFF;
+  const V = "kh<>'apagado'";
+  const [tot, rec, nov, dias, pg] = await db.batch([
+    db.prepare(`SELECT COUNT(*) total,
+      SUM(seen>?) on10, SUM(seen>?) a24, SUM(seen>?) a7,
+      SUM(created>=?) nhoje, SUM(created>?) n7, COUNT(fd) fd,
+      (SELECT COUNT(DISTINCT code) FROM ids) contas, (SELECT COUNT(*) FROM clans) clas
+      FROM players WHERE ${V}`).bind(t - 600000, t - D, t - 7 * D, hoje, t - 7 * D),
+    db.prepare(`SELECT p.nick, p.lv, p.tr, p.fd, p.created, p.seen, c.name clan, (SELECT COUNT(*) FROM ids i WHERE i.code=p.code) acc
+      FROM players p LEFT JOIN clans c ON c.id=p.clan WHERE ${V} ORDER BY p.seen DESC LIMIT 60`),
+    db.prepare(`SELECT nick, lv, fd, created, seen FROM players WHERE ${V} ORDER BY created DESC LIMIT 30`),
+    db.prepare(`SELECT CAST((created-?)/? AS INTEGER) d, COUNT(*) n FROM players WHERE ${V} AND created>=? GROUP BY d`).bind(OFF, D, hoje - 13 * D),
+    db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(amount),0) v FROM pays WHERE cred=1 AND rv=0`),
+  ]);
+  const x = (tot.results || [])[0] || {};
+  const base = Math.floor((hoje - OFF) / D);
+  const dm = Object.fromEntries((dias.results || []).map((r) => [r.d, r.n]));
+  const serie = [];
+  for (let i = 13; i >= 0; i--) serie.push({ dia: (base - i) * D + OFF, n: dm[base - i] || 0 });
+  const pr = (pg.results || [])[0] || {};
+  const n = (v) => Number(v) || 0;
+  return J({
+    ok: true, agora: t,
+    res: { total: n(x.total), on10: n(x.on10), a24: n(x.a24), a7: n(x.a7), nhoje: n(x.nhoje), n7: n(x.n7), fd: n(x.fd), fdMax: FOUNDERS, contas: n(x.contas), clas: n(x.clas), compras: n(pr.n), valor: n(pr.v) },
+    serie,
+    recentes: (rec.results || []).map((r) => ({ nick: r.nick, lv: n(r.lv), tr: n(r.tr), fd: r.fd, clan: r.clan || null, acc: n(r.acc) > 0, created: n(r.created), seen: n(r.seen) })),
+    novos: (nov.results || []).map((r) => ({ nick: r.nick, lv: n(r.lv), fd: r.fd, created: n(r.created), seen: n(r.seen) })),
+  });
+}
+
 export async function onRequest(ctx) {
   const { request: req, env } = ctx;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
@@ -824,6 +880,7 @@ export async function onRequest(ctx) {
     }
     if (path.startsWith('pay/')) return await payRoute(path, req, env, db, ctx);
     if (path === 'cfg') return J({ ok: true, gid: env.GOOGLE_CLIENT_ID || null });
+    if (path.startsWith('adm/')) return await admRoute(path, req, env, db);
     if (path.startsWith('acc/')) return await accRoute(path, req, env, db);
     if (path.startsWith('save/')) return await saveRoute(path, req, db);
     if (path === 'wal' || path === 'earn' || path === 'buy' || path === 'prem') {
