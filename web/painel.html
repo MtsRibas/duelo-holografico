@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel de feedback</title>
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="jogar/fonts/fonts.css">
+<style>
+:root{--bg:#0b1030;--card:#18205a;--card2:#1e2768;--ln:#2b3680;--fg:#f2f5ff;--mut:#a9b4e0;--cy:#3ee8ff;--go:#ffc233;--rd:#ff5c8a;--gr:#2fd46a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
+h1,h2{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:28px}
+.top a{color:var(--mut);font-weight:800;text-decoration:none;font-size:14px}
+.top .sp{flex:1}
+button,input,select{font:inherit;color:inherit}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-weight:900;cursor:pointer;background:var(--card2);border:1px solid var(--ln)}
+.btn:hover{border-color:var(--cy)}
+.btn.pri{background:linear-gradient(180deg,#ffd75a,#ffa61f);color:#3a2100;border:0}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:9px}
+.btn.del:hover{border-color:var(--rd);color:#ffb3c7}
+.login{max-width:380px;margin:12vh auto 0;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--ln);display:flex;flex-direction:column;gap:12px}
+.login input{padding:11px 12px;border-radius:11px;border:1px solid var(--ln);background:#0e1440}
+.err{color:#ffb3c7;font-weight:800;min-height:1.2em;margin:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--ln);background:transparent;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;color:var(--mut)}
+.chip.on{background:var(--cy);border-color:var(--cy);color:#04202a}
+.stats{color:var(--mut);font-size:13px;font-weight:700}
+.list{display:flex;flex-direction:column;gap:10px}
+.it{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--cy)}
+.it.bug{border-left-color:var(--rd)}.it.ideia{border-left-color:var(--go)}
+.it.lido{opacity:.55}
+.it .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mut);font-weight:700}
+.tag{padding:2px 8px;border-radius:7px;font-weight:900;font-size:11.5px;background:rgba(62,232,255,.18);color:#bff7ff}
+.bug .tag{background:rgba(255,92,138,.2);color:#ffc2d2}.ideia .tag{background:rgba(255,194,51,.2);color:#ffe3a1}
+.new{padding:2px 7px;border-radius:7px;background:var(--gr);color:#032a12;font-weight:900;font-size:11px}
+.it p{margin:8px 0;white-space:pre-wrap;word-break:break-word;font-size:15px}
+.it .ct{font-size:13px;color:#c9d4ff}
+.it .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--ln);border-radius:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000c;padding:9px 16px;border-radius:12px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><h1>Feedback dos jogadores</h1><span class="sp"></span><a href="./">← Site</a></div>
+ <form class="login" id="login" hidden>
+  <h2>Entrar no painel</h2>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Senha do painel" required>
+  <button class="btn pri" type="submit">Entrar</button>
+  <p class="err" id="err"></p>
+ </form>
+ <div id="app" hidden>
+  <div class="bar" id="flt">
+   <button class="chip on" data-f="todos">Todos</button>
+   <button class="chip" data-f="nao">Não lidos</button>
+   <button class="chip" data-f="bug">🐞 Problemas</button>
+   <button class="chip" data-f="ideia">💡 Ideias</button>
+   <button class="chip" data-f="outro">💬 Outros</button>
+   <span class="sp" style="flex:1"></span>
+   <button class="btn sm" id="cpAll" title="Copia os não lidos para colar no Claude">Copiar não lidos</button>
+   <button class="btn sm" id="rf">Atualizar</button>
+   <button class="btn sm" id="out">Sair</button>
+  </div>
+  <div class="stats" id="st"></div>
+  <div class="list" id="ls"></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API='https://holobeasts.pages.dev/api/feedback';
+const CAT={bug:'🐞 Problema',ideia:'💡 Ideia',outro:'💬 Outro'};
+const $=s=>document.querySelector(s);
+let KEY='',ITEMS=[],F='todos';
+try{KEY=sessionStorage.getItem('hb-painel')||''}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+async function call(method,q=''){const r=await fetch(API+q,{method,headers:{'x-painel':KEY}});const j=await r.json().catch(()=>({ok:false,e:'rede'}));if(r.status===401){logout('Senha incorreta.');throw new Error('senha')}if(!j.ok)throw new Error(j.e||'erro');return j}
+function logout(msg){KEY='';try{sessionStorage.removeItem('hb-painel')}catch(e){}$('#app').hidden=true;$('#login').hidden=false;$('#err').textContent=msg||''}
+async function load(){$('#st').textContent='Carregando…';try{const j=await call('GET');ITEMS=j.items;$('#login').hidden=true;$('#app').hidden=false;render()}catch(e){if(e.message!=='senha')$('#st').textContent='Erro ao carregar: '+e.message}}
+const fmt=ts=>new Date(ts).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+function txt(i){return `[${CAT[i.cat]||i.cat}] ${fmt(i.ts)} · ${i.n||'sem apelido'} · v${i.v||'?'} ${i.pl||''}${i.sc?' '+i.sc:''}\n${i.t}${i.ct?`\n(contato: ${i.ct})`:''}`}
+function render(){
+ const L=ITEMS.filter(i=>F==='todos'||(F==='nao'?!i.lido:i.cat===F));
+ const nl=ITEMS.filter(i=>!i.lido).length;
+ $('#st').textContent=`${ITEMS.length} feedback(s) · ${nl} não lido(s)`;
+ $('#ls').innerHTML=L.length?L.map(i=>`<div class="it ${esc(i.cat)}${i.lido?' lido':''}" data-id="${esc(i.id)}">
+  <div class="hd"><span class="tag">${CAT[i.cat]||esc(i.cat)}</span>${i.lido?'':'<span class="new">NOVO</span>'}<span>${esc(fmt(i.ts))}</span><span>· ${esc(i.n||'sem apelido')}</span><span>· v${esc(i.v||'?')} ${esc(i.pl||'')} ${esc(i.sc||'')}</span></div>
+  <p>${esc(i.t)}</p>${i.ct?`<div class="ct">Contato: ${esc(i.ct)}</div>`:''}
+  <div class="ac"><button class="btn sm" data-a="lido">${i.lido?'Marcar como não lido':'Marcar como lido'}</button><button class="btn sm" data-a="cp">Copiar</button><button class="btn sm del" data-a="del">Apagar</button></div></div>`).join(''):'<div class="empty">Nenhum feedback aqui ainda.</div>';
+}
+$('#login').addEventListener('submit',e=>{e.preventDefault();KEY=$('#pw').value.trim();try{sessionStorage.setItem('hb-painel',KEY)}catch(x){}$('#err').textContent='';load()});
+$('#flt').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;F=c.dataset.f;document.querySelectorAll('#flt .chip').forEach(x=>x.classList.toggle('on',x===c));render()});
+$('#rf').onclick=load;$('#out').onclick=()=>logout('');
+$('#cpAll').onclick=async()=>{const L=ITEMS.filter(i=>!i.lido);if(!L.length)return toast('Nada novo para copiar');await navigator.clipboard.writeText('Feedback dos jogadores do Holobeasts:\n\n'+L.map(txt).join('\n\n---\n\n'));toast(L.length+' copiado(s)')};
+$('#ls').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const el=b.closest('.it'),id=el.dataset.id,i=ITEMS.find(x=>x.id===id);if(!i)return;
+ try{if(b.dataset.a==='cp'){await navigator.clipboard.writeText(txt(i));toast('Copiado')}
+ else if(b.dataset.a==='lido'){await call('PATCH','?id='+encodeURIComponent(id)+'&lido='+(i.lido?0:1));i.lido=!i.lido;render()}
+ else if(b.dataset.a==='del'){if(!confirm('Apagar este feedback?'))return;await call('DELETE','?id='+encodeURIComponent(id));ITEMS=ITEMS.filter(x=>x.id!==id);render();toast('Apagado')}}catch(x){if(x.message!=='senha')toast('Erro: '+x.message)}});
+if(KEY)load();else $('#login').hidden=false;
+</script>
+</body>
+</html>
