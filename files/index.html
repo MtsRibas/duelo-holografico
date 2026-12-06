@@ -2162,6 +2162,201 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
 .fb-err{color:#ffb3c7;font-weight:800;font-size:13.5px;min-height:0}
 .fb-err:empty{display:none}
 
+/* ===== v28: cristais, loja, passe premium, clãs, Fundador ===== */
+svg.gem{width:18px;height:18px;flex:none;vertical-align:-3px;fill:initial;stroke:initial}
+.tb-chip.cr28{gap:6px;padding:0 6px 0 9px!important;flex:none}
+.tb-chip.cr28 b{min-width:1ch}
+.tb-chip.cr28 svg.gem{width:22px;height:22px;fill:initial!important;stroke:initial!important;filter:drop-shadow(0 0 5px rgba(94,240,255,.55))}
+.tb-chip.cr28 em{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:400 18px/1 var(--disp);font-style:normal;color:#fff;background:linear-gradient(180deg,#7dff8a,#2fbf45);border:2px solid var(--ol);text-shadow:var(--tso-s)}
+@media (max-width:520px){.tb-chip.pw{display:none!important}}
+/* botões laterais da direita (Loja e Clã) */
+.lb-side.r28{grid-area:r;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:14px}
+.sbtn.shopbtn i{background:linear-gradient(180deg,#ffe066,#f5a000)!important}
+.sbtn.clanbtn i{background:linear-gradient(180deg,#6fe3a0,#1f9e63)!important}
+.sbtn svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbtn.clanbtn svg path:first-child{fill:rgba(255,255,255,.18)}
+.sbtn [data-cln]{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;display:grid;place-items:center;background:#ff4d6d;color:#fff;font:400 13px/1 var(--disp);font-style:normal;border:2px solid var(--ol)}
+.sbtn [data-cln][hidden]{display:none}
+@media (max-width:860px){
+ .lb-side.r28{position:absolute;right:10px;top:58px;z-index:3;gap:10px;grid-area:auto}
+ .lb-side.r28 .sbtn{width:66px;max-width:66px;padding:7px 4px 6px;border-radius:16px;gap:3px;flex:none;animation:none}
+ .lb-side.r28 .sbtn i{width:36px;height:36px;border-radius:11px}
+ .lb-side.r28 .sbtn i svg{width:22px;height:22px}
+ .lb-side.r28 .sbtn b{font-size:13px}
+}
+/* selo Fundador */
+.fd-tag{display:inline-flex;align-items:center;gap:4px;margin:4px 0 2px;padding:3px 10px 3px 8px;border-radius:999px;font:400 13px/1.2 var(--disp);color:#05332c;background:linear-gradient(90deg,#ffe58a,#5ff5dc);border:2px solid var(--ol);text-shadow:none;white-space:nowrap}
+.fd-tag::before{content:'★';color:#b07600}
+.fd-tag.sm{font-size:11px;padding:1px 7px 1px 6px;margin:0 0 0 4px;vertical-align:1px}
+.ph .fd-tag{display:flex;width:max-content}
+.acc28{display:flex;flex-direction:column;gap:6px}
+.acc28 .row{justify-content:flex-start;flex-wrap:wrap}
+.acc-code{display:block;padding:12px;border-radius:12px;background:rgba(5,12,40,.6);border:2px solid var(--ol);font:700 14px/1.5 ui-monospace,Consolas,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;text-align:center;color:#bff7ff}
+.acc-in{width:100%;padding:11px 12px;border-radius:12px;border:2px solid var(--ol);background:rgba(5,12,40,.6);color:#fff;font:700 14px ui-monospace,Consolas,monospace;margin:6px 0 10px}
+/* loja */
+.box.sh28{width:min(980px,96vw);max-height:min(860px,94svh);display:flex;flex-direction:column;padding:16px 18px 14px}
+.sh-h{display:flex;align-items:center;justify-content:center;gap:14px;padding-right:44px;padding-left:44px}
+.sh-h h2{margin:0}
+.sh-bal{display:flex;align-items:center;gap:6px;height:38px;padding:0 6px 0 10px;border-radius:19px;border:3px solid var(--ol);background:rgba(6,14,40,.55);color:#fff;cursor:pointer;font:400 19px var(--disp);text-shadow:var(--tso-s)}
+.sh-bal svg.gem{width:22px;height:22px}
+.sh-bal em{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:400 18px/1 var(--disp);font-style:normal;background:linear-gradient(180deg,#7dff8a,#2fbf45);border:2px solid var(--ol)}
+.sh-tabs,.cl-tabs{justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.sh-tabs button,.cl-tabs button{flex:0 0 auto}
+.sh-body{overflow-y:auto;flex:1;min-height:0;padding:2px 4px 6px;margin:0 -4px}
+.sh-sec{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;font:400 19px var(--disp);color:#fff;text-shadow:var(--tso-s)}
+.sh-sec small{font:700 12.5px Nunito,sans-serif;text-shadow:none}
+.sh-sec em{font:400 14px var(--disp);font-style:normal;padding:1px 8px;border-radius:8px;background:#ff4d6d;border:2px solid var(--ol)}
+.sh-top{margin:6px 2px 10px}
+.sh-prem{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:3px solid var(--ol);background:linear-gradient(110deg,#ffcf3a,#ff8a1f 55%,#e0457b);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 4px 0 rgba(5,10,30,.5)}
+.sh-prem>div:nth-child(2){flex:1;min-width:0}
+.sh-prem small{color:#4a1d00;font-weight:800}
+.sh-prem b{display:block;font:400 24px var(--disp);color:#fff;text-shadow:var(--tso)}
+.sh-prem p{margin:2px 0 0;color:#3b1600;font-weight:800;font-size:14px}
+.sh-pri{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;font:400 34px/1 var(--disp);color:#fff;text-shadow:var(--tso);background:linear-gradient(180deg,#ffe76a,#f59a00);border:3px solid var(--ol)}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.sh-grid.one{grid-template-columns:minmax(0,220px)}
+.sh-it2{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 8px 10px;border-radius:14px;border:3px solid var(--ol);background:radial-gradient(90% 60% at 50% 30%,rgba(120,220,255,.25),rgba(5,12,40,.35)),#24519f;color:#fff;cursor:pointer;text-align:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 3px 0 rgba(5,10,30,.45);transition:transform .12s}
+.sh-it2:hover{transform:translateY(-2px)}
+.sh-it2 b{font:400 14.5px/1.15 var(--disp);text-shadow:var(--tso-s)}
+.sh-it2 small{font-size:11px}
+.sh-it2 i{display:flex;align-items:center;gap:3px;margin-top:5px;padding:4px 10px;border-radius:10px;font:400 16px/1 var(--disp);font-style:normal;background:linear-gradient(180deg,#5a7bd6,#2c4ea8);border:2px solid var(--ol);text-shadow:var(--tso-s)}
+.sh-it2 i s{opacity:.7;font-size:13px;margin-right:3px}
+.sh-it2 i.ok{background:#2fbf45;font-size:13px}
+.sh-it2.own{opacity:.8}
+.sh-im,.cv-im.hs{display:block;width:100%;aspect-ratio:4/5;max-height:170px;overflow:hidden;border-radius:10px}
+.sh-im img,.cv-im.hs img{width:100%;height:100%;object-fit:contain}
+.sh-im .pr-chest{margin:20px auto}
+.sh-chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sh-c{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;border:3px solid var(--ol);background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 55%,#1c3f8a),#1a3577);box-shadow:inset 0 3px 0 rgba(255,255,255,.22),0 4px 0 rgba(5,10,30,.5)}
+.sh-ct{display:flex;align-items:center;gap:8px}
+.sh-ct .pr-chest{width:54px;height:46px;flex:none;margin:0}
+.sh-ct b{font:400 17px var(--disp);text-shadow:var(--tso-s)}
+.sh-its{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;flex:1;align-content:start}
+.sh-x{--rk:var(--rc);position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:10px;border:2px solid var(--rk);background:rgba(5,12,40,.45)}
+.sh-x.r-r{--rk:var(--rr)}.sh-x.r-e{--rk:var(--re)}.sh-x.r-l{--rk:var(--rl)}
+.sh-x img,.sh-x svg,.sh-x .avt{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
+.sh-x i{font:700 10.5px/1.1 Nunito,sans-serif;font-style:normal;text-align:center;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-c>.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:5px}
+.sh-packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.sh-pk{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 8px 12px;border-radius:18px;border:3px solid var(--ol);background:radial-gradient(80% 55% at 50% 30%,rgba(94,240,255,.35),transparent),linear-gradient(180deg,#3b7ae6,#2353b3);color:#fff;cursor:pointer;box-shadow:inset 0 3px 0 rgba(255,255,255,.25),0 5px 0 rgba(5,10,30,.5);transition:transform .12s}
+.sh-pk:hover{transform:translateY(-3px)}
+.sh-pk.wait{opacity:.6;pointer-events:none}
+.sh-pk>em{position:absolute;top:-12px;padding:2px 10px;border-radius:9px;font:400 13px var(--disp);font-style:normal;background:#ff4d6d;border:2px solid var(--ol);text-shadow:var(--tso-s);white-space:nowrap}
+.sh-pk.hot{background:radial-gradient(80% 55% at 50% 30%,rgba(255,240,120,.45),transparent),linear-gradient(180deg,#a05cf0,#6a2fc0)}
+.sh-gems{display:flex;justify-content:center;align-items:flex-end;height:64px}
+.sh-gems svg.gem{width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(94,240,255,.6))}
+.sh-gems.n2 svg.gem:nth-child(2),.sh-gems.n3 svg.gem:nth-child(2){width:56px;height:56px;margin:0 -12px}
+.sh-gems.n3 svg.gem:nth-child(3){width:40px;height:40px}
+.sh-pk b{font:400 28px var(--disp);text-shadow:var(--tso)}
+.sh-pk small{font-size:12px;min-height:16px}
+.sh-pk i{margin-top:6px;padding:6px 14px;border-radius:12px;font:400 18px var(--disp);font-style:normal;background:linear-gradient(180deg,#7dff8a,#2fbf45);border:3px solid var(--ol);text-shadow:var(--tso-s)}
+.sh-info{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:rgba(5,12,40,.35);font-size:13.5px}
+.sh-info p{margin:4px 0}
+.box.shc{width:min(420px,94vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.shc-im{width:150px;max-width:60%;margin:4px auto 2px}
+.shc-im img{width:100%;border-radius:12px}
+.shc-im .pr-chest{margin:14px auto}
+.shc>b{font:400 20px var(--disp);text-shadow:var(--tso-s)}
+.shc .row .btn{display:inline-flex;align-items:center;gap:5px}
+/* passe premium */
+.ps-prem{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:12px 16px!important;background:linear-gradient(110deg,#ffcf3a,#ff8a1f 60%,#e0457b)!important}
+.ps-prem>div{flex:1;min-width:0}
+.ps-prem b{display:block;font:400 22px var(--disp);color:#fff;text-shadow:var(--tso)}
+.ps-prem span{color:#3b1600;font-weight:800;font-size:14px}
+.ps-prem .btn{display:inline-flex;align-items:center;gap:5px;flex:none}
+.ps-pro{font:400 13px var(--disp);font-style:normal;padding:1px 9px;border-radius:8px;background:linear-gradient(90deg,#ffe066,#ff9a1f);color:#3b1600;border:2px solid var(--ol);vertical-align:2px;text-shadow:none}
+.pr28 .pt-c{min-height:150px!important}
+.pr28 .pt-p{position:relative;width:calc(100% - 12px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 8px;border-radius:14px;border:3px solid var(--ol);background:linear-gradient(180deg,#ff9f43,#d9480f 70%,#b8325a);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 rgba(5,10,30,.5);min-height:118px;justify-content:space-between;text-align:center;color:#fff}
+.pr28 .pt-p b{font:400 13px/1.15 var(--disp);text-shadow:var(--tso-s)}
+.pr28 .pt-p .pt-s{font-size:11px;font-weight:800;color:#ffe9c7}
+.pr28 .pt-p.ready{background:linear-gradient(180deg,#ffe76a,#f5a000)}
+.pr28 .pt-p.ready .pt-s{color:#3b1600}
+.pr28 .pt-p.lock{filter:saturate(.45) brightness(.7)}
+.pr28 .pt-p.lock::after{content:'';position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:7px;border:2px solid var(--ol);background:#56668c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='11' width='14' height='10' rx='2' fill='%23fff'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E") center/13px no-repeat}
+.pr28 .pt-p.got{filter:saturate(.6) brightness(.85)}
+.pr28 .pt-p.ready{cursor:pointer;animation:pop 1.6s ease-in-out infinite;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 0 0 3px #fff6c2,0 4px 0 rgba(5,10,30,.5)}
+.pr28 .pt-p .pr-img.hs{width:62px;height:72px;overflow:hidden;border-radius:10px;background:rgba(5,12,40,.35)}
+.pr28 .pt-p .pr-img.hs img{width:100%;height:100%;object-fit:contain}
+.pr28 .pt-p .pr-chest{width:58px;height:50px}
+.pr-cp.cr b{display:flex;align-items:center;gap:3px;font:400 22px var(--disp);color:#fff;text-shadow:var(--tso-s)}
+.pr-cp.cr svg.gem{width:26px;height:26px}
+.pr28 .pt-rd{margin:6px 0}
+/* Visual > Duelistas */
+.cv-sk.fd{--rk:#5ff5dc}
+.cv-sk i.pr{display:flex;align-items:center;gap:3px;font:400 14px var(--disp);font-style:normal;color:#fff;text-shadow:var(--tso-s)}
+.cv-sk i.pr svg.gem{width:15px;height:15px}
+.hs-av .cv-ci img,.hs-av .cv-ci .avt{width:100%;height:100%;object-fit:cover}
+/* Fundador */
+.box.fd28{width:min(460px,94vw);text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:radial-gradient(90% 60% at 50% 0%,rgba(95,245,220,.45),transparent 70%),linear-gradient(180deg,#1f6f8a,#173e8a)!important}
+.fd28 small{font:400 15px var(--disp);color:#bff7ff;letter-spacing:.06em;text-transform:uppercase;position:relative}
+.fd28 h2{font-size:38px!important;margin:2px 0 4px;position:relative}
+.fd28 h2 b{color:#ffe066;-webkit-text-fill-color:#ffe066}
+.fd-im{width:170px;height:200px;position:relative}
+.fd-im img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px rgba(95,245,220,.6))}
+.fd28 ul{list-style:none;padding:0;margin:8px 0 12px;text-align:left;font-size:14.5px;position:relative}
+.fd28 li{position:relative;padding:3px 0 3px 24px}
+.fd28 li::before{content:'★';position:absolute;left:2px;top:2px;color:#ffe066;font-size:16px}
+.fd-rays{position:absolute;left:50%;top:-40%;width:160%;aspect-ratio:1;transform:translateX(-50%);background:repeating-conic-gradient(rgba(255,255,255,.08) 0 10deg,transparent 10deg 20deg);animation:fdSpin 30s linear infinite;pointer-events:none}
+@keyframes fdSpin{to{transform:translateX(-50%) rotate(360deg)}}
+/* clãs */
+.box.cl28{width:min(720px,96vw);height:min(760px,92svh);display:flex;flex-direction:column;padding:16px 18px 14px}
+.cl28>h2{margin:0 0 6px}
+.cl-load{flex:1;display:grid;place-items:center;color:var(--mut)}
+.cl-emb{--cc:#4ff0ff;width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:24px;font-style:normal;border-radius:14px;border:3px solid var(--ol);background:radial-gradient(70% 70% at 50% 35%,color-mix(in srgb,var(--cc) 80%,#fff),var(--cc) 60%,color-mix(in srgb,var(--cc) 60%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.cl-emb.big{width:64px;height:64px;font-size:36px;border-radius:18px}
+.cl-hd{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(5,12,40,.35)}
+.cl-ht{min-width:0;flex:1}
+.cl-ht b,.cl-ri b{font:400 20px var(--disp);text-shadow:var(--tso-s)}
+.cl-ht b em,.cl-ri b em{font-style:normal;color:#ffe066}
+.cl-ht span,.cl-ri span{display:block;font-size:12.5px;color:var(--mut)}
+.cl-ht p,.cl-ri p{margin:3px 0 0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-chat{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:8px 4px;border-radius:12px;background:rgba(5,12,40,.35)}
+.cl-0{text-align:center;margin:auto}
+.cm{max-width:82%;align-self:flex-start;padding:6px 10px 7px;border-radius:12px 12px 12px 4px;background:#2c5fc4;border:2px solid var(--ol)}
+.cm.me{align-self:flex-end;border-radius:12px 12px 4px 12px;background:#1f8f6a}
+.cm-h{display:flex;align-items:center;gap:6px;font-size:12px}
+.cm-h b{font:400 13.5px var(--disp);text-shadow:var(--tso-s)}
+.cm-h small{color:rgba(255,255,255,.7)}
+.cm-x{margin-left:auto;width:20px;height:20px;border-radius:6px;border:0;background:rgba(0,0,0,.25);color:#fff;font:900 12px/1 Nunito,sans-serif;cursor:pointer;opacity:.55}
+.cm-x:hover{opacity:1}
+.cm p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+.cm.sys{align-self:center;max-width:94%;padding:3px 10px;background:rgba(255,255,255,.1);border:0;border-radius:9px;font-size:12.5px;color:var(--mut)}
+.cm.duel{align-self:center;max-width:94%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:linear-gradient(90deg,#a05cf0,#e0457b);font-size:13.5px}
+.cl-send{display:flex;gap:8px;margin-top:8px}
+.cl-send input,.cl-q input,.cl-new input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:2px solid var(--ol);background:rgba(5,12,40,.6);color:#fff;font:700 15px Nunito,sans-serif}
+.cl-rule{margin:6px 2px 0;font-size:11.5px}
+.cl-mem,.cl-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+.cl-m,.cl-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(5,12,40,.35)}
+.cl-mi,.cl-ri{flex:1;min-width:0}
+.cl-mi b{font:400 16px var(--disp);text-shadow:var(--tso-s)}
+.cl-mi span{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mut)}
+.cl-mi .dot{width:9px;height:9px;border-radius:50%;background:#7a86a8;display:inline-block}
+.cl-m.on .dot{background:#3dff7a;box-shadow:0 0 6px #3dff7a}
+.cl-ld{font:400 11px var(--disp);font-style:normal;padding:1px 6px;border-radius:6px;background:#ffd23f;color:#3b1600;text-shadow:none;vertical-align:2px}
+.cl-ma{display:flex;gap:6px;flex:none}
+.cl-foot{margin-top:8px}
+.cl-q{display:flex;gap:8px;margin-bottom:8px}
+.cl-new{overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.cl-new .fld{display:flex;flex-direction:column;gap:4px}
+.cl-prev{display:flex;justify-content:center;margin:2px 0}
+.cl-embs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cl-embs button{aspect-ratio:1;border-radius:10px;border:2px solid var(--ol);background:rgba(5,12,40,.45);font-size:22px;cursor:pointer}
+.cl-embs button.on{background:#ffd23f;box-shadow:0 0 0 2px #fff}
+.empty28{margin:auto;text-align:center;padding:24px}
+.empty28 b{font:400 20px var(--disp);text-shadow:var(--tso-s)}
+@media (max-width:700px){
+ .sh-chs{grid-template-columns:1fr}
+ .sh-packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sh-prem{flex-wrap:wrap}.sh-prem .btn{width:100%;justify-content:center}
+ .ps-prem{flex-wrap:wrap}.ps-prem .btn{width:100%;justify-content:center}
+ .box.sh28,.box.cl28{padding:12px 12px 10px}
+ .sh-h{padding:0 40px 0 0;justify-content:flex-start}
+ .cl-embs{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+ .cl-embs button{font-size:18px}
+ .cm{max-width:92%}
+}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -2171,6 +2366,7 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
   <button class="tb-prof" data-a="prof" title="Seu perfil"><span class="lvring" id="tbRing"><i class="avt" id="tbAv">D</i><em id="tbLv">1</em></span><span class="tb-pi"><b id="tbNick">Duelista</b><u><i id="tbXp"></i></u></span></button>
   <div class="tb-tr" id="tbTr" title="Troféus do online: ganhe vencendo duelos online e suba de liga (Bronze, Prata, Ouro, Cristal e Lenda)."></div>
   <div class="tb-chip pw" title="Poder do seu deck: soma do nível das 6 criaturas. É usado para encontrar oponentes parecidos."><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b id="tbPw">600</b><span>Poder</span></div>
+  <button class="tb-chip cr28" data-a="shop" title="Cristais: compre skins, baús e o Passe Premium na Loja"><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="#5ef0ff" stroke="#0b3a66" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 9h18M12 21 8.5 9 12 3l3.5 6z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linejoin="round"/></svg><b data-cr>0</b><em>+</em></button>
   <button class="tb-chip boxbtn" data-a="boxes" title="Caixas para abrir"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 5h20v4H2zM12 5v15"/></svg><b data-boxn hidden>0</b><span>Caixas</span></button>
   <div class="grow"></div>
   <button class="tb-ic tb-fr" data-a="online" title="Amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.9-.2 5 1.4 5.6 4.6"/></svg><em id="tbOn">0</em></button>
@@ -2197,6 +2393,10 @@ input,select,textarea{border:3px solid var(--ol)!important;border-radius:12px!im
       <button class="lb-pass" data-a="pass"><span class="lp-t">Passe · Temporada 1</span><span class="lp-lv">Nv <b data-passlv>0</b></span><u><i data-passbar></i></u><em data-passn hidden>0</em></button>
       <div class="lb-news" id="lbNews"></div>
       <div class="show" id="mShow"><div class="fan" id="mFan"></div><div class="mcap" id="mCap"></div></div>
+    </div>
+    <div class="lb-side r28">
+      <button class="sbtn shopbtn" data-a="shop"><i><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 11H5.2z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg></i><b>Loja</b></button>
+      <button class="sbtn clanbtn" data-a="clan"><i><svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 3v6c0 4.8-3.2 8.6-7.5 10-4.3-1.4-7.5-5.2-7.5-10v-6z"/><path d="M12 7.5l1.4 2.8 3.1.4-2.2 2.1.5 3-2.8-1.4-2.8 1.4.5-3-2.2-2.1 3.1-.4z" fill="#fff" stroke="none"/></svg></i><b>Clã</b><em data-cln hidden>0</em></button>
     </div>
     <div class="lb-side r">
       <button class="sbtn passbtn" data-a="pass"><i><svg viewBox="0 0 24 24"><path d="M4 4h16v6a2 2 0 0 0 0 4v6H4v-6a2 2 0 0 0 0-4z"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 14l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg></i><b>Passe</b><span class="sb-bar"><i data-passbar></i></span><em data-passn hidden>0</em></button>
@@ -2393,7 +2593,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=27,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=28,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -2631,11 +2831,11 @@ function buildSprite(){
 
 /* ================= duelists & weapons ================= */
 const AVS=[
- {id:'rafa',n:'Rafa',cls:'Bárbaro',skin:'#9a6239',hair:'#18110d',st:'spiky',jk:'#1fb5c9',pt:'#1d2a3a',d:'Impulsivo, adora abrir o duelo atacando.'},
- {id:'iara',n:'Iara',cls:'Maga',skin:'#c68a5a',hair:'#120c0a',st:'long',jk:'#ff6f59',pt:'#2b2236',d:'Calculista, estuda cada local antes de mover.'},
- {id:'dante',n:'Dante',cls:'Cavaleiro',skin:'#f0c9a8',hair:'#e8ecf2',st:'swept',jk:'#7b4bd6',pt:'#1a1a24',d:'Colecionador de equipamentos raros.'},
- {id:'yumi',n:'Yumi',cls:'Ladina',skin:'#f5d4b8',hair:'#ff7ab8',st:'bob',jk:'#b6e04a',pt:'#20303a',d:'Rápida no scanner, mestre das magias.'},
- {id:'kael',n:'Kael',cls:'Andarilho encapuzado',skin:'#d9a77c',hair:'#2a1a10',st:'swept',jk:'#2f6b4a',pt:'#1d2420',d:'Silencioso, prefere surpreender o rival.'},
+ {id:'rafa',n:'Bran Garra-de-Urso',cls:'Bárbaro',skin:'#9a6239',hair:'#18110d',st:'spiky',jk:'#1fb5c9',pt:'#1d2a3a',d:'Criado entre ursos nas montanhas, adora abrir o duelo atacando.'},
+ {id:'iara',n:'Mirela das Brumas',cls:'Bruxa',skin:'#c68a5a',hair:'#120c0a',st:'long',jk:'#ff6f59',pt:'#2b2236',d:'Some na névoa e domina as magias como ninguém.'},
+ {id:'dante',n:'Sir Aldric',cls:'Cavaleiro',skin:'#f0c9a8',hair:'#e8ecf2',st:'swept',jk:'#7b4bd6',pt:'#1a1a24',d:'Veterano da antiga guarda real, coleciona equipamentos raros.'},
+ {id:'yumi',n:'Lyra Flecha-Verde',cls:'Patrulheira',skin:'#f5d4b8',hair:'#ff7ab8',st:'bob',jk:'#b6e04a',pt:'#20303a',d:'Vigia da floresta, rápida como as próprias flechas.'},
+ {id:'kael',n:'Fen Sombraviva',cls:'Ladino encapuzado',skin:'#d9a77c',hair:'#2a1a10',st:'swept',jk:'#2f6b4a',pt:'#1d2420',d:'Silencioso como a própria sombra, prefere surpreender o rival.'},
 ];
 const WEAP=[
  {id:'w1',n:'Espada Prismática',sh:'sword',g:'sword',fx:{pod:5},d:'+5 Poder em todas as criaturas'},
@@ -2919,7 +3119,7 @@ function mkMonster(c,planes,hand=1){
  try{monAcc(md,c,planes,I.sz)}catch(e){console.warn('acessório',c.id,e)}
  return md;
 }
-function mkHuman(av,planes,hand=1){
+function mkHuman0(av,planes,hand=1){
  const g=gReady(HERO_MDL[av.id]);
  if(!g){const md=buildHuman(av,planes,hand);md.rs=1;return md}
  const I=instGLB(g,1.9,planes),root=new THREE.Group(),body=new THREE.Group();body.add(I.mdl);root.add(body);
@@ -3001,7 +3201,7 @@ function a3open(stage,loc,P,X,ar){
   for(const [u,x] of [[P,-2.4],[X,2.4]]){
    const sd=S.g[u.side],av=AVS.find(a=>a.id===sd.hero)||AVS[0],hand=x<0?-1:1;
    const humP=new THREE.Plane(V3(0,-1,0),100),monP=new THREE.Plane(V3(0,1,0),-100);
-   const hum=mkHuman(av,[humP],hand),mon=skinMd(mkMonster(CARD[u.cid],[monP],hand),u.sk,[monP]);
+   const hum=mkHuman(av,[humP],hand,sd.hsk),mon=skinMd(mkMonster(CARD[u.cid],[monP],hand),u.sk,[monP]);
    attachWeapon(hum,sd.w,[humP],false);attachWeapon(mon,sd.w,[monP],true);
    const grp=new THREE.Group();grp.rotation.order='ZYX';grp.position.set(x,.15,0);grp.rotation.y=x<0?Math.PI/2:-Math.PI/2;grp.add(hum.root,mon.root);sc.add(grp);
    const halo=new THREE.Mesh(gg('halo',()=>new THREE.TorusGeometry(.9,.05,6,40)),new THREE.MeshBasicMaterial({color:u.side==='p'?'#4ff0ff':'#ff5c8a',transparent:true,opacity:.85}));halo.rotation.x=Math.PI/2;halo.position.y=.03;grp.add(halo);grp.add(arTag(u.side==='p',mon.root,hum.root));
@@ -3144,7 +3344,7 @@ function b3sync(reach,tg,sel){
 }
 function b3reset(){if(!B3.r)return;for(const o of B3.units.values()){B3.sc.remove(o.g);disposeObj(o.g)}B3.units.clear();for(const h of B3.heroes){B3.sc.remove(h.g);disposeObj(h.g)}B3.heroes=[];
  if(!S.g)return;
- for(const [side,x,z] of [['p',3.9,5.7],['a',-3.9,-5.7]]){const sd=S.g[side],av=AVS.find(a=>a.id===sd.hero)||AVS[0],hm=mkHuman(av,null,side==='p'?-1:1);attachWeapon(hm,sd.w,null,false);const gp=new THREE.Group();gp.add(hm.root);const ped=new THREE.Mesh(gg('ped',()=>new THREE.CylinderGeometry(.55,.65,.18,6)),new THREE.MeshStandardMaterial({color:'#0b1a22',emissive:side==='p'?'#0b5f6a':'#6a0b2a',emissiveIntensity:.6}));ped.position.y=-.09;gp.add(ped);gp.position.set(x,0,z);gp.rotation.y=Math.atan2(-x,-z);B3.sc.add(gp);B3.heroes.push({g:gp,m:hm,ph:Math.random()*6})}
+ for(const [side,x,z] of [['p',3.9,5.7],['a',-3.9,-5.7]]){const sd=S.g[side],av=AVS.find(a=>a.id===sd.hero)||AVS[0],hm=mkHuman(av,null,side==='p'?-1:1,sd.hsk);attachWeapon(hm,sd.w,null,false);const gp=new THREE.Group();gp.add(hm.root);const ped=new THREE.Mesh(gg('ped',()=>new THREE.CylinderGeometry(.55,.65,.18,6)),new THREE.MeshStandardMaterial({color:'#0b1a22',emissive:side==='p'?'#0b5f6a':'#6a0b2a',emissiveIntensity:.6}));ped.position.y=-.09;gp.add(ped);gp.position.set(x,0,z);gp.rotation.y=Math.atan2(-x,-z);B3.sc.add(gp);B3.heroes.push({g:gp,m:hm,ph:Math.random()*6})}
 }
 function b3loc(loc){if(!B3.r||!loc)return;const c=mix(LTH[loc.th].sky[0],'#050c11',.5);B3.sc.background.set(c);B3.sc.fog.color.set(c)}
 
@@ -3176,8 +3376,8 @@ function h3build(){
  for(const k of ['hum','mon'])if(H3[k]){H3.piv.remove(H3[k].root);disposeObj(H3[k].root);H3[k]=null}
  const av=AVS.find(a=>a.id===S.hero.av)||AVS[0];
  H3.humP=new THREE.Plane(V3(0,-1,0),100);H3.monP=new THREE.Plane(V3(0,1,0),-100);
- H3.hum=mkHuman(av,[H3.humP],-1);attachWeapon(H3.hum,S.hero.wp,[H3.humP],false);H3.hum.root.scale.setScalar(1.05);H3.piv.add(H3.hum.root);H3.form='hum';
- const key=av.id+'|'+S.hero.wp;if(H3.hum.ctl&&H3.key&&H3.key!==key)H3.hum.ctl.once(H3.key.split('|')[0]===av.id?'atk':'win');H3.key=key;
+ H3.hum=mkHuman(av,[H3.humP],-1,hsCur(av.id));attachWeapon(H3.hum,S.hero.wp,[H3.humP],false);H3.hum.root.scale.setScalar(1.05);H3.piv.add(H3.hum.root);H3.form='hum';
+ const key=av.id+'|'+S.hero.wp+'|'+(hsCur(av.id)||'');if(H3.hum.ctl&&H3.key&&H3.key!==key)H3.hum.ctl.once(H3.key.split('|')[0]===av.id?'atk':'win');H3.key=key;
  const miss=[HERO_MDL[av.id],'weapons'].filter(n=>!(n in AS.r));if(miss.length&&HAS3)need(miss,30000).then(()=>{if(S.screen==='hero'&&!H3.busy&&H3.key===key&&miss.some(n=>gReady(n))){H3.key=null;h3build()}});
  H3.parts.emit('holo',V3(0,1,0),30,1);
 }
@@ -4322,7 +4522,7 @@ function proResult(g,w){
  if(TUT.on&&!COL.tutBox){COL.tutBox=1;giveBox('comum','Presente por concluir o tutorial')}
  PROF.xp+=xp;if(g.net){win?PROF.ow++:PROF.ol++;trApply(g,win)}else{win?PROF.w++:PROF.l++}
  PROF.streak=win?(PROF.streak||0)+1:0;PROF.best=Math.max(PROF.best||0,PROF.streak);profSave();
- const after=lvOf(PROF.xp);let nb=0;for(let l=before+1;l<=after.lv;l++){giveBox(boxFor(l),`Recompensa do nível ${l}`);nb++}return {xp,up:after.lv>before,lv:after.lv,L:after,nb,train:!g.net};
+ const after=lvOf(PROF.xp);let nb=0;for(let l=before+1;l<=after.lv;l++){giveBox(boxFor(l),`Recompensa do nível ${l}`);crAdd(25,'nível '+l,true);nb++}return {xp,up:after.lv>before,lv:after.lv,L:after,nb,train:!g.net};
 }
 function xpLine(r){if(!r)return '';if(r.train)return `<div class="xpl tr"><b>+${r.pass|0} XP do Passe de Batalha</b><span>O treino não dá XP de perfil (isso vem do online), mas conta para o passe e para as missões.</span></div>`;return `<div class="xpl"><span>+${r.xp} XP</span><u><i style="width:${(r.L.cur/r.L.need*100).toFixed(0)}%"></i></u><b>${r.up?`Subiu para o nível ${r.lv}! +${r.nb} caixa${r.nb>1?'s':''}`:`Nível ${r.lv}`}</b></div>${r.pass?`<div class="xpl tr"><b>+${r.pass} XP do Passe de Batalha</b></div>`:''}${r.nb?'<div class="row" style="margin:-6px 0 14px"><button class="btn gold" data-a="boxes">Abrir caixa</button></div>':''}`}
 /* barra superior: aparece fora da partida */
@@ -4347,7 +4547,7 @@ function bootRun(){
 /* perfil */
 function profPanel(){
  const L=lvOf(PROF.xp),tot=PROF.w+PROF.l,otot=PROF.ow+PROF.ol;
- openModal(`<div class="box prof6"><button class="x" data-a="close" aria-label="Fechar">×</button><div class="ph">${avHTML(PROF.nick,PROF.col,'big')}<div><h2>${esc(PROF.nick)}</h2><div class="lvl">Nível ${L.lv}<u><i style="width:${(L.cur/L.need*100).toFixed(1)}%"></i></u><span>${L.cur} / ${L.need} XP</span></div></div></div>
+ openModal(`<div class="box prof6"><button class="x" data-a="close" aria-label="Fechar">×</button><div class="ph">${avHTML(PROF.nick,PROF.col,'big')}<div><h2>${esc(PROF.nick)}</h2>${fdTag()}<div class="lvl">Nível ${L.lv}<u><i style="width:${(L.cur/L.need*100).toFixed(1)}%"></i></u><span>${L.cur} / ${L.need} XP</span></div></div></div>
  <div class="pstats"><div><b>${PROF.w}</b><span>vitórias contra a IA</span></div><div><b>${tot?Math.round(PROF.w/tot*100):0}%</b><span>taxa de vitória</span></div><div><b>${PROF.ow}</b><span>vitórias online</span></div><div><b>${otot?Math.round(PROF.ow/otot*100):0}%</b><span>taxa online</span></div><div><b>${PROF.best||0}</b><span>maior sequência</span></div><div><b>${PROF.tr|0}</b><span>troféus · liga ${ligaOf(PROF.tr)[1]}</span></div></div>
  <div class="fcode"><span>Seu código de amigo</span><b id="pfCode">${PROF.code}</b><button class="btn" data-a="copycode">Copiar</button></div>
  <div class="row"><button class="btn" data-a="settings">Editar perfil</button><button class="btn pri" data-a="close">Fechar</button></div></div>`);
@@ -4357,7 +4557,7 @@ function settingsPanel(tab){
  tab=tab||'perfil';
  const T={perfil:'Perfil',audio:'Áudio',graf:'Gráficos',jogo:'Jogo',cred:'Créditos',priv:'Privacidade'};
  let body='';
- if(tab==='perfil')body=`<label class="fld"><span>Apelido</span><input id="stNick" maxlength="18" value="${esc(PROF.nick)}" autocomplete="off"></label><div class="fld"><span>Cor do avatar</span><div class="cols">${AVC.map((c,i)=>`<button class="cdot ${PROF.col===i?'on':''}" style="--ac:${c}" data-a="stcol" data-v="${i}" aria-label="Cor ${i+1}"></button>`).join('')}</div></div><div class="fld"><span>Código de amigo</span><div class="fcode sm"><b>${PROF.code}</b><button class="btn" data-a="copycode">Copiar</button></div></div>`;
+ if(tab==='perfil')body=`<label class="fld"><span>Apelido</span><input id="stNick" maxlength="18" value="${esc(PROF.nick)}" autocomplete="off"></label><div class="fld"><span>Cor do avatar</span><div class="cols">${AVC.map((c,i)=>`<button class="cdot ${PROF.col===i?'on':''}" style="--ac:${c}" data-a="stcol" data-v="${i}" aria-label="Cor ${i+1}"></button>`).join('')}</div></div><div class="fld"><span>Código de amigo</span><div class="fcode sm"><b>${PROF.code}</b><button class="btn" data-a="copycode">Copiar</button></div></div>${accHTML()}`;
  if(tab==='audio')body=`<label class="fld"><span>Música</span><input type="range" min="0" max="100" value="${Math.round(VOL.m*100)}" data-vol="m"><b>${Math.round(VOL.m*100)}%</b></label><label class="fld"><span>Efeitos</span><input type="range" min="0" max="100" value="${Math.round(VOL.s*100)}" data-vol="s"><b>${Math.round(VOL.s*100)}%</b></label><div class="fld"><span>Som</span><button class="btn" data-a="mute">${S.muted?'Ativar som':'Silenciar tudo'}</button></div><p class="mut sm">Músicas e efeitos sonoros livres (CC0 e CC-BY) do OpenGameArt e da Kenney. Autores e licenças na aba Créditos.</p>`;
  if(tab==='cred')body=credHTML();
  if(tab==='priv')body=privHTML();
@@ -4559,7 +4759,7 @@ function renderOnline(){
  </div></div>`;
 }
 /* ---------- partida ---------- */
-function mySetup(){syncForm();const d=S.deck;return {v:DH_VER,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,hero:S.hero.av,w:WP[S.hero.wp]?S.hero.wp:'w1',form:[...S.form],gform:[...S.gform],atq:[...d.atq],loc:[...d.loc],mug:[...d.mug],clv:colLvs(S.form),pw:deckPower(),tr:PROF.tr|0,sk:cosMySkins(S.form),seed:(Math.random()*2**31)|0}}
+function mySetup(){syncForm();const d=S.deck;return {v:DH_VER,n:clean(PROF.nick),col:PROF.col|0,lv:lvOf(PROF.xp).lv,hero:S.hero.av,w:WP[S.hero.wp]?S.hero.wp:'w1',form:[...S.form],gform:[...S.gform],atq:[...d.atq],loc:[...d.loc],mug:[...d.mug],clv:colLvs(S.form),pw:deckPower(),tr:PROF.tr|0,sk:cosMySkins(S.form),hsk:hsCur(S.hero.av)||'',seed:(Math.random()*2**31)|0}}
 function okSetup(s){const is=(a,t,n)=>Array.isArray(a)&&a.length===n&&a.every(id=>CARD[id]&&CARD[id].t===t);
  return s&&is(s.form,'cri',LIM.cri)&&Array.isArray(s.gform)&&s.gform.length===LIM.cri&&s.gform.every(id=>id==null||(CARD[id]&&CARD[id].t==='eq'))&&Array.isArray(s.atq)&&s.atq.length>=10&&s.atq.length<=30&&s.atq.every(id=>CARD[id]&&CARD[id].t==='atq')&&Array.isArray(s.loc)&&s.loc.length>=5&&s.loc.length<=15&&s.loc.every(id=>CARD[id]&&CARD[id].t==='loc')&&Array.isArray(s.mug)&&s.mug.length<=10&&s.mug.every(id=>CARD[id]&&CARD[id].t==='mug')&&Number.isInteger(s.seed)&&(s.clv==null||(typeof s.clv==='object'&&!Array.isArray(s.clv)&&Object.values(s.clv).every(x=>Number.isInteger(x)&&x>=1&&x<=5)))}
 async function netBegin(code,mid,host){
@@ -4596,7 +4796,7 @@ function newGameOnline(){
   p:{hero:me.hero,w:me.w,all:[...me.atq],atk:shuffle([...me.atq],R1),disc:[],hand:[],locs:shuffle([...me.loc],R1),li:0,mug:[...me.mug],R:R1},
   a:{hero:fh,w:fw,all:[...fo.atq],atk:shuffle([...fo.atq],R2),disc:[],hand:[],locs:shuffle([...fo.loc],R2),li:0,mug:[...fo.mug],R:R2},
   st:{p:{won:0,dmg:0},a:{won:0,dmg:0}},diff:1};
- dpApply(S.g);cosUnits(S.g,fo.sk&&typeof fo.sk==='object'?fo.sk:{});draw('p');draw('a');
+ dpApply(S.g);cosUnits(S.g,fo.sk&&typeof fo.sk==='object'?fo.sk:{});S.g.a.hsk=typeof fo.hsk==='string'&&SKN[fo.hsk]?fo.hsk:null;draw('p');draw('a');
  log(`Duelo online contra ${S.g.rivalName}. ${first==='p'?'Você começa.':'O rival começa.'}`);
  if(B3.r)b3reset();
  show('game');pushLobby();sfx('super');
@@ -4710,7 +4910,8 @@ function itemName(id){return CARD[id]?CARD[id].n:WP[id]?WP[id].n:(AVS.find(a=>a.
 function itemKind(id){return CARD[id]?(CARD[id].t==='cri'?'Criatura':'Equipamento'):WP[id]?'Arma':'Duelista'}
 function openBox(b){
  const B=BOX[b.t]||BOX.comum,out=[];
- for(let i=0;i<B.k;i++){const r=rollRar(B.w,i===0?B.min:null),id=rollItem(r),isCri=CARD[id]&&CARD[id].t==='cri',had=copiesOf(id),lv0=cardLvOf(id);
+ const FX=Array.isArray(b.fix)&&b.fix.length?b.fix.filter(x=>x&&x.id&&(CARD[x.id]||WP[x.id]||AVS.some(a=>a.id===x.id))):null;
+ for(let i=0;i<(FX?FX.length:B.k);i++){const r=FX?FX[i].r:rollRar(B.w,i===0?B.min:null),id=FX?FX[i].id:rollItem(r),isCri=CARD[id]&&CARD[id].t==='cri',had=copiesOf(id),lv0=cardLvOf(id);
   if(!had||isCri){COL.cards[id]=had+1;out.push({id,r,isNew:!had,lvUp:isCri&&cardLvOf(id)>lv0})}
   else{/* repetido que não evolui: vira 2 cópias da criatura de menor nível do seu deck */
    const tgt=[...(S.deck?S.deck.cri:[])].sort((a,b)=>cardLvOf(a)-cardLvOf(b)||copiesOf(a)-copiesOf(b)).find(x=>cardLvOf(x)<LVMAX)||START[0];const l0=cardLvOf(tgt);COL.cards[tgt]=copiesOf(tgt)+2;out.push({id,r,dup:tgt,lvUp:cardLvOf(tgt)>l0})}}
@@ -5007,10 +5208,10 @@ const PASS=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem('dh-pass')||'n
 function passSave(){try{localStorage.setItem('dh-pass',JSON.stringify(PASS))}catch(e){}}
 function passDaily(){const d=today();if(!PASS.daily||PASS.daily.d!==d){let h=0;for(const ch of d)h=(h*31+ch.charCodeAt(0))>>>0;const pool=[...MPOOL],m=[];while(m.length<3){h=(h*1103515245+12345)>>>0;m.push(pool.splice(h%pool.length,1)[0])}PASS.daily={d,m:m.map(x=>({id:x.id,p:0,c:0}))};passSave()}return PASS.daily}
 const passTier=()=>Math.min(PTIERS,Math.floor(PASS.xp/SEASON.per));
-const passReady=()=>{let n=0;for(let t=1;t<=passTier();t++)if(!PASS.got.includes(t))n++;return n+passDaily().m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g&&!x.c}).length};
+const passReady=()=>{let n=0;for(let t=1;t<=passTier();t++){if(!PASS.got.includes(t))n++;if(PASS.pr&&!(PASS.pg||[]).includes(t))n++}return n+passDaily().m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g&&!x.c}).length};
 function passAdd(xp,why){if(!xp)return;const t0=passTier();PASS.xp+=xp;passSave();const t1=passTier();if(t1>t0&&!window.DH_AUTOPLAY)setTimeout(()=>toast(`Passe de Batalha: nível ${t1}! Resgate sua recompensa.`),900);passBadge()}
 function passEv(k,n){if(!n)return;const D=passDaily();let ch=false;for(const x of D.m){const M=MPOOL.find(y=>y.id===x.id);if(M&&M.k===k&&x.p<M.g){x.p=Math.min(M.g,x.p+n);ch=true;if(x.p>=M.g&&!window.DH_AUTOPLAY)setTimeout(()=>toast(`Missão completa: ${M.n}`),400)}}if(ch){passSave();passBadge()}}
-function passMatch(g,w){passEv('play',1);if(w==='p')passEv('win',1);const xp=w==='p'?120:50;passAdd(xp+(g.st.p.won|0)*10);return xp+(g.st.p.won|0)*10}
+function passMatch(g,w){if(w==='p')crDaily();passEv('play',1);if(w==='p')passEv('win',1);const xp=w==='p'?120:50;passAdd(xp+(g.st.p.won|0)*10);return xp+(g.st.p.won|0)*10}
 function rwTxt(r){if(!r)return '';if(r.box)return BOX[r.box].n;if(r.cp)return `${r.cp} cópias de criatura`;if(r.it)return `${itemName(r.it)} (${itemKind(r.it)})`;return ''}
 function rwIcon(r){if(r.it)return `<div class="pr-img">${thumb(r.it)}</div>`;if(r.box)return `<div class="pr-chest t-${r.box}"></div>`;return `<div class="pr-cp"><b>+${r.cp}</b><span>cópias</span></div>`}
 function claimRw(r){
@@ -5022,7 +5223,7 @@ function claimRw(r){
 function passClaim(t){if(t<1||t>passTier()||PASS.got.includes(t))return null;PASS.got.push(t);passSave();const m=claimRw(PREW[t]);passBadge();return m}
 function passBadge(){const n=passReady();document.querySelectorAll('[data-passn]').forEach(e=>{e.textContent=n;e.hidden=!n});const t=passTier(),p=PASS.xp%SEASON.per;document.querySelectorAll('[data-passlv]').forEach(e=>e.textContent=t);document.querySelectorAll('[data-passbar]').forEach(e=>e.style.width=(t>=PTIERS?100:p)+'%')}
 function seasonDays(){return Math.max(0,Math.ceil((new Date(SEASON.end)-new Date())/864e5))}
-function renderPass(){
+function renderPassOld(){
  const el=$('#pBody');if(!el)return;const t=passTier(),cur=PASS.xp%SEASON.per,D=passDaily();
  const tiers=[];for(let i=1;i<=PTIERS;i++){const r=PREW[i],st=PASS.got.includes(i)?'got':i<=t?'ready':'lock',big=!!r.it;
   const fill=i<=t?100:i===t+1?Math.round(cur/SEASON.per*100):0;
@@ -5038,10 +5239,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  const H={
   pass:()=>{closeModal();show('pass');sfx('click')},
   pclaim:()=>{const m=passClaim(+v);if(m){sfx('super');toast(m);renderPass();lbUpd()}},
-  pclaimall:()=>{const ms=[];for(let i=1;i<=passTier();i++){const m=passClaim(i);if(m)ms.push(m)}const D=passDaily();for(const x of D.m){const M=MPOOL.find(y=>y.id===x.id);if(M&&x.p>=M.g&&!x.c){x.c=1;passSave();passAdd(M.xp)}}
+  pclaimall:()=>{const ms=[];for(let i=1;i<=passTier();i++){const m=passClaim(i);if(m)ms.push(m)}const D=passDaily();for(const x of D.m){const M=MPOOL.find(y=>y.id===x.id);if(M&&x.p>=M.g&&!x.c){x.c=1;passSave();passAdd(M.xp);crAdd(10,'missão',true);ms.push('+10 cristais da missão')}}
    for(let i=1;i<=passTier();i++){const m=passClaim(i);if(m)ms.push(m)}
+   for(let i=1;i<=passTier();i++){const m=premClaim(i);if(m)ms.push(m)}
    if(ms.length){sfx('super');openModal(`<div class="box"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Recompensas resgatadas</h2><ul class="pr-list">${ms.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><div class="row">${COL.boxes.length?`<button class="btn pri" data-a="boxes">Abrir caixas (${COL.boxes.length})</button>`:''}<button class="btn" data-a="close">Fechar</button></div></div>`)}else toast('Missões resgatadas.');renderPass();lbUpd()},
-  pmis:()=>{const D=passDaily(),x=D.m.find(y=>y.id===v),M=MPOOL.find(y=>y.id===v);if(x&&M&&x.p>=M.g&&!x.c){x.c=1;passSave();passAdd(M.xp);sfx('super');toast(`+${M.xp} XP do passe`);renderPass()}},
+  pmis:()=>{const D=passDaily(),x=D.m.find(y=>y.id===v),M=MPOOL.find(y=>y.id===v);if(x&&M&&x.p>=M.g&&!x.c){x.c=1;passSave();passAdd(M.xp);crAdd(10,'missão',true);sfx('super');toast(`+${M.xp} XP do passe e +10 cristais`);renderPass()}},
   freebox:()=>{freeBox();sfx('click');boxesPanel()},
  };
  if(H[a]){e.stopImmediatePropagation();H[a]()}
@@ -5071,7 +5273,7 @@ function msPoke(){
 }
 function lbNews(){
  const el=$('#lbNews');if(!el)return;const D=passDaily(),done=D.m.filter(x=>{const M=MPOOL.find(y=>y.id===x.id);return M&&x.p>=M.g}).length;
- const L=[`<b>Arena maior</b> no computador e <b>relatório do duelo</b> novo`,`<b>Troféus e ligas</b> no online`,`<b>Tempo de turno</b> e <b>emotes</b> nas partidas online`,`<b>Magias próprias</b> para cada criatura`,`<b>Jogo mais simples</b>: só a vantagem de elementos`,`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
+ const L=[`<b>Loja</b>: cristais, skins de duelista e baús com tudo à mostra`,`<b>Clãs</b>: crie ou entre em um, converse e desafie os membros`,`<b>Pacote Fundador</b> para os 100 primeiros jogadores`,`<b>Passe Premium</b> com 720 cristais e 6 skins`,`Duelistas com <b>nomes novos</b>`,`<b>Arena maior</b> no computador e <b>relatório do duelo</b> novo`,`<b>Troféus e ligas</b> no online`,`<b>Tempo de turno</b> e <b>emotes</b> nas partidas online`,`<b>Magias próprias</b> para cada criatura`,`<b>Jogo mais simples</b>: só a vantagem de elementos`,`<b>Visual novo</b>: botões, painéis e Passe de jogo de verdade`,`<b>Tabuleiro maior</b> com Rochas, Fontes e Altar`,`<b>Combate polido</b>: barras e golpes mais vivos`,`<b>Nomes novos</b>: criaturas com nomes curtos e fáceis`,`<b>Online mais rápido</b> para começar o duelo`,`<b>Fundos e skins</b>: personalize no botão Visual`,`<b>Visual mais limpo</b> em todas as telas`,`<b>Arte em cada carta</b>: ataques, magias, locais e itens com ilustração própria`,`<b>Créditos e privacidade</b> em Configurações`,`<b>Tudo na tela</b>: batalha e tabuleiro sem precisar rolar`,`<b>Cartas com cenário</b>: arraste para trocar e toque no + para adicionar`,`<b>Deck novo</b>: 6 criaturas com o duelista no centro`,`<b>Animações novas</b>: golpes variados, esquivas e comemorações para todos os monstros e duelistas`,`<b>Atualização automática</b>: o jogo agora se atualiza sozinho no Windows e no Android`,`<b>8 decks</b>: monte até 8 decks de 6 criaturas, cada um com seu duelista e a vantagem dele`,`<b>Sons novos</b>: efeitos gravados de verdade para cartas, golpes, magias, monstros e baús`,`<b>Baús 3D</b>: nova abertura de caixas com cartas para revelar uma a uma`,`<b>Nova Torre dos Desafios</b>: 10 andares, chefes e caixas de recompensa`,`<b>Golpe Supremo</b>: cada criatura tem um especial único que carrega com a Fúria`,`<b>Gráficos HD</b>: céus 4K, chãos com relevo e brilho nas arenas`,`<b>Caixas grátis</b> liberadas: abra quantas quiser enquanto o online enche`,`<b>Passe de Batalha</b> · temporada 1 termina em ${seasonDays()} dias`,`<b>Missões de hoje:</b> ${done} de 3 completas`,`<b>Treino</b> também dá XP do passe: vitória +120`,`<b>Dica:</b> ${pick(TIPS)}`,`<b>Novo:</b> troque 1 carta por duelo e fuja de lutas perdidas`];
  LB.news=(LB.news+1)%L.length;el.classList.remove('in');void el.offsetWidth;el.innerHTML=L[LB.news];el.classList.add('in');
 }
 function lbLive(){
@@ -5102,7 +5304,7 @@ async function cineVictory(g){
  const ring=new THREE.Mesh(gg('vc-ring',()=>new THREE.TorusGeometry(1.5,.05,6,48)),new THREE.MeshBasicMaterial({color:'#ffe06a'}));ring.rotation.x=Math.PI/2;ring.position.y=.37;sc.add(ring);
  const beams=[];for(let i=0;i<6;i++){const b=new THREE.Mesh(gg('vc-beam',()=>new THREE.CylinderGeometry(.05,.9,14,12,1,true)),new THREE.MeshBasicMaterial({color:i%2?'#ffd75e':'#9a7aff',transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));b.position.set((i-2.5)*2.6,7,-6);sc.add(b);beams.push(b)}
  /* duelista */
- const hm=mkHuman(av,null,1);attachWeapon(hm,g.p.w,null,false);hm.root.position.set(0,.35,0);sc.add(hm.root);
+ const hm=mkHuman(av,null,1,g.p.hsk);attachWeapon(hm,g.p.w,null,false);hm.root.position.set(0,.35,0);sc.add(hm.root);
  const ws=['win','raise'];const hloop=()=>{if(!hm.ctl)return 1.5;const k=ws[Math.floor(Math.random()*2)];return hm.ctl.once(k,{back:true})||1.2};let hNext=0;
  /* deck atrás, em arco */
  const mons=ids.map((id,i)=>{const n=ids.length,a=(i/(n-1||1)-.5)*Math.PI*.78,R=3.3;const md=skinMd(mkMonster(CARD[id],null,1),cosSk(id),null);const s=md.glb?Math.min(.8,1.55/md.h):.75;md.root.scale.multiplyScalar(s);
@@ -6195,15 +6397,15 @@ function credHTML(){
  <p class="lic"><b>MIT, ISC e BSD-3</b>: software livre; os avisos de copyright acompanham os arquivos do jogo. <code>${LIC19['MIT']}</code></p>
  <p class="lic">Nenhum autor listado aqui endossa este jogo.</p></div>`;
 }
-const PRIV19_DATA='6 de dezembro de 2026';
+const PRIV19_DATA='6 de dezembro de 2026, v28';
 function privHTML(){
  return `<div class="priv">
  <p class="upd">Última atualização: ${PRIV19_DATA}</p>
- <p>Este texto explica, de forma simples, quais dados o Holobeasts usa. O jogo não tem anúncios, não tem compras, não usa rastreadores e não pede seu nome real, e-mail ou telefone.</p>
+ <p>Este texto explica, de forma simples, quais dados o Holobeasts usa. O jogo não tem anúncios, não usa rastreadores e não pede seu nome real, e-mail ou telefone. Existem compras opcionais de cristais (a moeda do jogo), feitas pelo Mercado Pago.</p>
  <h4>1. O que fica no seu aparelho</h4>
  <p>Seu progresso é guardado só no armazenamento local deste aparelho (navegador ou app):</p>
- <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
- <p>Não existe conta nem servidor do jogo guardando esses dados. Se você apagar os dados do navegador ou desinstalar o app, o progresso é perdido.</p>
+ <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos, cristais e itens comprados na loja;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
+ <p>Esses dados não ficam em servidor. Se você apagar os dados do navegador ou desinstalar o app, o progresso é perdido (inclusive os cristais).</p>
  <h4>2. Jogar online</h4>
  <p>As partidas online usam a biblioteca PeerJS. Um servidor de sinalização (o público do PeerJS, <code>0.peerjs.com</code>, ou um servidor próprio do projeto) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN (por exemplo do Google e da Cloudflare) ajudam na conexão e, quando a conexão direta não é possível, podem repassar os dados da partida. O jogo baixa do GitHub a lista desses servidores (<code>net.json</code>).</p>
  <p>Quando você está online, o jogo envia aos outros jogadores e ao saguão: apelido, cor do avatar, código de amigo, nível, duelista escolhido, poder do deck, seu status (livre, na fila ou em partida), convites e até 40 códigos de amigo. Durante uma partida são enviados o seu deck e as suas jogadas.</p>
@@ -6212,10 +6414,15 @@ function privHTML(){
  <p>As versões para Windows e Android consultam o GitHub (<code>raw.githubusercontent.com</code>) para baixar atualizações. A versão para navegador fica hospedada no Cloudflare Pages (<code>holobeasts.pages.dev</code>) e no GitHub Pages (<code>gabriel01dev.github.io</code>) e carrega fontes do Google Fonts e bibliotecas do jsDelivr. Esses serviços recebem o seu IP como em qualquer acesso à internet e seguem as próprias políticas de privacidade.</p>
  <h4>Feedback</h4>
  <p>Se você usar <b>Enviar feedback</b>, o jogo envia o texto que você escreveu, o tipo (problema, ideia ou outro), seu apelido, a versão do jogo, o tipo de aparelho (Windows, Android ou navegador), o tamanho da tela e, se você preencher, o contato para resposta. Isso fica guardado no Cloudflare (serviço que hospeda o site) e só o criador do jogo lê. O endereço IP não é guardado (só é usado por 1 minuto para evitar envios em massa). Os feedbacks são apagados depois de analisados, ou em até 12 meses. Para pedir a remoção de um feedback, envie outro feedback pedindo isso.</p>
+ <h4>Conta do jogo, Fundadores e clãs</h4>
+ <p>Para o selo de Fundador, os clãs e a entrega de compras, o jogo cria uma conta simples no servidor do Holobeasts (Cloudflare, em <code>holobeasts.pages.dev</code>), sem e-mail nem senha. Ficam guardados: código de amigo, uma versão protegida (hash) da chave secreta criada pelo aparelho, apelido, cor do avatar, nível, troféus, número de Fundador, clã e hora do último acesso ao clã. Para evitar abuso do Pacote Fundador, guardamos também um código derivado do seu IP (hash), nunca o IP em si.</p>
+ <p>As mensagens do chat do clã ficam guardadas no servidor (as 200 mais recentes de cada clã) e são vistas pelos membros do clã. O autor e o líder podem apagá-las. Links são removidos e palavras ofensivas são escondidas. Mensagens denunciadas são enviadas ao criador do jogo pelo feedback. Clãs sem membros são apagados com as mensagens.</p>
+ <h4>Compras</h4>
+ <p>As compras de cristais são processadas pelo Mercado Pago (Pix ou cartão), que segue a própria política de privacidade. O jogo não recebe os dados do cartão nem do pagador: guarda só o número do pagamento, o pacote comprado, o valor, o código de amigo e a data, para entregar os cristais e resolver problemas, pelo tempo exigido por lei.</p>
  <h4>4. Crianças</h4>
- <p>O jogo não pede dados pessoais. Ainda assim, recomendamos que crianças joguem online com a orientação de um responsável e não usem o nome real como apelido.</p>
+ <p>O jogo não pede dados pessoais. Recomendamos que crianças e adolescentes joguem online e usem o chat do clã com a orientação de um responsável, e não usem o nome real como apelido. Compras devem ser feitas por um responsável. Os baús vendidos na loja mostram tudo o que vem dentro antes da compra.</p>
  <h4>5. Seus direitos (LGPD)</h4>
- <p>Como os dados ficam no seu aparelho, você tem controle total: pode ver, mudar o apelido a qualquer momento e apagar tudo com o botão abaixo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
+ <p>Os dados do aparelho ficam sob o seu controle: você pode ver, mudar o apelido a qualquer momento e apagar tudo com o botão abaixo. Para apagar a conta do servidor (clã, mensagens e selo), saia do clã e peça a remoção em <b>Enviar feedback</b>, informando seu código de amigo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
  <p>Esta política também está publicada em <code>gabriel01dev.github.io/duelo-holografico/privacidade.html</code>.</p>
  <h4>6. Mudanças</h4>
  <p>Se esta política mudar, a data acima será atualizada e a novidade aparecerá no jogo.</p>
@@ -6265,7 +6472,7 @@ function cosReq(q,cid){const s=cosStat();
  if(q.clv&&cid&&(!ownedCard(cid)||cardLvOf(cid)<q.clv))return `Criatura no nível ${q.clv}`;
  return '';}
 const bgOk=id=>{const b=BGS.find(x=>x.id===id);return !!b&&!cosReq(b.q)};
-const skOk=(cid,sk)=>!!SKN[sk]&&ownedCard(cid)&&!cosReq(SKN[sk].q,cid);
+const skOk=(cid,sk)=>!!SKN[sk]&&ownedCard(cid)&&(!cosReq(SKN[sk].q,cid)||COS.cown.includes(cid+':'+sk));
 const cosSk=cid=>{const s=COS.sk[cid];return s&&skOk(cid,s)?s:null};
 function cosMySkins(cids){const o={};for(const id of cids||[]){const s=cosSk(id);if(s)o[id]=s}return o}
 const cosSrc=p=>window.DH_SRC?window.DH_SRC(p):p;
@@ -6273,7 +6480,7 @@ const cosSrc=p=>window.DH_SRC?window.DH_SRC(p):p;
 function cosBgApply(){let el=document.getElementById('cosBg');if(!el){el=document.createElement('div');el.id='cosBg';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
  const id=bgOk(COS.bg)?COS.bg:'saguao';if(el.dataset.id!==id){el.dataset.id=id;el.style.backgroundImage=`url("${cosSrc('art/bg/'+id+'.webp')}")`}}
 /* unidades da partida: skins de cada lado */
-function cosUnits(g,foe){const R=Math.random;
+function cosUnits(g,foe){const R=Math.random;hsUnits(g,foe);
  for(const u of g.units){
   if(u.side==='p'){u.sk=cosSk(u.cid);continue}
   if(foe){const s=foe[u.cid];u.sk=typeof s==='string'&&SKN[s]?s:null;continue}
@@ -6286,15 +6493,15 @@ function skinMd(md,sk,planes){
  if(!md||!sk||!SKN[sk]||!window.THREE)return md;
  try{
   const T=THREE,mats=[];
-  const TGT={eclipse:'#5a32a8',glacial:'#a8dcff',magma:'#3a1c12',cristal:'#bff4ff',holo:'#ffffff',ouro:'#ffc23a'}[sk];
+  const TGT={eclipse:'#5a32a8',glacial:'#a8dcff',magma:'#3a1c12',cristal:'#bff4ff',holo:'#ffffff',ouro:'#ffc23a',fundador:'#20c9b2'}[sk];
   const tg=new T.Color(TGT);
   md.root.traverse(o=>{if(!o.isMesh||o.userData.skfx)return;const arr=Array.isArray(o.material);const ms=(arr?o.material:[o.material]).map(m0=>{if(!m0)return m0;const m=m0.clone();
-   const AMT={eclipse:.72,glacial:.82,magma:.88,cristal:.72,holo:.3,ouro:.92}[sk];
+   const AMT={eclipse:.72,glacial:.82,magma:.88,cristal:.72,holo:.3,ouro:.92,fundador:.42}[sk];
    if(m.color&&m.color.getHex()!==0x000000){const ob=m.onBeforeCompile;m.onBeforeCompile=(sh,rd)=>{if(ob)ob.call(m,sh,rd);sh.uniforms.skT={value:tg};sh.uniforms.skA={value:AMT};
     sh.fragmentShader=sh.fragmentShader.replace('void main() {','uniform vec3 skT;uniform float skA;\nvoid main() {').replace('#include <map_fragment>','#include <map_fragment>\n{float skl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,skT*(.3+skl*1.35),skA);}')};
     const ok=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):null;m.customProgramCacheKey=()=>(ok?ok():'')+'|sk20'}
-   if('metalness' in m){if(sk==='ouro'){m.metalness=.35;m.roughness=.32}else if(sk==='cristal'){m.metalness=.25;m.roughness=.1}else if(sk==='glacial'){m.roughness=.3}}
-   if(m.emissive){const E={eclipse:['#6a3aff',.28],glacial:['#4fc8ff',.14],magma:['#ff4a10',.3],cristal:['#6af0ff',.3],holo:['#ff3ad9',.55],ouro:['#ffb030',.28]}[sk];m.emissive.set(E[0]);m.emissiveIntensity=E[1]}
+   if('metalness' in m){if(sk==='ouro'||sk==='fundador'){m.metalness=.35;m.roughness=.32}else if(sk==='cristal'){m.metalness=.25;m.roughness=.1}else if(sk==='glacial'){m.roughness=.3}}
+   if(m.emissive){const E={eclipse:['#6a3aff',.28],glacial:['#4fc8ff',.14],magma:['#ff4a10',.3],cristal:['#6af0ff',.3],holo:['#ff3ad9',.55],ouro:['#ffb030',.28],fundador:['#12b5a0',.22]}[sk];m.emissive.set(E[0]);m.emissiveIntensity=E[1]}
    m.needsUpdate=true;mats.push(m);return m});o.material=arr?ms:ms[0]});
   const h=md.h||1.8,fx=new T.Group();fx.userData.skfx=1;md.root.add(fx);
   const add=(col,o)=>new T.PointsMaterial({map:skGlow(),color:col,size:o,transparent:true,depthWrite:false,blending:T.AdditiveBlending,clippingPlanes:planes||null,vertexColors:false});
@@ -6318,6 +6525,15 @@ function skinMd(md,sk,planes){
    const hr=new T.Mesh(new T.TorusGeometry(.9,.022,6,64),ringM('#ffd76a',.7));hr.rotation.x=Math.PI/2;hr.position.y=h*.5;hr.userData.skfx=1;fx.add(hr);
    const fl=new T.Mesh(new T.CircleGeometry(1.05,40),ringM('#ffb42a',.32));fl.rotation.x=-Math.PI/2;fl.position.y=.03;fl.userData.skfx=1;fx.add(fl);
    tick=t=>{const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i];a.setXYZ(i,d[0],(d[1]+t*(.3+d[3]*.4))%(h*1.2),d[2])}a.needsUpdate=true;gl.material.opacity=.35+.12*Math.sin(t*2);hr.position.y=h*(.15+.7*((t*.25)%1));hr.material.opacity=.7*(1-((t*.25)%1));fl.material.opacity=.25+.1*Math.sin(t*2.4)}}
+  if(sk==='fundador'){const P=mkPts(36,'#ffd76a',.13,i=>[0,0,0,i/36*6.283,Math.random()*h]);const Q=mkPts(20,'#5ff5dc',.15,i=>[(Math.random()-.5)*1.3,Math.random()*h,(Math.random()-.5)*1,Math.random()]);
+   const cr=new T.Mesh(new T.TorusGeometry(.34,.03,6,40),ringM('#ffd76a',.85));cr.rotation.x=Math.PI/2;cr.position.y=h+.18;cr.userData.skfx=1;fx.add(cr);
+   const gm=[];for(let k=0;k<5;k++){const g2=new T.Mesh(new T.OctahedronGeometry(.06,0),ringM(k%2?'#5ff5dc':'#ffd76a',.95));g2.userData.skfx=1;fx.add(g2);gm.push(g2)}
+   const fl=new T.Mesh(new T.RingGeometry(.75,1.05,48),ringM('#2fe0c8',.4));fl.rotation.x=-Math.PI/2;fl.position.y=.03;fl.userData.skfx=1;fx.add(fl);
+   const gl=new T.Sprite(new T.SpriteMaterial({map:skGlow(),color:'#3ff0d0',transparent:true,opacity:.3,blending:T.AdditiveBlending,depthWrite:false,clippingPlanes:planes||null}));gl.scale.set(h*1.5,h*1.5,1);gl.position.set(0,h*.55,-.4);gl.userData.skfx=1;fx.add(gl);
+   tick=t=>{const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){const d=P.userData.d[i],aa=d[3]+t*.7;a.setXYZ(i,Math.cos(aa)*.85,(d[4]+t*.3)%h,Math.sin(aa)*.65)}a.needsUpdate=true;
+    const b=Q.geometry.attributes.position;for(let i=0;i<b.count;i++){const d=Q.userData.d[i];b.setXYZ(i,d[0],(d[1]+t*(.25+d[3]*.3))%h,d[2])}b.needsUpdate=true;
+    cr.rotation.z=t*.8;cr.position.y=h+.18+Math.sin(t*2)*.04;gm.forEach((g2,k)=>{const aa=t*.8+k*1.2566;g2.position.set(Math.cos(aa)*.34,h+.26+Math.sin(t*2)*.04,Math.sin(aa)*.34);g2.rotation.y=t*2});
+    fl.rotation.z=t*.3;fl.material.opacity=.3+.12*Math.sin(t*2.2);gl.material.opacity=.24+.08*Math.sin(t*1.7)}}
   if(tick){const host=fx.children.find(o=>o.isPoints);if(host){host.onBeforeRender=()=>{try{tick((performance.now()-t0)/1000)}catch(e){}};tick(0)}}
   md.sk=sk;md.skMats=mats;
  }catch(e){console.warn('skin',sk,e)}
@@ -6326,13 +6542,14 @@ function skinMd(md,sk,planes){
 const CV={tab:'bg',cid:null};
 function cosOpen(tab,cid){CV.tab=tab||CV.tab||'bg';if(cid)CV.cid=cid;if(!CV.cid||!ownedCard(CV.cid))CV.cid=(S.deck&&S.deck.cri.find(ownedCard))||CRI.find(c=>ownedCard(c.id)).id;openModal(cosHTML());sfx('click')}
 function cosHTML(){
- const tabs=`<div class="stabs cv-tabs"><button class="${CV.tab==='bg'?'on':''}" data-a="cvtab" data-v="bg">Fundos</button><button class="${CV.tab==='sk'?'on':''}" data-a="cvtab" data-v="sk">Skins</button></div>`;
+ const tabs=`<div class="stabs cv-tabs"><button class="${CV.tab==='bg'?'on':''}" data-a="cvtab" data-v="bg">Fundos</button><button class="${CV.tab==='sk'?'on':''}" data-a="cvtab" data-v="sk">Criaturas</button><button class="${CV.tab==='hs'?'on':''}" data-a="cvtab" data-v="hs">Duelistas</button></div>`;
  let body='';
  if(CV.tab==='bg'){body=`<div class="cv-bgs">${BGS.map(b=>{const why=cosReq(b.q),on=COS.bg===b.id;return `<button class="cv-bg ${on?'on':''} ${why?'lock':''}" data-a="cvbg" data-v="${b.id}" ${why?'aria-disabled="true"':''}><img src="${cosSrc('art/bg/'+b.id+'-t.webp')}" alt="" loading="lazy" draggable="false"><b>${esc(b.n)}</b>${why?`<i>🔒 ${esc(why)}</i>`:on?'<i class="ok">Em uso</i>':''}</button>`}).join('')}</div>`}
+ else if(CV.tab==='hs'){body=hsTabHTML()}
  else{const own=CRI.filter(c=>ownedCard(c.id));const c=CARD[CV.cid];const cur=COS.sk[CV.cid]||'';
   body=`<div class="cv-cri">${own.map(x=>`<button class="cv-ci ${x.id===CV.cid?'on':''}" data-a="cvcri" data-v="${x.id}" title="${esc(x.n)}">${kArt(x.id)}${COS.sk[x.id]&&cosSk(x.id)?`<i class="r-${SKN[COS.sk[x.id]].r}"></i>`:''}</button>`).join('')}</div>
   <h3 class="cv-n">${esc(c.n)}</h3>
-  <div class="cv-sks">${[{id:'',n:'Padrão',r:'c',q:{},d:'Visual original'},...SKINS].map(s=>{const why=s.id?cosReq(s.q,CV.cid):'',on=cur===s.id||(!s.id&&!cosSk(CV.cid));return `<button class="cv-sk r-${s.r} ${on?'on':''} ${why?'lock':''}" data-a="cvsk" data-v="${s.id}" ${why?'aria-disabled="true"':''}><span class="cv-im"><img src="${cosSrc('art/s/'+CV.cid+(s.id?'-'+s.id:'')+'.webp')}" alt="" loading="lazy" draggable="false" onerror="this.style.visibility='hidden'"></span><b>${esc(s.n)}</b><small>${s.id?RAR[s.r].n:'Original'}</small>${why?`<i>🔒 ${esc(why)}</i>`:on?'<i class="ok">Em uso</i>':''}</button>`}).join('')}</div>`}
+  <div class="cv-sks">${[{id:'',n:'Padrão',r:'c',q:{},d:'Visual original'},...SKINS].map(s=>{const why=s.id&&!skOk(CV.cid,s.id)?cosReq(s.q,CV.cid):'',on=cur===s.id||(!s.id&&!cosSk(CV.cid));return `<button class="cv-sk r-${s.r} ${on?'on':''} ${why?'lock':''}" data-a="cvsk" data-v="${s.id}" ${why?'aria-disabled="true"':''}><span class="cv-im"><img src="${cosSrc('art/s/'+CV.cid+(s.id?'-'+s.id:'')+'.webp')}" alt="" loading="lazy" draggable="false" onerror="this.style.visibility='hidden'"></span><b>${esc(s.n)}</b><small>${s.id?RAR[s.r].n:'Original'}</small>${why?`<i>🔒 ${esc(why)}<br>ou ${GEM}${CSP[s.r]}</i>`:on?'<i class="ok">Em uso</i>':''}</button>`}).join('')}</div>`}
  return `<div class="box cv"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Visual</h2>${tabs}<div class="cv-body">${body}</div><div class="row"><button class="btn pri" data-a="close">Concluir</button></div></div>`}
 function cosRefresh(){const m=document.querySelector('.box.cv');if(m){const sc=m.querySelector('.cv-body')?.scrollTop||0;openModal(cosHTML());const b=document.querySelector('.box.cv .cv-body');if(b)b.scrollTop=sc}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
@@ -6342,7 +6559,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   cvtab:()=>{CV.tab=v;cosRefresh();sfx('click')},
   cvcri:()=>{CV.cid=v;cosRefresh();sfx('click')},
   cvbg:()=>{const bg=BGS.find(x=>x.id===v);const why=bg&&cosReq(bg.q);if(why){toast('Bloqueado: '+why);sfx('deny');return}COS.bg=v;cosSave();cosBgApply();cosRefresh();sfx('click')},
-  cvsk:()=>{if(v){const why=cosReq(SKN[v].q,CV.cid);if(why){toast('Bloqueada: '+why);sfx('deny');return}COS.sk[CV.cid]=v}else delete COS.sk[CV.cid];cosSave();cosRefresh();sfx(v&&SKN[v].r!=='r'?'gem':'click');try{if(typeof MS!=='undefined'){MS.last='';MS.next=0}}catch(er){}},
+  cvsk:()=>{if(v){const why=skOk(CV.cid,v)?'':cosReq(SKN[v].q,CV.cid);if(why){buyItem('cs:'+CV.cid+':'+v,()=>cosOpen('sk'));return}COS.sk[CV.cid]=v}else delete COS.sk[CV.cid];cosSave();cosRefresh();sfx(v&&SKN[v].r!=='r'?'gem':'click');try{if(typeof MS!=='undefined'){MS.last='';MS.next=0}}catch(er){}},
  };
  if(H[a]){e.preventDefault();e.stopImmediatePropagation();H[a]()}
 },true);
@@ -6651,6 +6868,354 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a==='fbsend'){e.stopImmediatePropagation();fbSend()}
 },true);
 
+/* ===== v28: skins de duelista, cristais, loja, passe premium, conta, Fundadores e clãs ===== */
+const API28=(window.DH_API||'https://holobeasts.pages.dev/api/v1');
+const GEM='<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="#5ef0ff" stroke="#0b3a66" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 9h18M12 21 8.5 9 12 3l3.5 6z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+const fmtN=n=>(n|0).toLocaleString('pt-BR');
+function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const r=new Uint32Array(6);crypto.getRandomValues(r);let c='';r.forEach(x=>c+=A[x%A.length]);return 'DH-'+c}
+
+/* ---------- skins de duelista ---------- */
+SKN.fundador={id:'fundador',n:'Fundador',r:'l',q:{},d:'Exclusiva dos 100 primeiros jogadores'};
+const HSK=['eclipse','glacial','magma','cristal','holo','ouro'];
+const HSP={r:250,e:450,l:750},CSP={r:120,e:240,l:480},CHP={comum:80,rara:200,lendaria:500},PR_PRICE=500;
+const hsPrice=sk=>HSP[SKN[sk].r];
+const dsPrice=sk=>Math.round(hsPrice(sk)*.7/10)*10;
+COS.hs=COS.hs&&typeof COS.hs==='object'?COS.hs:{};COS.hown=Array.isArray(COS.hown)?COS.hown:[];COS.cown=Array.isArray(COS.cown)?COS.cown:[];
+const hsOwn=(av,sk)=>!sk||(sk==='fundador'?!!ACC.fd:COS.hown.includes(av+':'+sk));
+const hsCur=av=>{const s=COS.hs[av];return s&&SKN[s]&&hsOwn(av,s)?s:null};
+function mkHuman(av,planes,hand=1,sk){const md=mkHuman0(av,planes,hand);return sk&&SKN[sk]?skinMd(md,sk,planes):md}
+function hsUnits(g,foe){try{g.p.hsk=hsCur(g.p.hero)||null;if(foe)g.a.hsk=null;else{const d=g.diff|0,boss=g.tw&&g.tw.boss;g.a.hsk=Math.random()<(boss?.7:d>=2?.35:d===1?.15:0)?pick(HSK):null}}catch(e){}}
+/* miniatura: render 3D do duelista com a skin (com reserva em 2D) */
+const HST={};let HSTrun=false;
+const HSF={eclipse:'hue-rotate(230deg) saturate(1.5) brightness(.8)',glacial:'saturate(.35) hue-rotate(160deg) brightness(1.25)',magma:'sepia(1) saturate(4) hue-rotate(-25deg) brightness(.75)',cristal:'saturate(.25) brightness(1.35) hue-rotate(150deg)',holo:'hue-rotate(280deg) saturate(2.2)',ouro:'sepia(1) saturate(3.2) brightness(1.1)',fundador:'sepia(.5) hue-rotate(115deg) saturate(2.2)'};
+function hsImg(av,sk){const k=av+':'+(sk||'');if(HST[k])return `<img src="${HST[k]}" alt="" draggable="false">`;
+ return `<img src="${cosSrc('art/d_'+av+'.webp')}" alt="" draggable="false" data-hst="${k}" style="filter:${HSF[sk]||'none'}" onerror="this.style.visibility='hidden'">`}
+async function hsFill(){
+ if(HSTrun||!HAS3||!window.THREE)return;HSTrun=true;let r=null;
+ try{
+  for(let pass=0;pass<3;pass++){
+   const L=[...new Set([...document.querySelectorAll('img[data-hst]')].map(e=>e.dataset.hst))].filter(k=>!HST[k]);if(!L.length)break;
+   if(!r){await need(Object.values(HERO_MDL),20000);const W=240,H=300;r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H,false);r.setClearColor(0,0);
+    r.sc=new THREE.Scene();r.cam=new THREE.PerspectiveCamera(28,W/H,.05,60);r.sc.add(new THREE.HemisphereLight('#e8f8ff','#26343c',1.05));r.sc.add(new THREE.AmbientLight('#ffffff',.25));
+    const key=new THREE.DirectionalLight('#ffffff',1.15);key.position.set(2.5,4,5);r.sc.add(key);r.rim=new THREE.DirectionalLight('#ffffff',1.1);r.rim.position.set(-3.5,2.5,-3);r.sc.add(r.rim)}
+   for(const k of L){const [av,sk]=k.split(':'),a=AVS.find(x=>x.id===av);if(!a){HST[k]='data:,';continue}
+    const md=mkHuman0(a,null,1);if(md.ctl&&md.ctl.mx)md.ctl.mx.update(.4);md.root.rotation.y=-.35;r.sc.add(md.root);md.root.updateMatrixWorld(true);
+    const box=new THREE.Box3().setFromObject(md.root),sz=box.getSize(V3()),ct=box.getCenter(V3());if(sk)skinMd(md,sk,null);
+    r.rim.color.set(sk==='fundador'?'#ffd76a':a.jk||'#4ff0ff');
+    const cam=r.cam,fov=cam.fov*Math.PI/180,hv=Math.max(sz.y*1.14,sz.x*1.14/cam.aspect),dist=hv/2/Math.tan(fov/2)+sz.z*.5;
+    cam.position.set(ct.x,ct.y+sz.y*.05,ct.z+dist);cam.lookAt(ct);r.render(r.sc,cam);
+    const blob=await new Promise(res=>r.domElement.toBlob(res,'image/webp',.9));if(blob)HST[k]=URL.createObjectURL(blob);
+    r.sc.remove(md.root);disposeObj(md.root);
+    if(HST[k])document.querySelectorAll(`img[data-hst="${k}"]`).forEach(e=>{e.src=HST[k];e.style.filter='';e.style.visibility='';e.removeAttribute('data-hst')});
+    await sleep(10)}
+  }
+ }catch(e){console.warn('miniatura do duelista',e)}
+ try{if(r){r.dispose();r.forceContextLoss()}}catch(e){}
+ HSTrun=false;
+}
+function hsTabHTML(){
+ const own=AVS.filter(a=>ownedCard(a.id));if(!CV.hav||!own.some(a=>a.id===CV.hav))CV.hav=(S.hero&&own.some(a=>a.id===S.hero.av)&&S.hero.av)||own[0].id;
+ const a=AVS.find(x=>x.id===CV.hav),cur=hsCur(a.id)||'';
+ return `<div class="cv-cri hs-av">${own.map(x=>`<button class="cv-ci ${x.id===CV.hav?'on':''}" data-a="cvhav" data-v="${x.id}" title="${esc(x.n)}">${thumb(x.id)}${hsCur(x.id)?`<i class="r-${SKN[hsCur(x.id)].r}"></i>`:''}</button>`).join('')}</div>
+ <h3 class="cv-n">${esc(a.n)}</h3>
+ <div class="cv-sks">${['',...HSK,'fundador'].map(sk=>{const s=sk?SKN[sk]:{n:'Padrão',r:'c'},has=hsOwn(a.id,sk),on=cur===sk;
+  const lab=on?'<i class="ok">Em uso</i>':has?'':sk==='fundador'?'<i>🔒 Só dos 100 primeiros</i>':`<i class="pr">${GEM}${hsPrice(sk)}</i>`;
+  return `<button class="cv-sk r-${s.r} ${on?'on':''} ${has?'':'lock'} ${sk==='fundador'?'fd':''}" data-a="cvhs" data-v="${sk}"><span class="cv-im hs">${hsImg(a.id,sk)}</span><b>${esc(s.n)}</b><small>${sk==='fundador'?'Exclusiva':sk?RAR[s.r].n:'Original'}</small>${lab}</button>`}).join('')}</div>`}
+function hsRefresh(){try{if(typeof MS!=='undefined'){MS.last='';MS.next=0}}catch(e){}try{if(S.screen==='hero'&&H3.r)h3build()}catch(e){}}
+
+/* ---------- cristais ---------- */
+const CR=(()=>{let c=null;try{c=JSON.parse(localStorage.getItem('dh-cr')||'null')}catch(e){}if(!c||typeof c!=='object'||typeof c.n!=='number'||!isFinite(c.n))c={n:0};c.n=Math.max(0,c.n|0);c.paid=Array.isArray(c.paid)?c.paid:[];c.fw=c.fw||'';return c})();
+function crSave(){try{localStorage.setItem('dh-cr',JSON.stringify(CR))}catch(e){}}
+function crBadge(){document.querySelectorAll('[data-cr]').forEach(e=>e.textContent=fmtN(CR.n))}
+function crAdd(n,why,quiet){n=n|0;if(n<=0)return;CR.n+=n;crSave();crBadge();if(!quiet&&!window.DH_AUTOPLAY)toast(`+${n} cristais · ${why}`)}
+function crSpend(n){if(CR.n<n)return false;CR.n-=n;crSave();crBadge();return true}
+function crDaily(){const d=today();if(CR.fw===d)return;CR.fw=d;crSave();crAdd(25,'primeira vitória do dia',true);if(!window.DH_AUTOPLAY)setTimeout(()=>toast('+25 cristais pela primeira vitória do dia!'),1600)}
+
+/* ---------- passe premium ---------- */
+const HSPREM=['rafa:glacial','iara:cristal','dante:magma','yumi:eclipse','kael:holo','dante:ouro'];
+const PREM=[null];for(let i=1;i<=PTIERS;i++)PREM.push(i%5===0?{hs:HSPREM[i/5-1]}:i%4===0?{box:i>=20?'lendaria':'rara'}:{cr:i<10?30:i<20?40:50});
+PASS.pg=Array.isArray(PASS.pg)?PASS.pg:[];
+function premTxt(r){if(r.cr)return `${r.cr} cristais`;if(r.box)return BOX[r.box].n;if(r.hs){const [av,sk]=r.hs.split(':'),a=AVS.find(x=>x.id===av);return `Skin ${SKN[sk].n}: ${a?a.n.split(' ')[0]:''}`}return ''}
+function premIcon(r){if(r.cr)return `<div class="pr-cp cr"><b>${GEM}${r.cr}</b></div>`;if(r.box)return `<div class="pr-chest t-${r.box}"></div>`;const [av,sk]=r.hs.split(':');return `<div class="pr-img hs">${hsImg(av,sk)}</div>`}
+function premClaim(t){if(!PASS.pr||t<1||t>passTier()||PASS.pg.includes(t))return null;PASS.pg.push(t);passSave();const r=PREM[t];let m='';
+ if(r.cr){crAdd(r.cr,'Passe Premium',true);m=`+${r.cr} cristais`}
+ else if(r.box){giveBox(r.box,'Passe Premium');m=`${BOX[r.box].n} adicionada às suas caixas`}
+ else if(r.hs){const [av,sk]=r.hs.split(':'),a=AVS.find(x=>x.id===av);if(hsOwn(av,sk)){crAdd(150,'skin repetida',true);m='Skin repetida: virou 150 cristais'}else{COS.hown.push(r.hs);cosSave();m=`Nova skin: ${a.n} ${SKN[sk].n}!`}}
+ passBadge();return m}
+function renderPass(){
+ const el=$('#pBody');if(!el)return;const t=passTier(),cur=PASS.xp%SEASON.per,D=passDaily();
+ const tiers=[];for(let i=1;i<=PTIERS;i++){const r=PREW[i],st=PASS.got.includes(i)?'got':i<=t?'ready':'lock',big=!!r.it;
+  const fill=i<=t?100:i===t+1?Math.round(cur/SEASON.per*100):0;
+  const pr=PREM[i],pst=!PASS.pr?'lock':PASS.pg.includes(i)?'got':i<=t?'ready':'wait';
+  tiers.push(`<div class="pt ${st}${big?' big':''}${i===t+1?' next':''}" ${st==='ready'?`data-a="pclaim" data-v="${i}"`:''}><div class="pt-c">${rwIcon(r)}<b>${esc(rwTxt(r))}</b>${r.it?rarTag(r.it):''}<span class="pt-s">${st==='got'?'Resgatado':st==='ready'?'Resgatar!':`${i*SEASON.per} XP`}</span></div><div class="pt-rd"><u><i style="width:${fill}%"></i></u><i class="pt-n">${i}</i></div><div class="pt-p ${pst}" ${pst==='ready'?`data-a="pmclaim" data-v="${i}"`:''}>${premIcon(pr)}<b>${esc(premTxt(pr))}</b><span class="pt-s">${pst==='lock'?'Premium':pst==='got'?'Resgatado':pst==='ready'?'Resgatar!':`${i*SEASON.per} XP`}</span></div></div>`)}
+ el.innerHTML=`<div class="ps-head pan"><div class="ps-lv"><b>${t}</b><span>nível</span></div><div class="ps-i"><b>${esc(SEASON.n)}${PASS.pr?' <em class="ps-pro">Premium</em>':''}</b><div class="ps-bar"><i style="width:${t>=PTIERS?100:cur/SEASON.per*100}%"></i><em>${t>=PTIERS?'Completo':`${cur} / ${SEASON.per}`}</em></div><span>${t>=PTIERS?'Passe completo!':`${cur} / ${SEASON.per} XP para o nível ${t+1}`} · termina em ${seasonDays()} dias</span></div><button class="btn pri" data-a="pclaimall" ${passReady()?'':'disabled'}>Resgatar tudo</button></div>
+ ${PASS.pr?'':`<div class="ps-prem pan"><div><b>Passe Premium</b><span>Libera a trilha dourada: 720 cristais, 6 skins de duelista e caixas raras e lendárias. Vale para tudo o que você já alcançou.</span></div><button class="btn pri" data-a="shbuy" data-v="pr">${GEM}${PR_PRICE}</button></div>`}
+ <div class="ps-track pr28" id="psTrack">${tiers.join('')}</div>
+ <div class="ps-grid"><div class="pan ps-m"><h3>Missões diárias <small>renovam à meia-noite</small></h3>${D.m.map(x=>{const M=MPOOL.find(y=>y.id===x.id);if(!M)return '';const done=x.p>=M.g;return `<div class="pm ${x.c?'got':done?'ready':''}"><div class="pm-i"><b>${esc(M.n)}</b><u><i style="width:${Math.min(100,x.p/M.g*100)}%"></i></u><span>${x.p} / ${M.g}</span></div><button class="btn ${done&&!x.c?'pri':''} sm" data-a="pmis" data-v="${x.id}" ${done&&!x.c?'':'disabled'}>${x.c?'Feito':`+${M.xp} XP`}</button></div>`}).join('')}</div>
+ <div class="pan ps-how"><h3>Como ganhar XP e cristais</h3><ul><li><b>Qualquer partida</b> conta, inclusive o Treino: vitória +120 XP, derrota +50 XP.</li><li><b>Cada duelo vencido</b> na arena: +10 XP.</li><li><b>Missões diárias</b>: 3 por dia, de 60 a 160 XP e <b>10 cristais</b> cada.</li><li><b>Cristais</b> também vêm da primeira vitória do dia (+25) e de cada nível de jogador (+25).</li><li>A cada ${SEASON.per} XP você sobe um nível e libera uma recompensa: caixas, cópias para evoluir suas criaturas e itens exclusivos como <b>Dewby</b>, <b>Lyra Flecha-Verde</b>, <b>Sir Aldric</b> e o lendário <b>Inkmaw</b> no nível 30.</li></ul></div></div>`;
+ requestAnimationFrame(()=>{const tr=$('#psTrack'),n=tr&&tr.querySelector('.pt.ready,.pt.next');if(n)tr.scrollLeft=Math.max(0,n.offsetLeft-tr.clientWidth/2+n.clientWidth/2)});
+}
+
+/* ---------- conta (código + chave secreta), Fundadores ---------- */
+const ACC=(()=>{let a=null;try{a=JSON.parse(localStorage.getItem('dh-acc')||'null')}catch(e){}if(!a||typeof a!=='object')a={};
+ if(!a.k||!/^[0-9a-f]{32}$/.test(a.k)){const r=new Uint8Array(16);crypto.getRandomValues(r);a.k=[...r].map(x=>x.toString(16).padStart(2,'0')).join('')}return a})();
+function accSave(){try{localStorage.setItem('dh-acc',JSON.stringify(ACC))}catch(e){}}
+accSave();
+async function api(path,body,cred){
+ const o={method:body?'POST':'GET',headers:{'x-code':(cred&&cred.code)||PROF.code,'x-key':(cred&&cred.k)||ACC.k}};
+ if(body){o.headers['content-type']='application/json';o.body=JSON.stringify(body)}
+ const ctl=typeof AbortController!=='undefined'?new AbortController():null,t=setTimeout(()=>ctl&&ctl.abort(),15000);if(ctl)o.signal=ctl.signal;
+ try{const r=await fetch(API28+path,o);return await r.json().catch(()=>({ok:false,e:'resposta'}))}catch(e){return {ok:false,e:'rede'}}finally{clearTimeout(t)}
+}
+let ACCP=null,ACCT=0;
+function accReg(force){
+ if(window.DH_AUTOPLAY)return Promise.resolve(null);
+ if(ACCP&&!force&&Date.now()-ACCT<240000)return ACCP;ACCT=Date.now();
+ ACCP=(async()=>{
+  const body=()=>({nick:PROF.nick,col:PROF.col|0,lv:lvOf(PROF.xp).lv,tr:PROF.tr|0});
+  let j=await api('/reg',body());
+  if(!j.ok&&j.e==='codigo'&&!ACC.reg){PROF.code=newCode();profSave();j=await api('/reg',body())}
+  if(!j.ok){ACCT=0;return null}
+  ACC.reg=1;ACC.fd=j.fd||null;ACC.clan=j.clan||null;ACC.left=j.left;accSave();
+  if(ACC.fd&&!ACC.fdGot)fdGrant();
+  clanBadge();crClaim();return j})();
+ return ACCP}
+const fdTag=()=>ACC.fd?`<span class="fd-tag" title="Um dos 100 primeiros jogadores do Holobeasts">Fundador #${ACC.fd|0}</span>`:'';
+function fdGrant(){
+ ACC.fdGot=1;ACC.fdShow=1;accSave();
+ giveBox('lendaria','Pacote Fundador');crAdd(500,'Pacote Fundador',true);
+ for(const a of AVS)if(!COS.hs[a.id])COS.hs[a.id]='fundador';cosSave();hsRefresh();
+}
+function fdModal(){
+ ACC.fdShow=0;accSave();const av=(S.hero&&S.hero.av)||'rafa';sfx('super');
+ openModal(`<div class="box fd28"><div class="fd-rays"></div><small>Você chegou primeiro</small><h2>Fundador <b>#${ACC.fd|0}</b></h2><div class="fd-im">${hsImg(av,'fundador')}</div>
+ <ul><li><b>Skin Fundador</b> para todos os duelistas (nunca mais será vendida)</li><li><b>Selo Fundador #${ACC.fd|0}</b> no seu perfil e no clã</li><li><b>1 Caixa Lendária</b></li><li><b>500 cristais</b> ${GEM}</li></ul>
+ <div class="row"><button class="btn pri" data-a="boxes">Abrir a Caixa Lendária</button><button class="btn" data-a="cos" data-v="hs">Ver a skin</button></div></div>`)}
+function accHTML(){return `<div class="fld"><span>Conta</span><div class="acc28">${fdTag()}<p class="mut sm">O código de recuperação traz de volta o selo de Fundador e o seu clã se você trocar de aparelho. Não mostre para ninguém.</p><div class="row"><button class="btn" data-a="accshow">Ver código de recuperação</button><button class="btn" data-a="accrest">Restaurar conta</button></div></div></div>`}
+
+/* ---------- loja ---------- */
+const SHOP=(()=>{let s=null;try{s=JSON.parse(localStorage.getItem('dh-shop')||'null')}catch(e){}if(!s||typeof s!=='object')s={};s.got=Array.isArray(s.got)?s.got:[];s.of=s.of&&typeof s.of==='object'?s.of:{};return s})();
+function shopSave(){try{localStorage.setItem('dh-shop',JSON.stringify(SHOP))}catch(e){}}
+function hsForSale(){const L=[];for(const a of AVS)if(ownedCard(a.id))for(const sk of HSK)L.push(a.id+':'+sk);return L}
+function shopDaily(){const d=today();
+ if(SHOP.d!==d||!SHOP.of.comum){SHOP.d=d;SHOP.got=[];SHOP.of={};
+  for(const t of ['comum','rara','lendaria']){const B=BOX[t];SHOP.of[t]=Array.from({length:B.k},(_,i)=>{const r=rollRar(B.w,i===0?B.min:null);return {r,id:rollItem(r)}})}
+  const pool=hsForSale().filter(k=>{const [a,s]=k.split(':');return !hsOwn(a,s)});SHOP.ds=pool.length?pick(pool):null;shopSave()}
+ return SHOP}
+function itemOf(k){const p=String(k).split(':');
+ if(p[0]==='hs'){const a=AVS.find(x=>x.id===p[1]),s=SKN[p[2]];if(!a||!s||!HSK.includes(p[2]))return null;const ds=SHOP.d===today()&&SHOP.ds===p[1]+':'+p[2];return {n:`${a.n} · ${s.n}`,sub:'Skin de duelista',p:ds?dsPrice(p[2]):hsPrice(p[2]),img:hsImg(p[1],p[2]),owned:hsOwn(p[1],p[2])}}
+ if(p[0]==='cs'){const c=CARD[p[1]],s=SKN[p[2]];if(!c||!s||!SKINS.includes(s))return null;return {n:`${c.n} · ${s.n}`,sub:'Skin de criatura',p:CSP[s.r],img:`<img src="${cosSrc('art/s/'+p[1]+'-'+p[2]+'.webp')}" alt="" draggable="false">`,owned:skOk(p[1],p[2])}}
+ if(p[0]==='ch'){const B=BOX[p[1]];if(!B)return null;return {n:B.n+' do dia',sub:'Você já sabe o que vem dentro',p:CHP[p[1]],img:`<div class="pr-chest t-${p[1]}"></div>`,owned:SHOP.d===today()&&SHOP.got.includes(p[1])}}
+ if(p[0]==='pr')return {n:'Passe Premium',sub:SEASON.n,p:PR_PRICE,img:'<div class="sh-pri">★</div>',owned:!!PASS.pr};
+ return null}
+const SHU={tab:'of',back:null};
+function shopOpen(tab){SHU.tab=tab||SHU.tab||'of';shopDaily();openModal(shopHTML());sfx('click');accReg()}
+function shopRefresh(){const b=document.querySelector('.box.sh28 .sh-body'),sc=b?b.scrollTop:0;openModal(shopHTML());const b2=document.querySelector('.box.sh28 .sh-body');if(b2)b2.scrollTop=sc}
+function shopCard(k,extra){const it=itemOf(k);if(!it)return '';return `<button class="sh-it2 ${it.owned?'own':''}" data-a="${it.owned?'shuse':'shbuy'}" data-v="${k}"><span class="sh-im">${it.img}</span><b>${esc(it.n)}</b><small>${esc(it.sub)}</small>${it.owned?'<i class="ok">Na coleção</i>':`<i class="pr">${extra||''}${GEM}${it.p}</i>`}</button>`}
+function shopHTML(){
+ const D=shopDaily(),T={of:'Ofertas',hs:'Duelistas',cs:'Criaturas',cr:'Cristais'};
+ let body='';
+ if(SHU.tab==='of'){
+  const ds=D.ds&&!itemOf('hs:'+D.ds).owned?D.ds:null;
+  body=`${PASS.pr?'':`<div class="sh-prem"><div class="sh-pri">★</div><div><small>${esc(SEASON.n)}</small><b>Passe Premium</b><p>30 recompensas extras: 720 cristais, 6 skins de duelista e caixas raras e lendárias.</p></div><button class="btn pri" data-a="shbuy" data-v="pr">${GEM}${PR_PRICE}</button></div>`}
+  ${ds?`<h3 class="sh-sec">Skin do dia <em>−30%</em></h3><div class="sh-grid one">${shopCard('hs:'+ds,`<s>${hsPrice(ds.split(':')[1])}</s> `)}</div>`:''}
+  <h3 class="sh-sec">Baús do dia <small>você vê tudo antes de comprar</small></h3>
+  <div class="sh-chs">${['comum','rara','lendaria'].map(t=>{const B=BOX[t],got=D.got.includes(t);return `<div class="sh-c" style="--bc:${B.c}"><div class="sh-ct"><div class="pr-chest t-${t}"></div><b>${B.n}</b></div><div class="sh-its">${D.of[t].map(x=>`<span class="sh-x r-${x.r}" title="${esc(itemName(x.id))}">${thumb(x.id)}<i>${esc(itemName(x.id))}</i></span>`).join('')}</div><button class="btn ${got?'':'pri'}" data-a="shbuy" data-v="ch:${t}" ${got?'disabled':''}>${got?'Comprado hoje':`${GEM}${CHP[t]}`}</button></div>`}).join('')}</div>
+  <p class="mut sm">Novos baús todo dia à meia-noite (1 de cada tipo por dia). As caixas grátis e as do Passe continuam sorteadas como antes.</p>`}
+ else if(SHU.tab==='hs'){
+  const own=AVS.filter(a=>ownedCard(a.id));
+  body=own.map(a=>`<h3 class="sh-sec">${esc(a.n)} <small>${esc(a.cls)}</small></h3><div class="sh-grid">${HSK.map(sk=>shopCard('hs:'+a.id+':'+sk)).join('')}</div>`).join('')+`<p class="mut sm">A skin vale para o duelista no menu, no tabuleiro e na arena. Escolha qual usar em Visual › Duelistas.</p>`}
+ else if(SHU.tab==='cs'){
+  const L=[];for(const cid of (S.deck?S.deck.cri:[]))for(const s of SKINS)if(ownedCard(cid))L.push('cs:'+cid+':'+s.id);
+  body=`<p class="mut sm sh-top">Skins das criaturas do seu deck. Muitas também podem ser liberadas de graça jogando (veja em Visual).</p><div class="sh-grid">${L.map(k=>shopCard(k)).join('')}</div>`}
+ else{
+  body=`<div class="sh-packs">${PACKS.map(p=>`<button class="sh-pk${p.tag?' hot':''}" data-a="crbuy" data-v="${p.id}">${p.tag?`<em>${p.tag}</em>`:''}<span class="sh-gems n${p.lv}">${GEM}${p.lv>1?GEM:''}${p.lv>2?GEM:''}</span><b>${fmtN(p.cr+p.b)}</b><small>${p.b?`${fmtN(p.cr)} + ${fmtN(p.b)} de bônus`:'cristais'}</small><i>R$ ${p.p}</i></button>`).join('')}</div>
+  <div class="sh-info"><p><b>Pix ou cartão</b> pelo Mercado Pago. O pagamento abre no navegador e os cristais chegam no jogo sozinhos, em até 1 minuto depois da aprovação.</p><p>O jogo nunca vê os dados do seu cartão. Os cristais ficam salvos neste aparelho.</p><p><b>Menor de 18 anos?</b> Peça para um responsável fazer a compra.</p><p class="mut">Problema com uma compra? Use <b>Enviar feedback</b> e informe o número do pagamento.</p></div>
+  <div class="row"><button class="btn" data-a="paychk">Já paguei: verificar agora</button></div>`}
+ return `<div class="box sh28"><button class="x" data-a="close" aria-label="Fechar">×</button><div class="sh-h"><h2>Loja</h2><button class="sh-bal" data-a="shtab" data-v="cr" title="Seus cristais">${GEM}<b data-cr>${fmtN(CR.n)}</b><em>+</em></button></div><div class="stabs sh-tabs">${Object.entries(T).map(([k,n])=>`<button class="${SHU.tab===k?'on':''}" data-a="shtab" data-v="${k}">${n}</button>`).join('')}</div><div class="sh-body">${body}</div></div>`}
+function buyItem(k,back){
+ const it=itemOf(k);if(!it)return;SHU.back=back||SHU.back||(()=>shopOpen());
+ if(it.owned){toast('Você já tem isso.');return}
+ if(CR.n<it.p){openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Faltam cristais</h2><div class="shc-im">${it.img}</div><b>${esc(it.n)}</b><p class="mut">Custa ${GEM}${it.p} e você tem ${GEM}${fmtN(CR.n)}.</p><div class="row"><button class="btn" data-a="shback">Voltar</button><button class="btn pri" data-a="shtab" data-v="cr">Ver pacotes de cristais</button></div><p class="mut sm">Cristais grátis: 10 por missão diária, 25 pela primeira vitória do dia e 25 por nível.</p></div>`);sfx('deny');return}
+ openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Confirmar compra</h2><div class="shc-im">${it.img}</div><b>${esc(it.n)}</b><small class="mut">${esc(it.sub)}</small><div class="row"><button class="btn" data-a="shback">Voltar</button><button class="btn pri" data-a="shok" data-v="${k}">Comprar por ${GEM}${it.p}</button></div><p class="mut sm">Você tem ${GEM}${fmtN(CR.n)} cristais.</p></div>`);sfx('click')}
+function buyDo(k){
+ const it=itemOf(k);if(!it||it.owned)return;if(!crSpend(it.p)){buyItem(k);return}
+ const p=k.split(':');sfx('gem');
+ if(p[0]==='hs'){COS.hown.push(p[1]+':'+p[2]);COS.hs[p[1]]=p[2];cosSave();hsRefresh();toast(`Nova skin: ${it.n}`);(SHU.back||shopOpen)()}
+ else if(p[0]==='cs'){COS.cown.push(p[1]+':'+p[2]);COS.sk[p[1]]=p[2];cosSave();try{MS.last='';MS.next=0}catch(e){}toast(`Nova skin: ${it.n}`);(SHU.back||shopOpen)()}
+ else if(p[0]==='ch'){SHOP.got.push(p[1]);shopSave();COL.boxes.unshift({t:p[1],why:'Loja · baú do dia',fix:SHOP.of[p[1]].map(x=>({id:x.id,r:x.r}))});colSave();colBadge();boxesPanel()}
+ else if(p[0]==='pr'){PASS.pr=1;passSave();passBadge();closeModal();show('pass');toast('Passe Premium liberado! Resgate a trilha dourada.')}
+}
+
+/* ---------- pagamentos (Mercado Pago) ---------- */
+const PACKS=[{id:'p1',cr:100,b:0,p:'4,90',lv:1},{id:'p2',cr:500,b:50,p:'24,90',lv:2,tag:'Popular'},{id:'p3',cr:1000,b:200,p:'49,90',lv:2},{id:'p4',cr:2000,b:600,p:'99,90',lv:3,tag:'Melhor valor'}];
+const PAYW={until:0,t:null};
+async function crBuy(id){
+ const P=PACKS.find(x=>x.id===id);if(!P)return;
+ const b=document.querySelector(`[data-a="crbuy"][data-v="${id}"]`);if(b){b.disabled=true;b.classList.add('wait')}
+ const r0=await accReg();
+ const j=r0?await api('/pay/new',{pack:id}):{ok:false,e:'rede'};
+ if(b){b.disabled=false;b.classList.remove('wait')}
+ if(!j.ok||!/^https:\/\//.test(j.url||'')){toast(j.e==='desligado'?'A compra de cristais ainda não foi liberada. Volte em breve!':j.e==='limite'?'Muitos pedidos seguidos. Espere um pouco.':'Não deu para abrir o pagamento agora. Verifique a internet.');return}
+ openExt(j.url);PAYW.until=Date.now()+20*60000;payPoll();
+ openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Pagamento aberto</h2><div class="shc-im"><span class="sh-gems n${P.lv}">${GEM}${P.lv>1?GEM:''}${P.lv>2?GEM:''}</span></div><b>${fmtN(P.cr+P.b)} cristais · R$ ${P.p}</b><p class="mut">Conclua o pagamento na página do Mercado Pago que abriu no navegador. Pode deixar o jogo aberto: os cristais chegam aqui sozinhos.</p><div class="row"><button class="btn pri" data-a="paychk">Já paguei: verificar</button><button class="btn" data-a="close">Fechar</button></div></div>`)}
+function payPoll(){clearTimeout(PAYW.t);if(Date.now()>PAYW.until)return;PAYW.t=setTimeout(async()=>{await crClaim();payPoll()},8000)}
+let CRC=false;
+async function crClaim(manual){
+ if(window.DH_AUTOPLAY||CRC)return;CRC=true;
+ try{const j=await api('/pay/claim',{});
+  if(!j.ok){if(manual)toast('Não deu para verificar agora. Tente de novo em instantes.');return}
+  const its=(j.items||[]).filter(x=>x&&x.id&&!CR.paid.includes(String(x.id)));let t=0;
+  for(const x of its){CR.paid.push(String(x.id));t+=x.cr|0}
+  if(CR.paid.length>60)CR.paid=CR.paid.slice(-60);
+  if(t){crAdd(t,'compra',true);PAYW.until=0;sfx('super');openModal(`<div class="box shc ok"><h2>Compra confirmada!</h2><div class="shc-im"><span class="sh-gems n3">${GEM}${GEM}${GEM}</span></div><b>+${fmtN(t)} cristais</b><p class="mut">Obrigado por apoiar o Holobeasts!</p><div class="row"><button class="btn pri" data-a="shop">Ir para a loja</button></div></div>`)}
+  else if(manual)toast(j.pend?'Pagamento ainda não aprovado. Pix aprova na hora; cartão pode levar alguns minutos.':'Nenhuma compra nova encontrada.');
+  if((j.items||[]).length)api('/pay/ack',{ids:(j.items||[]).map(x=>String(x.id))});
+ }finally{CRC=false}}
+
+/* ---------- clãs ---------- */
+const EMB=['🐉','🦁','🐺','🦅','🔥','⚡','🌊','🌿','💀','👑','⭐','🛡️','🌙','🍄','🦂','🐙'];
+const CLC=['#4ff0ff','#ff5c8a','#ffd166','#7dffa8','#b48cff','#ff9a4a','#5fa8ff','#ff6fd8'];
+const CL={tab:'chat',d:null,msgs:[],last:0,poll:null,busy:false,q:'',list:null,form:{emb:0,col:0},unread:0,mode:'list'};
+function clanBadge(){document.querySelectorAll('[data-cln]').forEach(e=>{e.textContent=CL.unread>9?'9+':CL.unread;e.hidden=!CL.unread})}
+const clEmb=(c,big)=>`<i class="cl-emb${big?' big':''}" style="--cc:${CLC[c.col|0]||CLC[0]}">${EMB[c.emb|0]||EMB[0]}</i>`;
+const cleanT=t=>String(t==null?'':t).slice(0,240);
+async function clanOpen(){
+ sfx('click');openModal(`<div class="box cl28"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Clã</h2><div class="cl-load">Conectando…</div></div>`);
+ const r=await accReg(true);
+ if(!document.querySelector('.box.cl28'))return;
+ if(!r){openModal(`<div class="box cl28"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Clã</h2><div class="empty28"><b>Sem conexão</b><p class="mut">Os clãs precisam de internet. Verifique a conexão e tente de novo.</p><div class="row"><button class="btn pri" data-a="clan">Tentar de novo</button></div></div></div>`);return}
+ if(ACC.clan)await clanLoad();else{CL.mode='list';await clanSearch()}
+}
+async function clanLoad(){
+ const j=await api('/clan');if(!document.querySelector('.box.cl28'))return;
+ if(!j.ok){toast('Não deu para carregar o clã.');return}
+ if(!j.clan){ACC.clan=null;accSave();CL.mode='list';return clanSearch()}
+ CL.d=j;CL.msgs=j.msgs||[];CL.last=CL.msgs.length?CL.msgs[CL.msgs.length-1].id:0;ACC.clan=j.clan.id;ACC.clr=CL.last;accSave();CL.unread=0;clanBadge();CL.mode='clan';clanRender(true);clanPoll()}
+async function clanSearch(){
+ const j=await api('/clans?q='+encodeURIComponent(CL.q||''));if(!document.querySelector('.box.cl28'))return;
+ CL.list=j.ok?j.clans:[];CL.err=!j.ok;clanRender()}
+function clanRender(scrollEnd){
+ const m=document.querySelector('.box.cl28');if(!m)return;
+ const chat=m.querySelector('.cl-chat'),stick=scrollEnd||(chat&&chat.scrollHeight-chat.scrollTop-chat.clientHeight<40),draft=(m.querySelector('#clIn')||{}).value||'';
+ let h='';
+ if(CL.mode==='clan'&&CL.d){const c=CL.d.clan,me=PROF.code,own=c.owner===me,on=CL.d.members.filter(x=>x.on).length;
+  h=`<div class="cl-hd">${clEmb(c,1)}<div class="cl-ht"><b>${esc(c.name)} <em>[${esc(c.tag)}]</em></b><span>${c.n}/30 membros · ${on} online · 🏆 ${fmtN(c.tr)} troféus</span>${c.descr?`<p>${esc(c.descr)}</p>`:''}</div></div>
+  <div class="stabs cl-tabs"><button class="${CL.tab==='chat'?'on':''}" data-a="cltab" data-v="chat">Chat</button><button class="${CL.tab==='mem'?'on':''}" data-a="cltab" data-v="mem">Membros</button></div>`;
+  if(CL.tab==='chat')h+=`<div class="cl-chat">${CL.msgs.length?CL.msgs.map(clMsgHTML).join(''):'<p class="mut cl-0">Nenhuma mensagem ainda. Diga oi!</p>'}</div>
+   <form class="cl-send" data-f="clsend"><input id="clIn" maxlength="200" autocomplete="off" placeholder="Mensagem para o clã" enterkeyhint="send"><button class="btn pri" type="submit">Enviar</button></form><p class="mut sm cl-rule">Seja gentil. Não passe telefone, endereço ou redes sociais. Links são removidos.</p>`;
+  else h+=`<div class="cl-mem">${CL.d.members.map(x=>`<div class="cl-m${x.on?' on':''}">${avHTML(x.nick,x.col|0)}<div class="cl-mi"><b>${esc(x.nick)}${x.code===c.owner?' <em class="cl-ld">Líder</em>':''}${x.fd?` <span class="fd-tag sm">Fundador #${x.fd|0}</span>`:''}</b><span><i class="dot"></i>${x.on?'Online':'Offline'} · Nível ${x.lv|0} · ${fmtN(x.tr)} troféus</span></div><div class="cl-ma">${x.code===me?'<small class="mut">Você</small>':`<button class="btn pri sm" data-a="clduel" data-v="${esc(x.code)}" ${x.on?'':'disabled'}>Desafiar</button>${own?`<button class="btn sm ghost" data-a="clkick" data-v="${esc(x.code)}" title="Expulsar">×</button>`:''}`}</div></div>`).join('')}</div>
+   <div class="row cl-foot"><button class="btn" data-a="clleave">Sair do clã</button></div>`;
+ }else{
+  const L=CL.list||[];
+  h=`<div class="stabs cl-tabs"><button class="${CL.mode==='list'?'on':''}" data-a="clmode" data-v="list">Procurar</button><button class="${CL.mode==='new'?'on':''}" data-a="clmode" data-v="new">Criar clã</button></div>`;
+  if(CL.mode==='new'){const f=CL.form;
+   h+=`<form class="cl-new" data-f="clnew"><div class="cl-prev">${clEmb(f,1)}</div>
+   <label class="fld"><span>Nome do clã</span><input id="clNm" maxlength="20" minlength="3" required autocomplete="off" value="${esc(f.name||'')}" placeholder="Ex.: Lobos de Cristal"></label>
+   <label class="fld"><span>Sigla (2 a 4 letras)</span><input id="clTg" maxlength="4" minlength="2" required autocomplete="off" value="${esc(f.tag||'')}" placeholder="LOBO" style="text-transform:uppercase"></label>
+   <label class="fld"><span>Descrição</span><input id="clDs" maxlength="100" autocomplete="off" value="${esc(f.descr||'')}" placeholder="Clã amigável, jogamos todo dia"></label>
+   <div class="fld"><span>Emblema</span><div class="cl-embs">${EMB.map((e,i)=>`<button type="button" class="${f.emb===i?'on':''}" data-a="clemb" data-v="${i}">${e}</button>`).join('')}</div></div>
+   <div class="fld"><span>Cor</span><div class="cols">${CLC.map((c,i)=>`<button type="button" class="cdot ${f.col===i?'on':''}" style="--ac:${c}" data-a="clcol" data-v="${i}" aria-label="Cor ${i+1}"></button>`).join('')}</div></div>
+   <div class="row"><button class="btn pri" type="submit">Criar clã</button></div></form>`}
+  else h+=`<form class="cl-q" data-f="clq"><input id="clQ" maxlength="20" autocomplete="off" placeholder="Buscar pelo nome" value="${esc(CL.q||'')}"><button class="btn" type="submit">Buscar</button></form>
+   <div class="cl-list">${CL.list==null?'<p class="mut cl-0">Carregando…</p>':CL.err?'<p class="mut cl-0">Não deu para carregar. Tente de novo.</p>':L.length?L.map(c=>`<div class="cl-r">${clEmb(c)}<div class="cl-ri"><b>${esc(c.name)} <em>[${esc(c.tag)}]</em></b><span>${c.n}/30 membros · ${fmtN(c.tr)} troféus</span>${c.descr?`<p>${esc(c.descr)}</p>`:''}</div><button class="btn pri sm" data-a="cljoin" data-v="${esc(c.id)}" ${c.n>=30?'disabled':''}>${c.n>=30?'Cheio':'Entrar'}</button></div>`).join(''):`<div class="empty28"><b>${CL.q?'Nenhum clã com esse nome':'Ainda não existe nenhum clã'}</b><p class="mut">Que tal criar o primeiro?</p><div class="row"><button class="btn pri" data-a="clmode" data-v="new">Criar clã</button></div></div>`}</div>`}
+ m.innerHTML=`<button class="x" data-a="close" aria-label="Fechar">×</button><h2>Clã</h2>${h}`;
+ const ch=m.querySelector('.cl-chat');if(ch&&stick)ch.scrollTop=ch.scrollHeight;
+ const inp=m.querySelector('#clIn');if(inp&&draft)inp.value=draft;
+}
+function clanUpd(){const m=document.querySelector('.box.cl28');if(!m||!CL.d)return;
+ const ch=m.querySelector('.cl-chat');if(ch){const stick=ch.scrollHeight-ch.scrollTop-ch.clientHeight<40;ch.innerHTML=CL.msgs.length?CL.msgs.map(clMsgHTML).join(''):'<p class="mut cl-0">Nenhuma mensagem ainda. Diga oi!</p>';if(stick)ch.scrollTop=ch.scrollHeight}
+ const mem=m.querySelector('.cl-mem');if(mem)clanRender();
+ const sp=m.querySelector('.cl-ht span');if(sp){const c=CL.d.clan,on=CL.d.members.filter(x=>x.on).length;sp.textContent=`${c.n}/30 membros · ${on} online · 🏆 ${fmtN(c.tr)} troféus`}}
+function clMsgHTML(x){const me=x.code===PROF.code,c=CL.d&&CL.d.clan,canDel=me||(c&&c.owner===PROF.code);const tm=new Date(x.ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ if(x.k==='sys')return `<div class="cm sys"><span>${esc(x.t)}</span></div>`;
+ if(x.k==='duel'){const to=CL.d&&CL.d.members.find(y=>y.code===x.t),tn=to?to.nick:'um membro';return `<div class="cm duel"><span>⚔ <b>${esc(x.nick)}</b> desafiou <b>${esc(tn)}</b> para um duelo</span>${x.t===PROF.code?`<button class="btn pri sm" data-a="cldacc" data-v="${esc(x.code)}">Aceitar</button>`:''}</div>`}
+ return `<div class="cm${me?' me':''}" data-id="${x.id|0}"><div class="cm-h"><b>${esc(x.nick)}</b><small>${tm}</small>${canDel?`<button class="cm-x" data-a="cldel" data-v="${x.id|0}" title="Apagar">×</button>`:`<button class="cm-x" data-a="clrep" data-v="${x.id|0}" title="Denunciar">!</button>`}</div><p>${esc(x.t)}</p></div>`}
+function clanPoll(dl){clearTimeout(CL.poll);CL.poll=setTimeout(async()=>{
+ if(!document.querySelector('.box.cl28')||CL.mode!=='clan')return;
+ const j=await api('/clan/msgs?after='+(CL.last|0));
+ if(j.ok){if(j.gone){ACC.clan=null;accSave();toast('Você não faz mais parte do clã.');CL.mode='list';CL.d=null;clanSearch();return}
+  if(j.msgs&&j.msgs.length){CL.msgs=CL.msgs.concat(j.msgs).slice(-150);CL.last=CL.msgs[CL.msgs.length-1].id;ACC.clr=CL.last;accSave();if(j.msgs.some(x=>x.code!==PROF.code))sfx('click')}
+  if(j.del&&j.del.length)CL.msgs=CL.msgs.filter(x=>!j.del.includes(x.id));
+  if(j.on&&CL.d)for(const m of CL.d.members)m.on=j.on.includes(m.code);
+  if(j.msgs&&j.msgs.some(x=>x.k==='sys'))return clanLoad();
+  clanUpd()}
+ clanPoll()},dl==null?4000:dl)}
+async function clanPeek(){if(!ACC.clan||window.DH_AUTOPLAY||document.querySelector('.box.cl28'))return;const j=await api('/clan/msgs?peek=1&after='+(ACC.clr|0));if(j.ok){if(j.gone){ACC.clan=null;accSave()}CL.unread=j.n|0;clanBadge()}}
+async function clanDuel(code){
+ const x=CL.d&&CL.d.members.find(y=>y.code===code);if(!x)return;
+ if(NET.mid){toast('Termine a partida atual primeiro.');return}
+ if(validate(S.deck).length){toast('Complete seu deck antes de desafiar.');return}
+ api('/clan/msg',{k:'duel',t:code}).then(()=>{if(CL.mode==='clan')clanPollNow()});
+ try{if(!isFriend(code))addFriend(code,{n:x.nick,col:x.col|0,lv:x.lv|0})}catch(e){}
+ toast(`Chamando ${x.nick}…`);
+ for(let i=0;i<30;i++){try{if(stOf(code)==='on'){closeModal();challenge(code);return}}catch(e){}await sleep(500)}
+ toast(`${x.nick} não respondeu. O desafio ficou no chat do clã.`)}
+function clanPollNow(){clanPoll(60)}
+async function clanPost(path,body,ok){if(CL.busy)return;CL.busy=true;try{const j=await api(path,body);if(!j.ok){toast(CLERR[j.e]||'Não deu certo. Tente de novo.');return null}if(ok)ok(j);return j}finally{CL.busy=false}}
+const CLERR={'nome-em-uso':'Já existe um clã com esse nome.','nome':'Nome inválido: use de 3 a 20 letras ou números.','sigla':'Sigla inválida: use de 2 a 4 letras ou números.','palavra':'Esse texto tem palavras não permitidas.','cheio':'Esse clã está cheio (30 membros).','ja-tem':'Você já está em um clã.','sem-cla':'Você não está em um clã.','limite':'Calma! Espere um pouco antes de tentar de novo.','rapido':'Espere um segundo entre as mensagens.','vazio':'Escreva alguma coisa.','lider':'Só o líder pode fazer isso.','rede':'Sem conexão com o servidor.'};
+
+/* ---------- cliques ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+ const H={
+  shop:()=>shopOpen(v),
+  shtab:()=>{if(!document.querySelector('.box.sh28'))return shopOpen(v);SHU.tab=v;shopRefresh();sfx('click')},
+  shbuy:()=>buyItem(v,document.querySelector('.box.cv')?()=>cosOpen():document.querySelector('.box.sh28')?()=>shopOpen():S.screen==='pass'?()=>closeModal():null),
+  shuse:()=>{const p=v.split(':');if(p[0]==='hs'){COS.hs[p[1]]=p[2];cosSave();hsRefresh();toast('Skin equipada')}else if(p[0]==='cs'){COS.sk[p[1]]=p[2];cosSave();try{MS.last='';MS.next=0}catch(er){}toast('Skin equipada')}sfx('click')},
+  shok:()=>buyDo(v),
+  shback:()=>{const f=SHU.back;SHU.back=null;f?f():closeModal()},
+  crbuy:()=>crBuy(v),
+  paychk:()=>{toast('Verificando…');crClaim(true)},
+  pmclaim:()=>{const m=premClaim(+v);if(m){sfx('super');toast(m);renderPass();lbUpd()}},
+  cvhav:()=>{CV.hav=v;cosRefresh();sfx('click')},
+  cvhs:()=>{const av=CV.hav;if(v&&!hsOwn(av,v)){if(v==='fundador'){toast('Exclusiva dos 100 primeiros jogadores.');sfx('deny');return}buyItem('hs:'+av+':'+v,()=>cosOpen('hs'));return}if(v)COS.hs[av]=v;else delete COS.hs[av];cosSave();cosRefresh();hsRefresh();sfx(v?'gem':'click')},
+  accshow:()=>openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Código de recuperação</h2><p class="mut">Guarde em um lugar seguro. Com ele, você recupera o selo de Fundador e o seu clã em outro aparelho. Quem tiver esse código controla a sua conta: não mostre para ninguém.</p><code class="acc-code" id="accCode">${PROF.code}:${ACC.k}</code><div class="row"><button class="btn pri" data-a="acccopy">Copiar</button><button class="btn" data-a="settings">Voltar</button></div></div>`),
+  acccopy:()=>{try{navigator.clipboard.writeText(PROF.code+':'+ACC.k).then(()=>toast('Copiado'),()=>toast('Selecione e copie o código'))}catch(er){toast('Selecione e copie o código')}},
+  accrest:()=>openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Restaurar conta</h2><p class="mut">Cole o código de recuperação do outro aparelho. Seu código de amigo passa a ser o da conta restaurada. A coleção e os cristais ficam como estão neste aparelho.</p><form data-f="accrest"><input id="accIn" autocomplete="off" placeholder="DH-XXXXXX:…" class="acc-in"><div class="row"><button class="btn" type="button" data-a="settings">Voltar</button><button class="btn pri" type="submit">Restaurar</button></div></form></div>`),
+  clan:()=>clanOpen(),
+  cltab:()=>{CL.tab=v;clanRender(v==='chat');sfx('click')},
+  clmode:()=>{CL.mode=v;if(v==='list'&&CL.list==null)clanSearch();clanRender();sfx('click')},
+  clemb:()=>{clFormKeep();CL.form.emb=+v;clanRender();sfx('click')},
+  clcol:()=>{clFormKeep();CL.form.col=+v;clanRender();sfx('click')},
+  cljoin:()=>clanPost('/clan/join',{id:v},()=>{toast('Bem-vindo ao clã!');sfx('super');ACC.clan=v;accSave();CL.tab='chat';clanLoad()}),
+  clleave:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Toque de novo para sair';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Sair do clã'}},4000);return}clanPost('/clan/leave',{},()=>{ACC.clan=null;accSave();CL.d=null;CL.mode='list';CL.list=null;clanSearch();toast('Você saiu do clã.')})},
+  clkick:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Expulsar?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='×'}},4000);return}clanPost('/clan/kick',{code:v},()=>{toast('Membro removido.');clanLoad()})},
+  cldel:()=>clanPost('/clan/del',{id:+v},()=>{CL.msgs=CL.msgs.filter(x=>x.id!==+v);clanRender()}),
+  clrep:()=>{const x=CL.msgs.find(y=>y.id===+v);if(!x)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';toast('Toque de novo no ! para denunciar a mensagem.');return}
+   fetch('https://holobeasts.pages.dev/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cat:'outro',t:`[Denúncia de mensagem no clã ${CL.d?CL.d.clan.name+' ['+CL.d.clan.tag+']':''}] ${x.nick} (${x.code}): ${x.t}`.slice(0,1500),ct:'',hp:'',n:PROF.nick,v:DH_VER,pl:'clã',sc:''})}).then(()=>toast('Denúncia enviada. Obrigado!'),()=>toast('Não deu para enviar a denúncia.'))},
+  clduel:()=>clanDuel(v),
+  cldacc:()=>{try{const x=CL.d&&CL.d.members.find(y=>y.code===v);if(x&&!isFriend(v))addFriend(v,{n:x.nick,col:x.col|0,lv:x.lv|0})}catch(er){}toast('Conectando… o convite de duelo aparece em instantes.')},
+ };
+ if(H[a]){e.preventDefault();e.stopImmediatePropagation();H[a]()}
+},true);
+function clFormKeep(){const f=CL.form,g=id=>{const e=document.getElementById(id);return e?e.value:undefined};const n=g('clNm');if(n!==undefined){f.name=n;f.tag=g('clTg');f.descr=g('clDs')}}
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;const k=f.dataset.f;
+ const H={
+  clsend:()=>{const i=$('#clIn'),t=(i.value||'').trim();if(!t)return;i.value='';clanPost('/clan/msg',{k:'txt',t},()=>clanPollNow()).then(r=>{if(!r&&!i.value)i.value=t;i.focus()})},
+  clq:()=>{CL.q=($('#clQ').value||'').trim();CL.list=null;clanRender();clanSearch()},
+  clnew:()=>{clFormKeep();const f=CL.form;clanPost('/clan/create',{name:(f.name||'').trim(),tag:(f.tag||'').trim().toUpperCase(),descr:(f.descr||'').trim(),emb:f.emb|0,col:f.col|0},j=>{ACC.clan=j.id;accSave();CL.form={emb:0,col:0};CL.tab='chat';toast('Clã criado!');sfx('super');clanLoad()})},
+  accrest:async()=>{const m=String($('#accIn').value||'').trim().match(/^(DH-[A-Z0-9]{6})\s*[:\s]\s*([0-9a-f]{32})$/i);if(!m){toast('Código inválido.');return}
+   const code=m[1].toUpperCase(),k=m[2].toLowerCase();const j=await api('/reg',{nick:PROF.nick,col:PROF.col|0,lv:lvOf(PROF.xp).lv,tr:PROF.tr|0},{code,k});
+   if(!j.ok){toast(j.e==='codigo'?'Código de recuperação incorreto.':'Não deu para restaurar agora.');return}
+   PROF.code=code;ACC.k=k;ACC.reg=1;ACC.fd=j.fd||null;ACC.fdGot=1;ACC.clan=j.clan||null;accSave();profSave();ACCP=null;toast('Conta restaurada!');sfx('super');settingsPanel('perfil');crClaim(true)},
+ };
+ if(H[k]){e.preventDefault();H[k]()}
+},true);
+
+/* ---------- início ---------- */
+setTimeout(()=>{
+ crBadge();clanBadge();
+ const md=document.getElementById('modal');
+ if(md&&window.MutationObserver)new MutationObserver(()=>{if(md.querySelector('img[data-hst]'))setTimeout(hsFill,60)}).observe(md,{childList:true,subtree:true});
+ const ps=document.getElementById('pBody');if(ps&&window.MutationObserver)new MutationObserver(()=>{if(ps.querySelector('img[data-hst]'))setTimeout(hsFill,60)}).observe(ps,{childList:true});
+ if(window.DH_AUTOPLAY)return;
+ setTimeout(()=>accReg(),2500);
+ setInterval(()=>{accReg();},300000);
+ setInterval(clanPeek,90000);setTimeout(clanPeek,9000);
+ setInterval(()=>{if(ACC.fdShow&&S.screen==='menu'&&$('#modal').hidden)fdModal()},2000);
+ addEventListener('focus',()=>{if(PAYW.until>Date.now())crClaim()});
+},0);
+
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
 const cineOn=()=>!window.DH_AUTOPLAY&&!RM;
@@ -6763,7 +7328,7 @@ async function msSwap(t){
  let it=pick(pool);for(let k=0;k<4&&pool.length>1&&(it.a||it.c).id===MS.last;k++)it=pick(pool);MS.last=(it.a||it.c).id;
  MS.busy=true;$('#mShow').classList.add('live');
  const pIn=new THREE.Plane(V3(0,1,0),-100);
- const md=it.a?mkHuman(it.a,[pIn],-1):skinMd(mkMonster(it.c,[pIn],-1),cosSk(it.c.id),[pIn]);md.isMon=!!it.c;md.pl=pIn;
+ const md=it.a?mkHuman(it.a,[pIn],-1,hsCur(it.a.id)):skinMd(mkMonster(it.c,[pIn],-1),cosSk(it.c.id),[pIn]);md.isMon=!!it.c;md.pl=pIn;
  if(it.a)attachWeapon(md,WP[S.hero.wp]?S.hero.wp:'w1',[pIn],false);
  if(md.glb)md.root.scale.setScalar(it.a?1.05:Math.min(1,2.3/md.h));
  MS.piv.add(md.root);
@@ -6864,7 +7429,7 @@ document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.clos
 }
 window.claude?.hot?.snapshot(()=>({S:JSON.parse(JSON.stringify(S))}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__DH={duelReport,DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
+window.__DH={CR,ACC,SHOP,COS,crAdd,accReg,hsCur,hsOwn,itemOf,buyDo,premClaim,PREM,clanOpen,shopOpen,api,duelReport,DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
 }
 </script>
 </body></html>

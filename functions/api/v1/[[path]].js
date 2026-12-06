@@ -1,0 +1,425 @@
+// API do Holobeasts (Cloudflare Pages Functions + D1).
+// Conta simples (código de amigo + chave secreta do aparelho), Fundadores (100 primeiros),
+// clãs com chat e compras de cristais pelo Mercado Pago.
+// Ligações: DB (D1). Segredo opcional: MP_TOKEN (Access Token de produção do Mercado Pago).
+
+const SITE = 'https://holobeasts.pages.dev';
+const FOUNDERS = 100;
+const CLAN_MAX = 30;
+const PACKS = {
+  p1: { cr: 100, price: 4.9, n: '100 cristais' },
+  p2: { cr: 550, price: 24.9, n: '550 cristais' },
+  p3: { cr: 1200, price: 49.9, n: '1.200 cristais' },
+  p4: { cr: 2600, price: 99.9, n: '2.600 cristais' },
+};
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'GET,POST,OPTIONS',
+  'access-control-allow-headers': 'content-type,x-code,x-key',
+  'access-control-max-age': '86400',
+};
+const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+const now = () => Date.now();
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS players(code TEXT PRIMARY KEY, kh TEXT NOT NULL, nick TEXT, col INTEGER DEFAULT 0, lv INTEGER DEFAULT 1, tr INTEGER DEFAULT 0, fd INTEGER UNIQUE, clan TEXT, cj INTEGER, created INTEGER, seen INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS players_clan ON players(clan)`,
+  `CREATE TABLE IF NOT EXISTS clans(id TEXT PRIMARY KEY, name TEXT NOT NULL, nk TEXT NOT NULL UNIQUE, tag TEXT, descr TEXT, emb INTEGER DEFAULT 0, col INTEGER DEFAULT 0, owner TEXT, n INTEGER DEFAULT 0, created INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS msgs(id INTEGER PRIMARY KEY AUTOINCREMENT, clan TEXT NOT NULL, code TEXT, nick TEXT, k TEXT, t TEXT, ts INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS msgs_clan ON msgs(clan, id)`,
+  `CREATE TABLE IF NOT EXISTS dels(id INTEGER PRIMARY KEY, clan TEXT, ts INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS lim(k TEXT PRIMARY KEY, n INTEGER, exp INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS orders(ref TEXT PRIMARY KEY, code TEXT, pack TEXT, ts INTEGER, done INTEGER DEFAULT 0)`,
+  `CREATE INDEX IF NOT EXISTS orders_code ON orders(code, done)`,
+  `CREATE TABLE IF NOT EXISTS pays(id TEXT PRIMARY KEY, ref TEXT, code TEXT, pack TEXT, cr INTEGER, amount REAL, ack INTEGER DEFAULT 0, ts INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS pays_code ON pays(code, ack)`,
+];
+let READY = false;
+async function ensure(db) {
+  if (READY) return;
+  await db.batch(SCHEMA.map((q) => db.prepare(q)));
+  READY = true;
+}
+
+async function sha(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+function rid(n = 8) {
+  const A = 'abcdefghijkmnopqrstuvwxyz23456789';
+  const r = new Uint8Array(n);
+  crypto.getRandomValues(r);
+  return [...r].map((x) => A[x % A.length]).join('');
+}
+// limite simples: no máximo `max` usos da chave `k` por janela de `win` ms
+async function limit(db, k, max, win) {
+  const t = now();
+  const row = await db.prepare('SELECT n, exp FROM lim WHERE k=?').bind(k).first();
+  if (!row || row.exp < t) {
+    await db.prepare('INSERT INTO lim(k,n,exp) VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET n=1, exp=excluded.exp').bind(k, t + win).run();
+    return true;
+  }
+  if (row.n >= max) return false;
+  await db.prepare('UPDATE lim SET n=n+1 WHERE k=?').bind(k).run();
+  return true;
+}
+
+// ---------- texto: limpeza e filtro ----------
+const ROOTS = ['porra', 'caralh', 'puta', 'puto', 'merda', 'foda', 'fode', 'foder', 'buceta', 'boceta', 'viado', 'arrombad', 'vagabund', 'corno', 'piroca', 'cacete', 'bosta', 'otari', 'retardad', 'nazis', 'hitler', 'estupr', 'pedofil', 'xoxota', 'punhet', 'siriric', 'cuzao', 'desgracad', 'fuck', 'shit', 'bitch', 'nigg', 'putinh', 'putar'];
+const SHORT = ['cu', 'cus', 'pnc', 'fdp', 'vsf', 'vtnc', 'tnc', 'pqp', 'krl', 'crl', 'kct', 'pau', 'rola'];
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[@4]/g, 'a').replace(/[3]/g, 'e').replace(/[1!]/g, 'i').replace(/[0]/g, 'o').replace(/[$5]/g, 's');
+function badWord(w) {
+  const n = norm(w).replace(/[^a-z0-9]/g, '');
+  return !!n && (SHORT.includes(n) || ROOTS.some((r) => n.startsWith(r)));
+}
+const hasBad = (s) => (String(s || '').match(/[\p{L}\p{N}@$!]+/gu) || []).some(badWord);
+const censor = (s) => String(s).replace(/[\p{L}\p{N}@$!]+/gu, (w) => (badWord(w) ? '*'.repeat(Math.min(8, w.length)) : w));
+function clean(s, max) {
+  return String(s || '').replace(/[\u0000-\u001f\u007f​-‏‪-‮⁠-⁯]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+function noLinks(s) {
+  return s
+    .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link removido]')
+    .replace(/\b[a-z0-9-]+\.(?:com|net|org|br|gg|io|me|tv|ly|app|xyz|site|link)(?:\/\S*)?\b/gi, '[link removido]')
+    .replace(/(?:\+?55\s*)?\(?\d{2}\)?\s*9?\d{4}[-\s]?\d{4}/g, '[número removido]')
+    .replace(/@[a-z0-9_.]{3,}/gi, '[@ removido]');
+}
+
+// ---------- conta ----------
+async function auth(req, db) {
+  const code = String(req.headers.get('x-code') || '');
+  const key = String(req.headers.get('x-key') || '');
+  if (!/^DH-[A-Z0-9]{6}$/.test(code) || !/^[0-9a-f]{32}$/.test(key)) return null;
+  const p = await db.prepare('SELECT * FROM players WHERE code=?').bind(code).first();
+  if (!p || p.kh !== (await sha('hb:' + key))) return null;
+  return p;
+}
+async function body(req) {
+  try {
+    const t = await req.text();
+    if (t.length > 4000) return {};
+    return JSON.parse(t || '{}') || {};
+  } catch (e) {
+    return {};
+  }
+}
+const ipOf = (req) => req.headers.get('cf-connecting-ip') || '0.0.0.0';
+
+async function reg(req, env, db) {
+  const code = String(req.headers.get('x-code') || '');
+  const key = String(req.headers.get('x-key') || '');
+  if (!/^DH-[A-Z0-9]{6}$/.test(code) || !/^[0-9a-f]{32}$/.test(key)) return J({ ok: false, e: 'dados' }, 400);
+  const b = await body(req);
+  let nick = clean(b.nick, 18) || 'Duelista';
+  if (hasBad(nick)) nick = 'Duelista';
+  const col = Math.max(0, Math.min(7, b.col | 0)), lv = Math.max(1, Math.min(999, b.lv | 0)), tr = Math.max(0, Math.min(99999, b.tr | 0));
+  const kh = await sha('hb:' + key), t = now();
+  let p = await db.prepare('SELECT * FROM players WHERE code=?').bind(code).first();
+  const ip = await sha('ip:' + ipOf(req));
+  if (p) {
+    if (p.kh !== kh) return J({ ok: false, e: 'codigo' }, 401);
+    await db.prepare('UPDATE players SET nick=?, col=?, lv=?, tr=? WHERE code=?').bind(nick, col, lv, tr, code).run();
+  } else {
+    if (!(await limit(db, 'reg:' + ip, 30, 86400000))) return J({ ok: false, e: 'limite' }, 429);
+    try {
+      await db.prepare('INSERT INTO players(code,kh,nick,col,lv,tr,created,seen) VALUES(?,?,?,?,?,?,?,?)').bind(code, kh, nick, col, lv, tr, t, 0).run();
+    } catch (e) {
+      return J({ ok: false, e: 'codigo' }, 409);
+    }
+    p = { code, fd: null, clan: null };
+  }
+  let fd = p.fd;
+  if (fd == null) {
+    const cnt = await db.prepare('SELECT COUNT(fd) c FROM players').first();
+    if ((cnt.c | 0) < FOUNDERS) {
+      const lk = 'fdip:' + ip;
+      const l = await db.prepare('SELECT n FROM lim WHERE k=?').bind(lk).first();
+      if (!l || l.n < 3) {
+        const r = await db
+          .prepare(`UPDATE players SET fd=(SELECT COALESCE(MAX(fd),0)+1 FROM players) WHERE code=? AND fd IS NULL AND (SELECT COUNT(fd) FROM players)<?`)
+          .bind(code, FOUNDERS)
+          .run();
+        if (r.meta && r.meta.changes) {
+          await db.prepare('INSERT INTO lim(k,n,exp) VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET n=n+1').bind(lk, 4102444800000).run();
+          fd = (await db.prepare('SELECT fd FROM players WHERE code=?').bind(code).first()).fd;
+        }
+      }
+    }
+  }
+  const left = Math.max(0, FOUNDERS - ((await db.prepare('SELECT COUNT(fd) c FROM players').first()).c | 0));
+  return J({ ok: true, fd: fd || null, clan: p.clan || null, left });
+}
+
+// ---------- clãs ----------
+const sysMsg = (db, clan, t) => db.prepare('INSERT INTO msgs(clan,code,nick,k,t,ts) VALUES(?,?,?,?,?,?)').bind(clan, '', '', 'sys', t, now());
+async function trimMsgs(db, clan) {
+  await db.prepare('DELETE FROM msgs WHERE clan=? AND id < (SELECT id FROM msgs WHERE clan=? ORDER BY id DESC LIMIT 1 OFFSET 199)').bind(clan, clan).run();
+}
+async function clanInfo(db, id) {
+  const c = await db.prepare('SELECT id,name,tag,descr,emb,col,owner,n FROM clans WHERE id=?').bind(id).first();
+  if (!c) return null;
+  const ms = await db.prepare('SELECT code,nick,col,lv,tr,fd,seen FROM players WHERE clan=? ORDER BY tr DESC, cj ASC').bind(id).all();
+  const t = now();
+  const members = (ms.results || []).map((m) => ({ code: m.code, nick: m.nick, col: m.col, lv: m.lv, tr: m.tr, fd: m.fd, on: t - (m.seen || 0) < 150000 }));
+  c.tr = members.reduce((a, m) => a + (m.tr | 0), 0);
+  c.n = members.length;
+  return { clan: c, members };
+}
+async function clanLeave(db, p) {
+  const id = p.clan;
+  await db.prepare('UPDATE players SET clan=NULL, cj=NULL WHERE code=?').bind(p.code).run();
+  const left = await db.prepare('SELECT COUNT(*) c FROM players WHERE clan=?').bind(id).first();
+  if (!(left.c | 0)) {
+    await db.batch([db.prepare('DELETE FROM clans WHERE id=?').bind(id), db.prepare('DELETE FROM msgs WHERE clan=?').bind(id), db.prepare('DELETE FROM dels WHERE clan=?').bind(id)]);
+    return;
+  }
+  const c = await db.prepare('SELECT owner FROM clans WHERE id=?').bind(id).first();
+  const st = [db.prepare('UPDATE clans SET n=? WHERE id=?').bind(left.c | 0, id)];
+  if (c && c.owner === p.code) {
+    const nx = await db.prepare('SELECT code,nick FROM players WHERE clan=? ORDER BY cj ASC LIMIT 1').bind(id).first();
+    if (nx) {
+      st.push(db.prepare('UPDATE clans SET owner=? WHERE id=?').bind(nx.code, id));
+      st.push(sysMsg(db, id, `${p.nick} saiu. ${nx.nick} agora é o líder.`));
+    }
+  } else st.push(sysMsg(db, id, `${p.nick} saiu do clã.`));
+  await db.batch(st);
+}
+
+async function clanRoute(path, req, env, db, p) {
+  const t = now();
+  if (path === 'clans') {
+    const q = norm(clean(new URL(req.url).searchParams.get('q'), 20));
+    const rs = await db
+      .prepare(`SELECT c.id,c.name,c.tag,c.descr,c.emb,c.col,c.n,(SELECT COALESCE(SUM(tr),0) FROM players WHERE clan=c.id) tr FROM clans c WHERE c.nk LIKE ? ORDER BY (c.n<${CLAN_MAX}) DESC, tr DESC, c.n DESC LIMIT 30`)
+      .bind('%' + q + '%')
+      .all();
+    return J({ ok: true, clans: rs.results || [] });
+  }
+  if (path === 'clan') {
+    if (!p.clan) return J({ ok: true, clan: null });
+    await db.prepare('UPDATE players SET seen=? WHERE code=?').bind(t, p.code).run();
+    const info = await clanInfo(db, p.clan);
+    if (!info) {
+      await db.prepare('UPDATE players SET clan=NULL WHERE code=?').bind(p.code).run();
+      return J({ ok: true, clan: null });
+    }
+    const ms = await db.prepare('SELECT id,code,nick,k,t,ts FROM msgs WHERE clan=? ORDER BY id DESC LIMIT 60').bind(p.clan).all();
+    return J({ ok: true, ...info, msgs: (ms.results || []).reverse() });
+  }
+  if (path === 'clan/msgs') {
+    if (!p.clan) return J({ ok: true, gone: 1 });
+    const sp = new URL(req.url).searchParams, after = Math.max(0, parseInt(sp.get('after') || '0', 10) || 0);
+    if (sp.get('peek')) {
+      const c = await db.prepare("SELECT COUNT(*) c FROM msgs WHERE clan=? AND id>? AND code<>? AND k<>'sys'").bind(p.clan, after, p.code).first();
+      return J({ ok: true, n: c.c | 0 });
+    }
+    await db.prepare('UPDATE players SET seen=? WHERE code=?').bind(t, p.code).run();
+    const [ms, dl, on] = await db.batch([
+      db.prepare('SELECT id,code,nick,k,t,ts FROM msgs WHERE clan=? AND id>? ORDER BY id ASC LIMIT 60').bind(p.clan, after),
+      db.prepare('SELECT id FROM dels WHERE clan=? AND ts>?').bind(p.clan, t - 120000),
+      db.prepare('SELECT code FROM players WHERE clan=? AND seen>?').bind(p.clan, t - 150000),
+    ]);
+    return J({ ok: true, msgs: ms.results || [], del: (dl.results || []).map((x) => x.id), on: (on.results || []).map((x) => x.code) });
+  }
+  if (req.method !== 'POST') return J({ ok: false, e: 'metodo' }, 405);
+  const b = await body(req);
+  if (path === 'clan/create') {
+    if (p.clan) return J({ ok: false, e: 'ja-tem' });
+    const name = clean(b.name, 20), tag = clean(b.tag, 4).toUpperCase(), descr = noLinks(clean(b.descr, 100));
+    if (name.length < 3 || !/^[\p{L}\p{N} ._'-]+$/u.test(name)) return J({ ok: false, e: 'nome' });
+    if (!/^[A-Z0-9]{2,4}$/.test(tag)) return J({ ok: false, e: 'sigla' });
+    if (hasBad(name) || hasBad(tag) || hasBad(descr)) return J({ ok: false, e: 'palavra' });
+    if (!(await limit(db, 'cc:' + p.code, 3, 86400000))) return J({ ok: false, e: 'limite' });
+    const id = rid(8), nk = norm(name).replace(/\s+/g, ' ');
+    try {
+      await db.prepare('INSERT INTO clans(id,name,nk,tag,descr,emb,col,owner,n,created) VALUES(?,?,?,?,?,?,?,?,1,?)').bind(id, name, nk, tag, descr, Math.max(0, Math.min(15, b.emb | 0)), Math.max(0, Math.min(7, b.col | 0)), p.code, t).run();
+    } catch (e) {
+      return J({ ok: false, e: 'nome-em-uso' });
+    }
+    await db.batch([db.prepare('UPDATE players SET clan=?, cj=?, seen=? WHERE code=?').bind(id, t, t, p.code), sysMsg(db, id, `${p.nick} criou o clã ${name}.`)]);
+    return J({ ok: true, id });
+  }
+  if (path === 'clan/join') {
+    if (p.clan) return J({ ok: false, e: 'ja-tem' });
+    const id = clean(b.id, 12);
+    if (!(await limit(db, 'cj:' + p.code, 10, 3600000))) return J({ ok: false, e: 'limite' });
+    const r = await db.prepare(`UPDATE clans SET n=n+1 WHERE id=? AND n<${CLAN_MAX}`).bind(id).run();
+    if (!r.meta || !r.meta.changes) {
+      const ex = await db.prepare('SELECT id FROM clans WHERE id=?').bind(id).first();
+      return J({ ok: false, e: ex ? 'cheio' : 'sem-cla' });
+    }
+    await db.batch([db.prepare('UPDATE players SET clan=?, cj=?, seen=? WHERE code=?').bind(id, t, t, p.code), sysMsg(db, id, `${p.nick} entrou no clã.`)]);
+    return J({ ok: true });
+  }
+  if (!p.clan) return J({ ok: false, e: 'sem-cla' });
+  if (path === 'clan/leave') {
+    await clanLeave(db, p);
+    return J({ ok: true });
+  }
+  if (path === 'clan/kick') {
+    const c = await db.prepare('SELECT owner FROM clans WHERE id=?').bind(p.clan).first();
+    if (!c || c.owner !== p.code) return J({ ok: false, e: 'lider' });
+    const tg = await db.prepare('SELECT * FROM players WHERE code=? AND clan=?').bind(String(b.code || ''), p.clan).first();
+    if (!tg || tg.code === p.code) return J({ ok: false, e: 'dados' });
+    await db.batch([
+      db.prepare('UPDATE players SET clan=NULL, cj=NULL WHERE code=?').bind(tg.code),
+      db.prepare('UPDATE clans SET n=(SELECT COUNT(*) FROM players WHERE clan=?) WHERE id=?').bind(p.clan, p.clan),
+      sysMsg(db, p.clan, `${tg.nick} foi removido do clã.`),
+    ]);
+    return J({ ok: true });
+  }
+  if (path === 'clan/msg') {
+    const k = b.k === 'duel' ? 'duel' : 'txt';
+    let txt;
+    if (k === 'duel') {
+      txt = String(b.t || '');
+      const tg = await db.prepare('SELECT code FROM players WHERE code=? AND clan=?').bind(txt, p.clan).first();
+      if (!tg || txt === p.code) return J({ ok: false, e: 'dados' });
+    } else {
+      txt = censor(noLinks(clean(b.t, 200)));
+      if (!txt) return J({ ok: false, e: 'vazio' });
+    }
+    const last = await db.prepare('SELECT ts FROM msgs WHERE clan=? AND code=? ORDER BY id DESC LIMIT 1').bind(p.clan, p.code).first();
+    if (last && t - last.ts < 1200) return J({ ok: false, e: 'rapido' });
+    if (!(await limit(db, 'msg:' + p.code, 40, 60000))) return J({ ok: false, e: 'limite' });
+    await db.batch([
+      db.prepare('INSERT INTO msgs(clan,code,nick,k,t,ts) VALUES(?,?,?,?,?,?)').bind(p.clan, p.code, p.nick, k, txt, t),
+      db.prepare('UPDATE players SET seen=? WHERE code=?').bind(t, p.code),
+    ]);
+    if (Math.random() < 0.1) await trimMsgs(db, p.clan);
+    return J({ ok: true });
+  }
+  if (path === 'clan/del') {
+    const id = b.id | 0;
+    const m = await db.prepare('SELECT code FROM msgs WHERE id=? AND clan=?').bind(id, p.clan).first();
+    if (!m) return J({ ok: false, e: 'dados' });
+    const c = await db.prepare('SELECT owner FROM clans WHERE id=?').bind(p.clan).first();
+    if (m.code !== p.code && (!c || c.owner !== p.code)) return J({ ok: false, e: 'lider' });
+    await db.batch([db.prepare('DELETE FROM msgs WHERE id=?').bind(id), db.prepare('INSERT OR REPLACE INTO dels(id,clan,ts) VALUES(?,?,?)').bind(id, p.clan, t), db.prepare('DELETE FROM dels WHERE ts<?').bind(t - 600000)]);
+    return J({ ok: true });
+  }
+  if (path === 'clan/edit') {
+    const c = await db.prepare('SELECT owner FROM clans WHERE id=?').bind(p.clan).first();
+    if (!c || c.owner !== p.code) return J({ ok: false, e: 'lider' });
+    const descr = noLinks(clean(b.descr, 100));
+    if (hasBad(descr)) return J({ ok: false, e: 'palavra' });
+    await db.prepare('UPDATE clans SET descr=?, emb=?, col=? WHERE id=?').bind(descr, Math.max(0, Math.min(15, b.emb | 0)), Math.max(0, Math.min(7, b.col | 0)), p.clan).run();
+    return J({ ok: true });
+  }
+  return J({ ok: false, e: 'rota' }, 404);
+}
+
+// ---------- pagamentos (Mercado Pago, Checkout Pro) ----------
+async function mp(env, path, opt = {}) {
+  const r = await fetch('https://api.mercadopago.com' + path, {
+    ...opt,
+    headers: { authorization: 'Bearer ' + env.MP_TOKEN, 'content-type': 'application/json', ...(opt.headers || {}) },
+  });
+  return r.json().catch(() => ({}));
+}
+const REF_RE = /^(DH-[A-Z0-9]{6})\.(p[1-4])\.([a-z0-9]{8})$/;
+async function credit(db, pay) {
+  if (!pay || pay.status !== 'approved' || pay.currency_id !== 'BRL') return false;
+  const m = REF_RE.exec(String(pay.external_reference || ''));
+  if (!m) return false;
+  const P = PACKS[m[2]];
+  if (!P || Number(pay.transaction_amount) + 0.001 < P.price) return false;
+  await db.batch([
+    db.prepare('INSERT INTO pays(id,ref,code,pack,cr,amount,ack,ts) VALUES(?,?,?,?,?,?,0,?) ON CONFLICT(id) DO NOTHING').bind(String(pay.id), m[0], m[1], m[2], P.cr, Number(pay.transaction_amount), now()),
+    db.prepare('UPDATE orders SET done=1 WHERE ref=?').bind(m[0]),
+  ]);
+  return true;
+}
+async function payRoute(path, req, env, db, ctx) {
+  if (path === 'pay/hook') {
+    // aviso do Mercado Pago: sempre confere o pagamento direto na API antes de liberar
+    const u = new URL(req.url);
+    let id = u.searchParams.get('data.id') || u.searchParams.get('id') || '';
+    let type = u.searchParams.get('type') || u.searchParams.get('topic') || '';
+    if (req.method === 'POST') {
+      const b = await body(req);
+      if (b && b.data && b.data.id) id = String(b.data.id);
+      if (b && b.type) type = b.type;
+    }
+    if (env.MP_TOKEN && /^\d{1,20}$/.test(id) && (type === 'payment' || type === '')) {
+      const pay = await mp(env, '/v1/payments/' + id);
+      await credit(db, pay);
+    }
+    return new Response('ok', { status: 200 });
+  }
+  const p = await auth(req, db);
+  if (!p) return J({ ok: false, e: 'conta' }, 401);
+  const b = req.method === 'POST' ? await body(req) : {};
+  if (path === 'pay/new') {
+    if (!env.MP_TOKEN) return J({ ok: false, e: 'desligado' });
+    const P = PACKS[b.pack];
+    if (!P) return J({ ok: false, e: 'pacote' }, 400);
+    if (!(await limit(db, 'po:' + p.code, 12, 3600000))) return J({ ok: false, e: 'limite' }, 429);
+    const ref = `${p.code}.${b.pack}.${rid(8)}`;
+    const pref = await mp(env, '/checkout/preferences', {
+      method: 'POST',
+      headers: { 'x-idempotency-key': ref },
+      body: JSON.stringify({
+        items: [{ id: b.pack, title: `Holobeasts - ${P.n}`, description: 'Cristais para usar no jogo Holobeasts', category_id: 'games', quantity: 1, currency_id: 'BRL', unit_price: P.price }],
+        external_reference: ref,
+        notification_url: SITE + '/api/v1/pay/hook',
+        back_urls: { success: SITE + '/obrigado.html', pending: SITE + '/obrigado.html', failure: SITE + '/obrigado.html?f=1' },
+        auto_return: 'approved',
+        statement_descriptor: 'HOLOBEASTS',
+        payment_methods: { installments: 1 },
+        metadata: { code: p.code, pack: b.pack },
+      }),
+    });
+    if (!pref || !pref.init_point) return J({ ok: false, e: 'mp' }, 502);
+    await db.prepare('INSERT INTO orders(ref,code,pack,ts,done) VALUES(?,?,?,?,0)').bind(ref, p.code, b.pack, now()).run();
+    return J({ ok: true, url: pref.init_point });
+  }
+  if (path === 'pay/claim') {
+    let pend = false;
+    if (env.MP_TOKEN) {
+      const os = await db.prepare('SELECT ref FROM orders WHERE code=? AND done=0 AND ts>? ORDER BY ts DESC LIMIT 3').bind(p.code, now() - 3 * 86400000).all();
+      const L = os.results || [];
+      if (L.length && (await limit(db, 'ps:' + p.code, 1, 6000))) {
+        for (const o of L) {
+          const r = await mp(env, '/v1/payments/search?external_reference=' + encodeURIComponent(o.ref));
+          for (const pay of (r && r.results) || []) {
+            if (!(await credit(db, pay)) && pay && (pay.status === 'pending' || pay.status === 'in_process')) pend = true;
+          }
+        }
+      }
+    }
+    const rs = await db.prepare('SELECT id,cr,pack FROM pays WHERE code=? AND ack=0 LIMIT 20').bind(p.code).all();
+    return J({ ok: true, items: rs.results || [], pend });
+  }
+  if (path === 'pay/ack') {
+    const ids = (Array.isArray(b.ids) ? b.ids : []).map(String).filter((x) => /^\d{1,20}$/.test(x)).slice(0, 20);
+    if (ids.length) await db.prepare(`UPDATE pays SET ack=1 WHERE code=? AND id IN (${ids.map(() => '?').join(',')})`).bind(p.code, ...ids).run();
+    return J({ ok: true });
+  }
+  return J({ ok: false, e: 'rota' }, 404);
+}
+
+export async function onRequest(ctx) {
+  const { request: req, env } = ctx;
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  const db = env.DB;
+  if (!db) return J({ ok: false, e: 'sem-db' }, 503);
+  const path = new URL(req.url).pathname.replace(/^\/api\/v1\/?/, '').replace(/\/+$/, '');
+  try {
+    await ensure(db);
+    if (path === 'reg') return req.method === 'POST' ? await reg(req, env, db) : J({ ok: false, e: 'metodo' }, 405);
+    if (path === 'fd') {
+      const c = await db.prepare('SELECT COUNT(fd) c FROM players').first();
+      return J({ ok: true, left: Math.max(0, FOUNDERS - (c.c | 0)) });
+    }
+    if (path.startsWith('pay/')) return await payRoute(path, req, env, db, ctx);
+    if (path === 'clans' || path.startsWith('clan')) {
+      const p = await auth(req, db);
+      if (!p) return J({ ok: false, e: 'conta' }, 401);
+      return await clanRoute(path, req, env, db, p);
+    }
+    return J({ ok: false, e: 'rota' }, 404);
+  } catch (e) {
+    return J({ ok: false, e: 'erro' }, 500);
+  }
+}
