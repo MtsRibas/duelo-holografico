@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **29**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **30**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -17,8 +17,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 29
-- Cristais, skins compradas e Passe Premium agora ficam salvos na sua conta (no servidor), não só no aparelho
-- Com o código de recuperação (Configurações › Perfil) você recupera tudo em outro aparelho ou depois de limpar os dados
-- Compras com cristais e resgates do Passe Premium são conferidos pelo servidor (mais seguro contra trapaças)
-- O que você já tinha no aparelho é levado para a conta automaticamente na primeira vez que abrir esta versão
+## Novidades da versão 30
+- Contas: crie um usuário e senha (ou entre com o Google, quando ativado) e seu progresso fica salvo na nuvem
+- Entre na mesma conta no celular e no PC: cartas, decks, nível, passe, cristais e skins vão junto
+- Não precisa mais guardar o código de recuperação (ele continua nas opções avançadas)
+- Novo botão para apagar a sua conta do servidor (Configurações › Perfil › Opções avançadas)

@@ -1,7 +1,9 @@
 // API do Holobeasts (Cloudflare Pages Functions + D1).
 // Conta simples (código de amigo + chave secreta do aparelho), Fundadores (100 primeiros),
 // clãs com chat, compras de cristais pelo Mercado Pago e a carteira do jogador
-// (cristais, skins compradas e Passe Premium ficam no servidor).
+// (cristais, skins compradas e Passe Premium ficam no servidor), login com Google ou
+// usuário e senha e progresso salvo na nuvem.
+// Variável opcional: GOOGLE_CLIENT_ID (ID do cliente OAuth do Google, é público).
 // Ligações: DB (D1). Segredo opcional: MP_TOKEN (Access Token de produção do Mercado Pago).
 
 const SITE = 'https://holobeasts.pages.dev';
@@ -37,6 +39,12 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS wal(code TEXT PRIMARY KEY, cr INTEGER DEFAULT 0, h TEXT DEFAULT '[]', c TEXT DEFAULT '[]', pr TEXT DEFAULT '', pg TEXT DEFAULT '[]', dy TEXT DEFAULT '{}', mig INTEGER DEFAULT 0, fdg INTEGER DEFAULT 0, v INTEGER DEFAULT 0, up INTEGER)`,
   `CREATE TABLE IF NOT EXISTS txl(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, d INTEGER, why TEXT, ts INTEGER)`,
   `CREATE INDEX IF NOT EXISTS txl_code ON txl(code, id)`,
+  `CREATE TABLE IF NOT EXISTS keys(kh TEXT PRIMARY KEY, code TEXT NOT NULL, ts INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS keys_code ON keys(code)`,
+  `CREATE TABLE IF NOT EXISTS ids(kind TEXT NOT NULL, sub TEXT NOT NULL, code TEXT NOT NULL, salt TEXT, ph TEXT, ts INTEGER, PRIMARY KEY(kind, sub))`,
+  `CREATE INDEX IF NOT EXISTS ids_code ON ids(code)`,
+  `CREATE TABLE IF NOT EXISTS saves(code TEXT PRIMARY KEY, d TEXT, ts INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS lses(tok TEXT PRIMARY KEY, code TEXT, st TEXT, nc TEXT, nk TEXT, ts INTEGER)`,
 ];
 let READY = false;
 async function ensure(db) {
@@ -101,13 +109,18 @@ async function auth(req, db) {
   const key = String(req.headers.get('x-key') || '');
   if (!/^DH-[A-Z0-9]{6}$/.test(code) || !/^[0-9a-f]{32}$/.test(key)) return null;
   const p = await db.prepare('SELECT * FROM players WHERE code=?').bind(code).first();
-  if (!p || p.kh !== (await sha('hb:' + key))) return null;
-  return p;
+  if (!p) return null;
+  return (await keyOk(db, p, key)) ? p : null;
 }
-async function body(req) {
+async function keyOk(db, p, key) {
+  const h = await sha('hb:' + key);
+  if (p.kh === h) return true;
+  return !!(await db.prepare('SELECT 1 FROM keys WHERE kh=? AND code=?').bind(h, p.code).first());
+}
+async function body(req, max = 4000) {
   try {
     const t = await req.text();
-    if (t.length > 4000) return {};
+    if (t.length > max) return {};
     return JSON.parse(t || '{}') || {};
   } catch (e) {
     return {};
@@ -127,7 +140,7 @@ async function reg(req, env, db) {
   let p = await db.prepare('SELECT * FROM players WHERE code=?').bind(code).first();
   const ip = await sha('ip:' + ipOf(req));
   if (p) {
-    if (p.kh !== kh) return J({ ok: false, e: 'codigo' }, 401);
+    if (!(await keyOk(db, p, key))) return J({ ok: false, e: 'codigo' }, 401);
     await db.prepare('UPDATE players SET nick=?, col=?, lv=?, tr=? WHERE code=?').bind(nick, col, lv, tr, code).run();
   } else {
     if (!(await limit(db, 'reg:' + ip, 30, 86400000))) return J({ ok: false, e: 'limite' }, 429);
@@ -610,6 +623,192 @@ async function walRoute(path, req, db, p) {
   return J({ ok: false, e: 'rota' }, 404);
 }
 
+
+// ---------- contas: Google, usuário e senha, progresso na nuvem ----------
+const SAVE_MAX = 600000;
+const UNAME = /^[a-z0-9_.]{3,16}$/;
+const PH = /^[0-9a-f]{64}$/;
+async function newDevKey(db, code) {
+  const r = new Uint8Array(16);
+  crypto.getRandomValues(r);
+  const k = [...r].map((x) => x.toString(16).padStart(2, '0')).join('');
+  await db.prepare('INSERT INTO keys(kh,code,ts) VALUES(?,?,?)').bind(await sha('hb:' + k), code, now()).run();
+  return k;
+}
+async function accInfo(db, code, env) {
+  const L = (await db.prepare('SELECT kind,sub FROM ids WHERE code=?').bind(code).all()).results || [];
+  const sv = await db.prepare('SELECT ts FROM saves WHERE code=?').bind(code).first();
+  const u = L.find((x) => x.kind === 'u');
+  return { u: u ? u.sub : null, g: L.some((x) => x.kind === 'g'), sts: sv ? Number(sv.ts) : 0, gon: !!env.GOOGLE_CLIENT_ID };
+}
+// token do Google (JWT RS256): confere assinatura com as chaves públicas do Google
+let GK = { t: 0, k: {} };
+async function gKeys(force) {
+  if (!force && now() - GK.t < 3600000 && Object.keys(GK.k).length) return GK.k;
+  const j = await (await fetch('https://www.googleapis.com/oauth2/v3/certs')).json();
+  GK = { t: now(), k: Object.fromEntries((j.keys || []).map((k) => [k.kid, k])) };
+  return GK.k;
+}
+function b64u(x) {
+  x = String(x).replace(/-/g, '+').replace(/_/g, '/');
+  while (x.length % 4) x += '=';
+  return Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
+}
+async function gVerify(jwt, aud) {
+  try {
+    const [h, p, sg] = String(jwt || '').split('.');
+    if (!sg) return null;
+    const td = new TextDecoder();
+    const H = JSON.parse(td.decode(b64u(h)));
+    const P = JSON.parse(td.decode(b64u(p)));
+    if (H.alg !== 'RS256') return null;
+    let K = (await gKeys())[H.kid];
+    if (!K) K = (await gKeys(true))[H.kid];
+    if (!K) return null;
+    const key = await crypto.subtle.importKey('jwk', { kty: K.kty, n: K.n, e: K.e, alg: 'RS256', ext: true }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sg), new TextEncoder().encode(h + '.' + p));
+    if (!ok) return null;
+    if (P.aud !== aud || !['accounts.google.com', 'https://accounts.google.com'].includes(P.iss) || !(P.exp * 1000 > now()) || !P.sub) return null;
+    return P;
+  } catch (e) {
+    return null;
+  }
+}
+async function accRoute(path, req, env, db) {
+  if (req.method !== 'POST') return J({ ok: false, e: 'metodo' }, 405);
+  const ip = await sha('ip:' + ipOf(req));
+  // ---- sem conta no aparelho: entrar com usuário e senha / página do Google
+  if (path === 'acc/login') {
+    const b = await body(req);
+    const u = String(b.u || '').toLowerCase().trim();
+    if (!UNAME.test(u) || !PH.test(String(b.ph || ''))) return J({ ok: false, e: 'dados' }, 400);
+    if (!(await limit(db, 'li:' + ip, 20, 900000)) || !(await limit(db, 'lu:' + u, 10, 900000))) return J({ ok: false, e: 'limite' }, 429);
+    const r = await db.prepare("SELECT code,salt,ph FROM ids WHERE kind='u' AND sub=?").bind(u).first();
+    if (!r || r.ph !== (await sha('pw:' + r.salt + ':' + b.ph))) return J({ ok: false, e: 'senha' }, 401);
+    const pl = await db.prepare('SELECT code,nick,lv,fd FROM players WHERE code=?').bind(r.code).first();
+    if (!pl) return J({ ok: false, e: 'senha' }, 401);
+    return J({ ok: true, code: r.code, k: await newDevKey(db, r.code), nick: pl.nick, lv: pl.lv | 0 });
+  }
+  if (path === 'acc/google') {
+    const b = await body(req);
+    if (!env.GOOGLE_CLIENT_ID) return J({ ok: false, e: 'desligado' });
+    if (!(await limit(db, 'gg:' + ip, 30, 900000))) return J({ ok: false, e: 'limite' }, 429);
+    const tok = String(b.tok || '');
+    const ls = /^[a-z0-9]{24}$/.test(tok) ? await db.prepare('SELECT * FROM lses WHERE tok=?').bind(tok).first() : null;
+    if (!ls || ls.ts < now() - 900000) return J({ ok: false, e: 'expirou' }, 400);
+    if (ls.st !== 'wait') return J({ ok: true, st: ls.st });
+    const P = await gVerify(b.cred, env.GOOGLE_CLIENT_ID);
+    if (!P) return J({ ok: false, e: 'google' }, 401);
+    const r = await db.prepare("SELECT code FROM ids WHERE kind='g' AND sub=?").bind(String(P.sub)).first();
+    let st = 'linked', nc = null, nk = null;
+    if (r && r.code === ls.code) st = 'ok';
+    else if (r && (await db.prepare('SELECT 1 FROM players WHERE code=?').bind(r.code).first())) {
+      st = 'login';
+      nc = r.code;
+      nk = await newDevKey(db, r.code);
+    } else {
+      if (r) await db.prepare("DELETE FROM ids WHERE kind='g' AND sub=?").bind(String(P.sub)).run();
+      const had = await db.prepare("SELECT 1 FROM ids WHERE kind='g' AND code=?").bind(ls.code).first();
+      if (had) st = 'outra';
+      else await db.prepare("INSERT INTO ids(kind,sub,code,ts) VALUES('g',?,?,?)").bind(String(P.sub), ls.code, now()).run();
+    }
+    await db.prepare('UPDATE lses SET st=?, nc=?, nk=? WHERE tok=?').bind(st, nc, nk, tok).run();
+    return J({ ok: true, st });
+  }
+  // ---- com a conta do aparelho
+  const p = await auth(req, db);
+  if (!p) return J({ ok: false, e: 'conta' }, 401);
+  if (!(await limit(db, 'a:' + p.code, 60, 60000))) return J({ ok: false, e: 'limite' }, 429);
+  if (path === 'acc/info') return J({ ok: true, ...(await accInfo(db, p.code, env)) });
+  if (path === 'acc/user') {
+    // cria (ou troca) o usuário e a senha desta conta
+    const b = await body(req);
+    const u = String(b.u || '').toLowerCase().trim();
+    if (!UNAME.test(u)) return J({ ok: false, e: 'usuario' }, 400);
+    if (hasBad(u.replace(/[_.]/g, ' '))) return J({ ok: false, e: 'palavra' }, 400);
+    if (!PH.test(String(b.ph || ''))) return J({ ok: false, e: 'dados' }, 400);
+    const o = await db.prepare("SELECT code FROM ids WHERE kind='u' AND sub=?").bind(u).first();
+    if (o && o.code !== p.code) return J({ ok: false, e: 'em-uso' }, 409);
+    const salt = rid(16);
+    await db.batch([
+      db.prepare("DELETE FROM ids WHERE kind='u' AND code=?").bind(p.code),
+      db.prepare("INSERT INTO ids(kind,sub,code,salt,ph,ts) VALUES('u',?,?,?,?,?)").bind(u, p.code, salt, await sha('pw:' + salt + ':' + b.ph), now()),
+    ]);
+    return J({ ok: true, ...(await accInfo(db, p.code, env)) });
+  }
+  if (path === 'acc/gstart') {
+    if (!env.GOOGLE_CLIENT_ID) return J({ ok: false, e: 'desligado' });
+    const tok = rid(24).replace(/[^a-z0-9]/g, 'x');
+    await db.batch([
+      db.prepare('DELETE FROM lses WHERE ts<?').bind(now() - 3600000),
+      db.prepare("INSERT INTO lses(tok,code,st,ts) VALUES(?,?,'wait',?)").bind(tok, p.code, now()),
+    ]);
+    return J({ ok: true, tok, url: SITE + '/entrar#' + tok });
+  }
+  if (path === 'acc/gpoll') {
+    const b = await body(req);
+    const r = await db.prepare('SELECT * FROM lses WHERE tok=? AND code=?').bind(String(b.tok || ''), p.code).first();
+    if (!r) return J({ ok: false, e: 'expirou' });
+    if (r.st === 'wait') return J({ ok: true, st: 'wait' });
+    await db.prepare('DELETE FROM lses WHERE tok=?').bind(r.tok).run();
+    if (r.st === 'login') {
+      const pl = await db.prepare('SELECT nick,lv FROM players WHERE code=?').bind(r.nc).first();
+      return J({ ok: true, st: 'login', code: r.nc, k: r.nk, nick: pl ? pl.nick : '', lv: pl ? pl.lv | 0 : 0 });
+    }
+    return J({ ok: true, st: r.st, ...(await accInfo(db, p.code, env)) });
+  }
+  if (path === 'acc/del') {
+    const b = await body(req);
+    if (b.ok !== 'APAGAR') return J({ ok: false, e: 'confirmar' }, 400);
+    if (p.clan) await clanLeave(db, p);
+    await db.batch([
+      db.prepare('DELETE FROM ids WHERE code=?').bind(p.code),
+      db.prepare('DELETE FROM keys WHERE code=?').bind(p.code),
+      db.prepare('DELETE FROM saves WHERE code=?').bind(p.code),
+      db.prepare('DELETE FROM wal WHERE code=?').bind(p.code),
+      db.prepare('DELETE FROM lses WHERE code=?').bind(p.code),
+      db.prepare('UPDATE msgs SET code=NULL, nick=? WHERE code=?').bind('Jogador removido', p.code),
+      // o número de Fundador fica reservado (não volta para a fila); o resto da linha é apagado
+      db.prepare("UPDATE players SET kh='apagado', nick='', clan=NULL, cj=NULL, lv=0, tr=0, seen=? WHERE code=?").bind(now(), p.code),
+    ]);
+    return J({ ok: true });
+  }
+  return J({ ok: false, e: 'rota' }, 404);
+}
+async function saveRoute(path, req, db) {
+  const p = await auth(req, db);
+  if (!p) return J({ ok: false, e: 'conta' }, 401);
+  if (path === 'save/get') {
+    const r = await db.prepare('SELECT d,ts FROM saves WHERE code=?').bind(p.code).first();
+    return J({ ok: true, d: r ? r.d : null, ts: r ? Number(r.ts) : 0 });
+  }
+  if (path === 'save/put') {
+    if (req.method !== 'POST') return J({ ok: false, e: 'metodo' }, 405);
+    if (!(await limit(db, 'sp:' + p.code, 30, 600000))) return J({ ok: false, e: 'limite' }, 429);
+    const b = await body(req, SAVE_MAX + 2000);
+    const d = typeof b.d === 'string' ? b.d : '';
+    if (!d || d.length > SAVE_MAX) return J({ ok: false, e: 'tamanho' }, 413);
+    try {
+      if (typeof JSON.parse(d) !== 'object') throw 0;
+    } catch (e) {
+      return J({ ok: false, e: 'dados' }, 400);
+    }
+    const base = Number(b.base) || 0;
+    const t = now();
+    // só grava se ninguém salvou depois (outro aparelho): senão o jogo baixa o mais novo
+    const r = await db
+      .prepare('INSERT INTO saves(code,d,ts) VALUES(?,?,?) ON CONFLICT(code) DO UPDATE SET d=excluded.d, ts=excluded.ts WHERE saves.ts<=?')
+      .bind(p.code, d, t, base)
+      .run();
+    if (!(r.meta && r.meta.changes)) {
+      const cur = await db.prepare('SELECT ts FROM saves WHERE code=?').bind(p.code).first();
+      return J({ ok: false, e: 'conflito', ts: cur ? Number(cur.ts) : 0 }, 409);
+    }
+    return J({ ok: true, ts: t });
+  }
+  return J({ ok: false, e: 'rota' }, 404);
+}
+
 export async function onRequest(ctx) {
   const { request: req, env } = ctx;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
@@ -624,6 +823,9 @@ export async function onRequest(ctx) {
       return J({ ok: true, left: Math.max(0, FOUNDERS - (c.c | 0)) });
     }
     if (path.startsWith('pay/')) return await payRoute(path, req, env, db, ctx);
+    if (path === 'cfg') return J({ ok: true, gid: env.GOOGLE_CLIENT_ID || null });
+    if (path.startsWith('acc/')) return await accRoute(path, req, env, db);
+    if (path.startsWith('save/')) return await saveRoute(path, req, db);
     if (path === 'wal' || path === 'earn' || path === 'buy' || path === 'prem') {
       const p = await auth(req, db);
       if (!p) return J({ ok: false, e: 'conta' }, 401);

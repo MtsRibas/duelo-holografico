@@ -2357,6 +2357,37 @@ svg.gem{width:18px;height:18px;flex:none;vertical-align:-3px;fill:initial;stroke
  .cm{max-width:92%}
 }
 
+/* v30: conta */
+.g-ic{width:18px;height:18px;flex:none;vertical-align:-3px}
+.btn.gbtn:not(.pri):not(.ghost){background:#fff!important;color:#1f1f1f!important;text-shadow:none!important;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.gbtn:not(.pri):not(.ghost):hover{background:#eef2ff!important}
+.btn.gbtn span{color:#1f1f1f;text-shadow:none}
+.btn.wide{width:100%}
+.ac30 .ac-st{margin:2px 0 0;font:400 16px/1.25 var(--disp)}
+.ac30 .ac-st.ok{color:#7dffa8}
+.ac30 .ac-st.warn{color:#ffd166}
+.ac30 .ac-g{display:inline-flex;align-items:center;gap:4px;font-style:normal;padding:1px 8px 1px 6px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 12px/1.6 Inter,sans-serif;vertical-align:2px}
+.ac30 .ac-g .g-ic{width:13px;height:13px;vertical-align:0}
+.ac30 .ac-bt{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.ac-bt.col{display:flex;flex-direction:column;gap:8px;width:100%}
+.lnk{background:none;border:0;padding:4px 0;color:#9fe9ff;font:600 13.5px Inter,sans-serif;text-decoration:underline;cursor:pointer;align-self:flex-start}
+.ac-adv{margin-top:6px;border-top:1px solid rgba(255,255,255,.12);padding-top:6px}
+.ac-adv summary{cursor:pointer;color:#a9b4e0;font:600 13px Inter,sans-serif}
+.ac-adv .row{justify-content:flex-start;flex-wrap:wrap;gap:6px;margin:4px 0}
+.btn.del:not(.pri):not(.ghost){background:linear-gradient(180deg,#ff8aa3 0,#ff5a7e 48%,#e0335c 52%,#c92a50 100%)!important}
+.box.ac30m{width:min(440px,94vw);display:flex;flex-direction:column;gap:10px}
+.box.ac30m h2{display:flex;align-items:center;gap:8px}
+.box.ac30m h2 .g-ic{width:24px;height:24px}
+.box.ac30m .row{justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.box.ac30m.nud .ac-bt.col .btn{width:100%}
+.ac-f{display:flex;flex-direction:column;gap:8px}
+.ac-f .fld input{width:100%;box-sizing:border-box}
+.ac-f .err{color:#ffb3c7;font-weight:700;min-height:1.2em;margin:0;font-size:13.5px}
+.ac-or{display:flex;align-items:center;gap:10px;margin:2px 0;color:#a9b4e0;font-size:13px}
+.ac-or::before,.ac-or::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.18)}
+.ac-spin{width:38px;height:38px;margin:6px auto;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#4ff0ff;animation:acsp 1s linear infinite}
+@keyframes acsp{to{transform:rotate(360deg)}}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -2593,7 +2624,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=29,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=30,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -6397,7 +6428,7 @@ function credHTML(){
  <p class="lic"><b>MIT, ISC e BSD-3</b>: software livre; os avisos de copyright acompanham os arquivos do jogo. <code>${LIC19['MIT']}</code></p>
  <p class="lic">Nenhum autor listado aqui endossa este jogo.</p></div>`;
 }
-const PRIV19_DATA='6 de dezembro de 2026, v29';
+const PRIV19_DATA='6 de dezembro de 2026, v30';
 function privHTML(){
  return `<div class="priv">
  <p class="upd">Última atualização: ${PRIV19_DATA}</p>
@@ -6405,7 +6436,7 @@ function privHTML(){
  <h4>1. O que fica no seu aparelho</h4>
  <p>Seu progresso é guardado só no armazenamento local deste aparelho (navegador ou app):</p>
  <ul><li>perfil: apelido, cor do avatar, código de amigo, experiência e estatísticas;</li><li>coleção de cartas, decks salvos, passe de batalha, progresso da Torre, fundo e skins escolhidos;</li><li>lista de amigos (códigos de amigo);</li><li>configurações de áudio, gráficos e tutorial.</li></ul>
- <p>Esses dados não ficam em servidor. Se você apagar os dados do navegador ou desinstalar o app, esse progresso é perdido. Cristais, skins compradas e Passe Premium ficam na sua conta (veja abaixo) e voltam com o código de recuperação.</p>
+ <p>Na conta de convidado, esses dados ficam só no aparelho: se você apagar os dados do navegador ou desinstalar o app, esse progresso é perdido. Se você entrar com o Google ou criar um usuário e senha, uma cópia desse progresso fica salva no servidor (veja abaixo) e volta quando você entra em outro aparelho.</p>
  <h4>2. Jogar online</h4>
  <p>As partidas online usam a biblioteca PeerJS. Um servidor de sinalização (o público do PeerJS, <code>0.peerjs.com</code>, ou um servidor próprio do projeto) apresenta os aparelhos um ao outro, e depois eles se conectam diretamente (WebRTC). Servidores STUN/TURN (por exemplo do Google e da Cloudflare) ajudam na conexão e, quando a conexão direta não é possível, podem repassar os dados da partida. O jogo baixa do GitHub a lista desses servidores (<code>net.json</code>).</p>
  <p>Quando você está online, o jogo envia aos outros jogadores e ao saguão: apelido, cor do avatar, código de amigo, nível, duelista escolhido, poder do deck, seu status (livre, na fila ou em partida), convites e até 40 códigos de amigo. Durante uma partida são enviados o seu deck e as suas jogadas.</p>
@@ -6420,10 +6451,12 @@ function privHTML(){
  <h4>Compras</h4>
  <p>As compras de cristais são processadas pelo Mercado Pago (Pix ou cartão), que segue a própria política de privacidade. O jogo não recebe os dados do cartão nem do pagador: guarda só o número do pagamento, o pacote comprado, o valor, o código de amigo e a data, para entregar os cristais e resolver problemas, pelo tempo exigido por lei.</p>
  <p>A sua carteira fica na conta do servidor: saldo de cristais, skins compradas, Passe Premium e resgates do passe, contadores diários de cristais grátis e um histórico das entradas e saídas de cristais (motivo, quantidade e data), usado para resolver problemas e evitar fraudes. Se um pagamento for reembolsado ou contestado, os cristais dele são retirados.</p>
+ <h4>Login com Google ou usuário e senha</h4>
+ <p>O login é opcional. Com o <b>Google</b>, o jogo recebe do Google um token assinado e guarda só o número de identificação da sua conta Google: não guardamos e-mail, nome nem foto. Com <b>usuário e senha</b>, guardamos o nome de usuário e uma versão protegida da senha (calculada no seu aparelho e protegida de novo no servidor); a senha em si nunca é enviada. Para cada aparelho conectado, guardamos uma chave protegida (hash). Com login, uma cópia do progresso do jogo (coleção, decks, perfil, passe, Torre, amigos e cosméticos escolhidos) fica salva no servidor para você jogar em outros aparelhos.</p>
  <h4>4. Crianças</h4>
  <p>O jogo não pede dados pessoais. Recomendamos que crianças e adolescentes joguem online e usem o chat do clã com a orientação de um responsável, e não usem o nome real como apelido. Compras devem ser feitas por um responsável. Os baús vendidos na loja mostram tudo o que vem dentro antes da compra.</p>
  <h4>5. Seus direitos (LGPD)</h4>
- <p>Os dados do aparelho ficam sob o seu controle: você pode ver, mudar o apelido a qualquer momento e apagar tudo com o botão abaixo. Para apagar a conta do servidor (clã, mensagens, selo e carteira, incluindo cristais e itens comprados), saia do clã e peça a remoção em <b>Enviar feedback</b>, informando seu código de amigo. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
+ <p>Os dados do aparelho ficam sob o seu controle: você pode ver, mudar o apelido a qualquer momento e apagar tudo com o botão abaixo. Para apagar a sua conta do servidor (login, progresso salvo, carteira com cristais e itens comprados e lugar no clã), use <b>Configurações › Perfil › Opções avançadas › Apagar minha conta do servidor</b>. Os registros de pagamento são mantidos pelo tempo exigido por lei. Dúvidas sobre privacidade podem ser enviadas pela página do projeto no GitHub (<code>github.com/gabriel01dev/duelo-holografico</code>). Relatos de problemas enviados por lá são públicos: não inclua dados pessoais.</p>
  <p>Esta política também está publicada em <code>gabriel01dev.github.io/duelo-holografico/privacidade.html</code>.</p>
  <h4>6. Mudanças</h4>
  <p>Se esta política mudar, a data acima será atualizada e a novidade aparecerá no jogo.</p>
@@ -7031,7 +7064,7 @@ function shopHTML(){
   body=`<p class="mut sm sh-top">Skins das criaturas do seu deck. Muitas também podem ser liberadas de graça jogando (veja em Visual).</p><div class="sh-grid">${L.map(k=>shopCard(k)).join('')}</div>`}
  else{
   body=`<div class="sh-packs">${PACKS.map(p=>`<button class="sh-pk${p.tag?' hot':''}" data-a="crbuy" data-v="${p.id}">${p.tag?`<em>${p.tag}</em>`:''}<span class="sh-gems n${p.lv}">${GEM}${p.lv>1?GEM:''}${p.lv>2?GEM:''}</span><b>${fmtN(p.cr+p.b)}</b><small>${p.b?`${fmtN(p.cr)} + ${fmtN(p.b)} de bônus`:'cristais'}</small><i>R$ ${p.p}</i></button>`).join('')}</div>
-  <div class="sh-info"><p><b>Pix ou cartão</b> pelo Mercado Pago. O pagamento abre no navegador e os cristais chegam no jogo sozinhos, em até 1 minuto depois da aprovação.</p><p>O jogo nunca vê os dados do seu cartão. Cristais, skins compradas e Passe Premium ficam salvos na sua conta: guarde o código de recuperação em Configurações › Perfil.</p><p><b>Menor de 18 anos?</b> Peça para um responsável fazer a compra.</p><p class="mut">Problema com uma compra? Use <b>Enviar feedback</b> e informe o número do pagamento.</p></div>
+  <div class="sh-info"><p><b>Pix ou cartão</b> pelo Mercado Pago. O pagamento abre no navegador e os cristais chegam no jogo sozinhos, em até 1 minuto depois da aprovação.</p><p>O jogo nunca vê os dados do seu cartão. Cristais, skins compradas e Passe Premium ficam salvos na sua conta. Para não perder nada, entre com o Google ou crie um usuário em Configurações › Perfil.</p><p><b>Menor de 18 anos?</b> Peça para um responsável fazer a compra.</p><p class="mut">Problema com uma compra? Use <b>Enviar feedback</b> e informe o número do pagamento.</p></div>
   <div class="row"><button class="btn" data-a="paychk">Já paguei: verificar agora</button></div>`}
  return `<div class="box sh28"><button class="x" data-a="close" aria-label="Fechar">×</button><div class="sh-h"><h2>Loja</h2><button class="sh-bal" data-a="shtab" data-v="cr" title="Seus cristais">${GEM}<b data-cr>${fmtN(CR.n)}</b><em>+</em></button></div><div class="stabs sh-tabs">${Object.entries(T).map(([k,n])=>`<button class="${SHU.tab===k?'on':''}" data-a="shtab" data-v="${k}">${n}</button>`).join('')}</div><div class="sh-body">${body}</div></div>`}
 function buyItem(k,back){
@@ -7170,7 +7203,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   pmclaim:()=>{const m=premClaim(+v);if(m){sfx('super');toast(m);renderPass();lbUpd()}},
   cvhav:()=>{CV.hav=v;cosRefresh();sfx('click')},
   cvhs:()=>{const av=CV.hav;if(v&&!hsOwn(av,v)){if(v==='fundador'){toast('Exclusiva dos 100 primeiros jogadores.');sfx('deny');return}buyItem('hs:'+av+':'+v,()=>cosOpen('hs'));return}if(v)COS.hs[av]=v;else delete COS.hs[av];cosSave();cosRefresh();hsRefresh();sfx(v?'gem':'click')},
-  accshow:()=>openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Código de recuperação</h2><p class="mut">Guarde em um lugar seguro (anote ou tire um print). Com ele, você recupera cristais, skins compradas, Passe Premium, selo de Fundador e clã em outro aparelho. Quem tiver esse código controla a sua conta: não mostre para ninguém.</p><code class="acc-code" id="accCode">${PROF.code}:${ACC.k}</code><div class="row"><button class="btn pri" data-a="acccopy">Copiar</button><button class="btn" data-a="settings">Voltar</button></div></div>`),
+  accshow:()=>openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Código de recuperação</h2><p class="mut">Guarde em um lugar seguro (anote ou tire um print). Com ele, você recupera a conta em outro aparelho, mesmo sem login com Google ou usuário. Quem tiver esse código controla a sua conta: não mostre para ninguém.</p><code class="acc-code" id="accCode">${PROF.code}:${ACC.k}</code><div class="row"><button class="btn pri" data-a="acccopy">Copiar</button><button class="btn" data-a="settings">Voltar</button></div></div>`),
   acccopy:()=>{try{navigator.clipboard.writeText(PROF.code+':'+ACC.k).then(()=>toast('Copiado'),()=>toast('Selecione e copie o código'))}catch(er){toast('Selecione e copie o código')}},
   accrest:()=>openModal(`<div class="box shc"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Restaurar conta</h2><p class="mut">Cole o código de recuperação do outro aparelho. Seu código de amigo passa a ser o da conta restaurada. A coleção e os cristais ficam como estão neste aparelho.</p><form data-f="accrest"><input id="accIn" autocomplete="off" placeholder="DH-XXXXXX:…" class="acc-in"><div class="row"><button class="btn" type="button" data-a="settings">Voltar</button><button class="btn pri" type="submit">Restaurar</button></div></form></div>`),
   clan:()=>clanOpen(),
@@ -7198,7 +7231,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!
   accrest:async()=>{const m=String($('#accIn').value||'').trim().match(/^(DH-[A-Z0-9]{6})\s*[:\s]\s*([0-9a-f]{32})$/i);if(!m){toast('Código inválido.');return}
    const code=m[1].toUpperCase(),k=m[2].toLowerCase();const j=await api('/reg',{nick:PROF.nick,col:PROF.col|0,lv:lvOf(PROF.xp).lv,tr:PROF.tr|0},{code,k});
    if(!j.ok){toast(j.e==='codigo'?'Código de recuperação incorreto.':'Não deu para restaurar agora.');return}
-   PROF.code=code;ACC.k=k;ACC.reg=1;ACC.fd=j.fd||null;ACC.fdGot=1;ACC.clan=j.clan||null;accSave();profSave();ACCP=null;toast('Conta restaurada!');sfx('super');settingsPanel('perfil');crClaim(true)},
+   accSwitch(code,k)},
  };
  if(H[k]){e.preventDefault();H[k]()}
 },true);
@@ -7316,10 +7349,174 @@ async function crClaim(manual){
   const its=(j.items||[]).filter(x=>x&&x.id&&!CR.paid.includes(String(x.id)));let t=0;
   for(const x of its){CR.paid.push(String(x.id));t+=x.cr|0}
   if(CR.paid.length>60)CR.paid=CR.paid.slice(-60);crSave();
-  if(t){PAYW.until=0;sfx('super');openModal(`<div class="box shc ok"><h2>Compra confirmada!</h2><div class="shc-im"><span class="sh-gems n3">${GEM}${GEM}${GEM}</span></div><b>+${fmtN(t)} cristais</b><p class="mut">Obrigado por apoiar o Holobeasts! Os cristais ficam salvos na sua conta. Guarde o código de recuperação para não perder nada se trocar de aparelho ou limpar os dados.</p><div class="row"><button class="btn pri" data-a="shop">Ir para a loja</button><button class="btn" data-a="accshow">Ver código de recuperação</button></div></div>`)}
+  if(t){PAYW.until=0;sfx('super');openModal(`<div class="box shc ok"><h2>Compra confirmada!</h2><div class="shc-im"><span class="sh-gems n3">${GEM}${GEM}${GEM}</span></div><b>+${fmtN(t)} cristais</b><p class="mut">Obrigado por apoiar o Holobeasts! Os cristais ficam salvos na sua conta.${acLnk()?'':' Entre com o Google ou crie um usuário e senha para não perder nada se trocar de aparelho.'}</p><div class="row"><button class="btn pri" data-a="shop">Ir para a loja</button>${acLnk()?'':'<button class="btn" data-a="acsave">Salvar minha conta</button>'}</div></div>`)}
   else if(manual)toast(j.pend?'Pagamento ainda não aprovado. Pix aprova na hora; cartão pode levar alguns minutos.':'Nenhuma compra nova encontrada.');
   if((j.items||[]).length)api('/pay/ack',{ids:(j.items||[]).map(x=>String(x.id))});
  }finally{CRC2=false}}
+
+/* ===== v30: conta com Google ou usuário e senha + progresso salvo na nuvem ===== */
+const SYNC_KEYS=['dh-col','dh-cos','dh-deck','dh-decks','dh-f6','dh-friends','dh-pass','dh-prof','dh-shop','dh-tower','dh-tut'];
+const ACI={u:null,g:false,sts:0,gon:false,ok:false};
+const acLnk=()=>!!(ACI.u||ACI.g);
+const GSVG='<svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+function snapSave(){const o={};for(const k of SYNC_KEYS){try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(e){}}return JSON.stringify(o)}
+let SNAP_LAST=null,SBUSY=false;
+async function ac30Info(){
+ const j=await api('/acc/info',{});
+ if(j.ok){Object.assign(ACI,{u:j.u||null,g:!!j.g,sts:+j.sts||0,gon:!!j.gon,ok:true});ACC.lnk=acLnk()?1:0;accSave()}
+ return j}
+/* envia o progresso (só contas com login). Se outro aparelho salvou depois, baixa o mais novo. */
+async function cloudPush(force){
+ if(window.DH_AUTOPLAY||SBUSY||!ACC.lnk)return null;const d=snapSave();if(!force&&d===SNAP_LAST)return null;
+ SBUSY=true;try{const j=await api('/save/put',{d,base:+ACC.sts||0});
+  if(j.ok){ACC.sts=j.ts;accSave();SNAP_LAST=d}
+  else if(j.e==='conflito')cloudPull();
+  return j}finally{SBUSY=false}}
+let PULLW=false;
+async function cloudPull(){
+ const j=await api('/save/get');if(!j.ok||!j.d)return false;
+ const go=()=>{applySave(j.d,PROF.code);ACC.sts=+j.ts||0;accSave();toast('Carregando o progresso salvo na conta…');setTimeout(()=>location.reload(),700)};
+ if(S.screen==='menu'&&$('#modal').hidden)go();
+ else if(!PULLW){PULLW=true;const t=setInterval(()=>{if(S.screen==='menu'&&$('#modal').hidden){clearInterval(t);go()}},1500)}
+ return true}
+function applySave(d,code){
+ let o;try{o=JSON.parse(d)}catch(e){return false}
+ for(const k of SYNC_KEYS)if(typeof o[k]==='string')try{localStorage.setItem(k,o[k])}catch(e){}
+ try{const pr=JSON.parse(localStorage.getItem('dh-prof')||'{}');pr.code=code;localStorage.setItem('dh-prof',JSON.stringify(pr))}catch(e){}
+ return true}
+/* troca este aparelho para outra conta (login) e recarrega o jogo */
+async function accSwitch(code,k){
+ const j=await api('/save/get',null,{code,k});
+ try{
+  localStorage.setItem('dh-acc',JSON.stringify({k,reg:1,fdGot:1,lnk:1,sts:j.ok?+j.ts||0:0}));
+  localStorage.setItem('dh-cr',JSON.stringify({n:0,paid:[],fw:'',sv:1,q:[]}));
+  if(j.ok&&j.d)applySave(j.d,code);
+  else{const pr=JSON.parse(localStorage.getItem('dh-prof')||'{}');pr.code=code;localStorage.setItem('dh-prof',JSON.stringify(pr))}
+ }catch(e){}
+ sfx('super');openModal(`<div class="box shc ok"><h2>Conta carregada!</h2><p class="mut">Abrindo o seu progresso…</p></div>`);
+ setTimeout(()=>location.reload(),900)}
+async function acSync(){
+ if(window.DH_AUTOPLAY)return;
+ const j=await ac30Info();if(!j.ok)return;
+ acRefresh();
+ if(ACC.lnk){
+  if((+ACI.sts||0)>(+ACC.sts||0)+500)cloudPull();   // outro aparelho salvou depois deste
+  else cloudPush(!ACI.sts)}
+ acNudge()}
+
+/* ---------- telas ---------- */
+function accBody(){
+ const st=!ACI.ok?`<p class="ac-st mut">Conectando à conta…</p>`:acLnk()
+  ?`<p class="ac-st ok">✓ Progresso salvo na sua conta${ACI.g?' <i class="ac-g">'+GSVG+'Google</i>':''}${ACI.u?` · usuário <b>${esc(ACI.u)}</b>`:''}</p><p class="mut sm">Cartas, decks, nível, passe, cristais e skins ficam guardados. Em outro aparelho, é só entrar na mesma conta.</p>`
+  :`<p class="ac-st warn">Conta de convidado</p><p class="mut sm">Seu progresso está só neste aparelho. ${ACI.gon?'Entre com o Google ou crie':'Crie'} um usuário e senha para não perder nada e jogar em outros aparelhos.</p>`;
+ return `${fdTag()}${st}
+ <div class="row ac-bt">${ACI.g||!ACI.gon?'':`<button class="btn gbtn" data-a="acg">${GSVG}<span>${acLnk()?'Ligar ao Google':'Entrar com Google'}</span></button>`}<button class="btn" data-a="acu">${ACI.u?'Trocar usuário ou senha':'Criar usuário e senha'}</button></div>
+ <button class="lnk" data-a="acin">Já tenho conta: entrar em outra conta</button>
+ <details class="ac-adv"><summary>Opções avançadas</summary><p class="mut sm">O código de recuperação também traz a conta de volta. Não mostre para ninguém.</p><div class="row"><button class="btn sm" data-a="accshow">Ver código</button><button class="btn sm" data-a="accrest">Restaurar com código</button></div><button class="btn sm del" data-a="acdel">Apagar minha conta do servidor</button></details>`}
+function accHTML(){return `<div class="fld"><span>Conta</span><div class="acc28 ac30">${accBody()}</div></div>`}
+function acModal(){openModal(`<div class="box ac30m"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Sua conta</h2><div class="acc28 ac30">${accBody()}</div></div>`)}
+function acRefresh(){if(document.querySelector('.box.ac30m'))acModal();else if(document.querySelector('.acc28.ac30')&&document.querySelector('#stNick'))settingsPanel('perfil')}
+function acNudge(){
+ if(acLnk()||!ACI.ok||window.DH_AUTOPLAY)return;
+ let lv=1;try{lv=lvOf(PROF.xp).lv}catch(e){}
+ if(!(lv>=3||CR.n>0||ACC.fd))return;
+ if(Date.now()-(ACC.nud|0)<3*864e5)return;
+ const t=setInterval(()=>{if(S.screen==='menu'&&$('#modal').hidden&&!ACC.fdShow){clearInterval(t);ACC.nud=Date.now();accSave();
+  openModal(`<div class="box ac30m nud"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Salve seu progresso</h2><p class="mut">Hoje suas cartas, cristais e skins estão só neste aparelho. Com uma conta, nada se perde e você joga no celular e no PC.</p><div class="ac-bt col">${ACI.gon?`<button class="btn gbtn" data-a="acg">${GSVG}<span>Entrar com Google</span></button>`:''}<button class="btn" data-a="acu">Criar usuário e senha</button><button class="btn" data-a="close">Agora não</button></div></div>`)}},2500)}
+const ACERR={'em-uso':'Esse nome de usuário já existe. Escolha outro.','usuario':'Usuário inválido: use de 3 a 16 letras minúsculas, números, ponto ou _.','palavra':'Esse nome tem palavras não permitidas.','senha':'Usuário ou senha incorretos.','limite':'Muitas tentativas. Espere alguns minutos.','rede':'Sem conexão. Tente de novo.','desligado':'Entrar com Google ainda não está disponível. Use usuário e senha.'};
+const acErr=e=>ACERR[e]||'Não deu agora. Tente de novo em instantes.';
+function acUserForm(mode){
+ mode=mode||(ACI.u?'edit':'new');
+ const ttl=mode==='login'?'Entrar na sua conta':mode==='edit'?'Trocar usuário ou senha':'Criar usuário e senha';
+ openModal(`<div class="box ac30m"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>${ttl}</h2>
+ ${mode==='login'&&ACI.gon?`<button class="btn gbtn wide" data-a="acg">${GSVG}<span>Entrar com Google</span></button><p class="ac-or"><span>ou</span></p>`:''}
+ <form class="ac-f" data-f="${mode==='login'?'acin':'acu'}" autocomplete="on">
+  <label class="fld"><span>Usuário</span><input id="acU" name="username" maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false" value="${mode==='edit'?esc(ACI.u||''):''}" placeholder="ex.: lobo_holo" required></label>
+  <label class="fld"><span>${mode==='edit'?'Nova senha':'Senha'}</span><input id="acP" type="password" maxlength="64" autocomplete="${mode==='login'?'current-password':'new-password'}" required></label>
+  ${mode==='login'?'':`<label class="fld"><span>Repita a senha</span><input id="acP2" type="password" maxlength="64" autocomplete="new-password" required></label>`}
+  <p class="err" id="acE"></p>
+  <button class="btn pri wide" type="submit">${mode==='login'?'Entrar':mode==='edit'?'Salvar':'Criar conta'}</button>
+ </form>
+ ${mode==='new'?`<button class="lnk" data-a="acin">Já tenho conta: entrar</button><p class="mut sm">Sem e-mail. Anote a senha: se esquecer, só dá para recuperar pelo Google (se estiver ligado) ou pelo código de recuperação.</p>`:''}
+ ${mode==='login'?`<p class="mut sm">Ao entrar, este aparelho passa a usar o progresso dessa conta.</p>`:''}</div>`);
+ setTimeout(()=>{const i=$('#acU');if(i&&mode!=='edit')i.focus()},60)}
+async function pwHash(u,pw){
+ const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']);
+ const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode('holobeasts:'+u),iterations:150000,hash:'SHA-256'},k,256);
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function acFormVals(two){
+ const u=String($('#acU').value||'').trim().toLowerCase(),p=String($('#acP').value||''),E=$('#acE');
+ const bad=m=>{if(E)E.textContent=m;sfx('deny');return null};
+ if(!/^[a-z0-9_.]{3,16}$/.test(u))return bad(ACERR.usuario);
+ if(p.length<6)return bad('A senha precisa ter pelo menos 6 caracteres.');
+ if(two&&p!==String($('#acP2').value||''))return bad('As senhas não são iguais.');
+ return {u,p}}
+function acBusy(on){const b=document.querySelector('.ac-f button[type="submit"]');if(b){b.disabled=on;b.classList.toggle('wait',on)}}
+async function acUserSave(){
+ const v=acFormVals(true);if(!v)return;acBusy(true);
+ try{if(!(await walReady())){$('#acE').textContent=ACERR.rede;return}
+  const j=await api('/acc/user',{u:v.u,ph:await pwHash(v.u,v.p)});
+  if(!j.ok){$('#acE').textContent=acErr(j.e);sfx('deny');return}
+  Object.assign(ACI,{u:j.u,g:!!j.g,sts:+j.sts||0,ok:true});ACC.lnk=1;accSave();
+  await cloudPush(true);sfx('super');toast('Pronto! Seu progresso fica salvo na conta '+j.u+'.');acModal()}
+ finally{acBusy(false)}}
+function acConfirmSwitch(code,k,nick,lv){
+ if(code===PROF.code){toast('Você já está nessa conta.');acModal();return}
+ const lose=acLnk()?'O progresso atual continua salvo na conta de agora.':'Atenção: o progresso de convidado deste aparelho será substituído e perdido.';
+ ACW.sw={code,k};
+ openModal(`<div class="box ac30m"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Carregar esta conta?</h2><p><b>${esc(nick||'Duelista')}</b>${lv?` · nível ${lv|0}`:''}</p><p class="mut">${lose}</p><div class="row"><button class="btn" data-a="close">Cancelar</button><button class="btn pri" data-a="acswok">Carregar conta</button></div></div>`)}
+async function acLogin(){
+ const v=acFormVals(false);if(!v)return;acBusy(true);
+ try{const j=await api('/acc/login',{u:v.u,ph:await pwHash(v.u,v.p)});
+  if(!j.ok){$('#acE').textContent=acErr(j.e);sfx('deny');return}
+  acConfirmSwitch(j.code,j.k,j.nick,j.lv)}
+ finally{acBusy(false)}}
+const ACW={tok:null,t:null,until:0,sw:null};
+async function acGoogle(){
+ if(!(await walReady())){toast(ACERR.rede);return}
+ const j=await api('/acc/gstart',{});
+ if(!j.ok||!/^https:\/\//.test(j.url||'')){toast(acErr(j.e));return}
+ ACW.tok=j.tok;ACW.until=Date.now()+15*60000;openExt(j.url);
+ openModal(`<div class="box ac30m"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>${GSVG} Entrar com Google</h2><p class="mut">Termine o login na página que abriu no navegador e depois volte para cá. O jogo percebe sozinho.</p><div class="ac-spin"></div><div class="row"><button class="btn" data-a="close">Cancelar</button></div></div>`);
+ acGPoll()}
+function acGPoll(){clearTimeout(ACW.t);if(!ACW.tok||Date.now()>ACW.until)return;ACW.t=setTimeout(async()=>{
+ const j=await api('/acc/gpoll',{tok:ACW.tok});
+ if(!j.ok){if(j.e==='expirou'){ACW.tok=null;return}acGPoll();return}
+ if(j.st==='wait'){acGPoll();return}
+ ACW.tok=null;
+ if(j.st==='login'){acConfirmSwitch(j.code,j.k,j.nick,j.lv);return}
+ Object.assign(ACI,{u:j.u||null,g:!!j.g,sts:+j.sts||0,ok:true});ACC.lnk=acLnk()?1:0;accSave();
+ if(j.st==='linked'){await cloudPush(true);sfx('super');openModal(`<div class="box ac30m"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Conta salva!</h2><p class="mut">Seu progresso agora fica salvo na sua conta Google. Em outro aparelho, toque em <b>Entrar com Google</b>.</p><div class="row"><button class="btn pri" data-a="close">Jogar</button></div></div>`)}
+ else if(j.st==='ok'){toast('Essa conta Google já está ligada a este jogo.');acModal()}
+ else if(j.st==='outra'){toast('Esta conta já está ligada a outra conta Google.');acModal()}
+},2500)}
+function acDel(step){
+ if(!step){openModal(`<div class="box ac30m"><button class="x" data-a="close" aria-label="Fechar">×</button><h2>Apagar a conta?</h2><p class="mut">Isso apaga do servidor: login (Google e usuário), progresso salvo na nuvem, cristais, skins compradas, Passe Premium e o seu lugar no clã. <b>Não dá para desfazer.</b> O progresso deste aparelho continua aqui como convidado.</p><div class="row"><button class="btn" data-a="close">Cancelar</button><button class="btn del" data-a="acdel2">Apagar para sempre</button></div></div>`);return}
+ (async()=>{const j=await api('/acc/del',{ok:'APAGAR'});
+  if(!j.ok){toast(acErr(j.e));return}
+  try{localStorage.removeItem('dh-acc');localStorage.setItem('dh-cr',JSON.stringify({n:0,paid:[],fw:'',q:[]}));const pr=JSON.parse(localStorage.getItem('dh-prof')||'{}');pr.code=newCode();localStorage.setItem('dh-prof',JSON.stringify(pr))}catch(e){}
+  openModal(`<div class="box shc"><h2>Conta apagada</h2><p class="mut">Os seus dados foram removidos do servidor.</p></div>`);setTimeout(()=>location.reload(),1200)})()}
+
+/* ---------- cliques e formulários ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+ const H={acg:()=>acGoogle(),acu:()=>acUserForm(),acin:()=>acUserForm('login'),acsave:()=>acModal(),acdel:()=>acDel(),acdel2:()=>acDel(2),
+  acswok:()=>{const s=ACW.sw;if(s)accSwitch(s.code,s.k)}};
+ if(H[a]){e.preventDefault();e.stopImmediatePropagation();sfx('click');H[a]()}
+},true);
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;const k=f.dataset.f;
+ const H={acu:()=>acUserSave(),acin:()=>acLogin()};
+ if(H[k]){e.preventDefault();e.stopImmediatePropagation();H[k]()}
+},true);
+
+/* ---------- início ---------- */
+setTimeout(()=>{
+ if(window.DH_AUTOPLAY)return;
+ setTimeout(async()=>{if(await walReady())acSync()},3500);
+ setInterval(()=>{if(ACC.lnk)cloudPush()},120000);
+ setInterval(()=>{if(WS_OK)ac30Info().then(j=>{if(j.ok&&ACC.lnk&&(+ACI.sts||0)>(+ACC.sts||0)+500)cloudPull()})},300000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&ACC.lnk)cloudPush()});
+ addEventListener('focus',()=>{if(ACW.tok)acGPoll()});
+},0);
 
 /* ================= cutscenes ================= */
 const CINE={skipP:null,skipRes:null};
@@ -7534,7 +7731,7 @@ document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.clos
 }
 window.claude?.hot?.snapshot(()=>({S:JSON.parse(JSON.stringify(S))}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__DH={walSync,walApply,earnFlush,premFlush,CR,ACC,SHOP,COS,crAdd,accReg,hsCur,hsOwn,itemOf,buyDo,premClaim,PREM,clanOpen,shopOpen,api,duelReport,DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
+window.__DH={settingsPanel,ACI,acSync,cloudPush,cloudPull,accSwitch,snapSave,acModal,walSync,walApply,earnFlush,premFlush,CR,ACC,SHOP,COS,crAdd,accReg,hsCur,hsOwn,itemOf,buyDo,premClaim,PREM,clanOpen,shopOpen,api,duelReport,DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
 }
 </script>
 </body></html>
