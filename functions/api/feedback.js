@@ -35,7 +35,9 @@ export async function onRequestPost({ request, env }) {
   if (t.length < 3) return J({ ok: false, e: 'curto' }, 400);
   // no máximo 1 envio por minuto por conexão (o IP não é guardado: só um resumo que expira em 60 s)
   const rk = 'rl:' + (await sha('hb:' + (request.headers.get('cf-connecting-ip') || 'x'))).slice(0, 24);
-  if (await env.FB.get(rk)) return J({ ok: false, e: 'espere' }, 429);
+  const ck = new Request('https://rl.holobeasts.invalid/' + rk), cache = caches.default;
+  if (await cache.match(ck) || await env.FB.get(rk)) return J({ ok: false, e: 'espere' }, 429);
+  await cache.put(ck, new Response('1', { headers: { 'cache-control': 'max-age=60' } }));
   await env.FB.put(rk, '1', { expirationTtl: 60 });
   const cat = CATS.includes(b.cat) ? b.cat : 'outro', ts = Date.now();
   const item = { t, cat, ct: str(b.ct, 80), n: str(b.n, 24), v: str(b.v, 8), pl: str(b.pl, 16), sc: str(b.sc, 16), ts };
