@@ -157,15 +157,18 @@ async function reg(req, env, db) {
     }
     p = { code, fd: null, clan: null };
   }
-  let fd = p.fd;
-  if (fd == null) {
-    const cnt = await db.prepare('SELECT COUNT(fd) c FROM players').first();
+  // fd > 0: número de Fundador; fd < 0: conta de teste que não pode ganhar a vaga
+  let fd = p.fd > 0 ? p.fd : null;
+  // a vaga só sai para quem já jogou (instalações de teste ou que só abriram o jogo não gastam vaga)
+  const jogou = (Number(b.pm) || 0) >= 1 || lv >= 2;
+  if (p.fd == null && jogou) {
+    const cnt = await db.prepare('SELECT COUNT(*) c FROM players WHERE fd>0').first();
     if ((cnt.c | 0) < FOUNDERS) {
       const lk = 'fdip:' + ip;
       const l = await db.prepare('SELECT n FROM lim WHERE k=?').bind(lk).first();
       if (!l || l.n < 3) {
         const r = await db
-          .prepare(`UPDATE players SET fd=(SELECT COALESCE(MAX(fd),0)+1 FROM players) WHERE code=? AND fd IS NULL AND (SELECT COUNT(fd) FROM players)<?`)
+          .prepare(`UPDATE players SET fd=(SELECT COALESCE(MAX(fd),0)+1 FROM players) WHERE code=? AND fd IS NULL AND (SELECT COUNT(*) FROM players WHERE fd>0)<?`)
           .bind(code, FOUNDERS)
           .run();
         if (r.meta && r.meta.changes) {
@@ -175,7 +178,7 @@ async function reg(req, env, db) {
       }
     }
   }
-  const left = Math.max(0, FOUNDERS - ((await db.prepare('SELECT COUNT(fd) c FROM players').first()).c | 0));
+  const left = Math.max(0, FOUNDERS - ((await db.prepare('SELECT COUNT(*) c FROM players WHERE fd>0').first()).c | 0));
   return J({ ok: true, fd: fd || null, clan: p.clan || null, left });
 }
 
@@ -189,7 +192,7 @@ async function clanInfo(db, id) {
   if (!c) return null;
   const ms = await db.prepare('SELECT code,nick,col,lv,tr,fd,seen FROM players WHERE clan=? ORDER BY tr DESC, cj ASC').bind(id).all();
   const t = now();
-  const members = (ms.results || []).map((m) => ({ code: m.code, nick: m.nick, col: m.col, lv: m.lv, tr: m.tr, fd: m.fd, on: t - (m.seen || 0) < 150000 }));
+  const members = (ms.results || []).map((m) => ({ code: m.code, nick: m.nick, col: m.col, lv: m.lv, tr: m.tr, fd: m.fd > 0 ? m.fd : null, on: t - (m.seen || 0) < 150000 }));
   c.tr = members.reduce((a, m) => a + (m.tr | 0), 0);
   c.n = members.length;
   return { clan: c, members };
@@ -529,7 +532,7 @@ async function walRoute(path, req, db, p) {
           why = 'migração';
         }
       }
-      if (p.fd && !w.fdg) {
+      if (p.fd > 0 && !w.fdg) {
         w.fdg = 1;
         w.cr += 500;
         why = 'Fundador';
@@ -840,7 +843,7 @@ async function admRoute(path, req, env, db) {
   const [tot, rec, nov, dias, pg] = await db.batch([
     db.prepare(`SELECT COUNT(*) total,
       SUM(seen>?) on10, SUM(seen>?) a24, SUM(seen>?) a7,
-      SUM(created>=?) nhoje, SUM(created>?) n7, COUNT(fd) fd,
+      SUM(created>=?) nhoje, SUM(created>?) n7, SUM(fd>0) fd,
       (SELECT COUNT(DISTINCT code) FROM ids) contas, (SELECT COUNT(*) FROM clans) clas
       FROM players WHERE ${V}`).bind(t - 600000, t - D, t - 7 * D, hoje, t - 7 * D),
     db.prepare(`SELECT p.nick, p.lv, p.tr, p.fd, p.created, p.seen, c.name clan, (SELECT COUNT(*) FROM ids i WHERE i.code=p.code) acc
@@ -860,8 +863,8 @@ async function admRoute(path, req, env, db) {
     ok: true, agora: t,
     res: { total: n(x.total), on10: n(x.on10), a24: n(x.a24), a7: n(x.a7), nhoje: n(x.nhoje), n7: n(x.n7), fd: n(x.fd), fdMax: FOUNDERS, contas: n(x.contas), clas: n(x.clas), compras: n(pr.n), valor: n(pr.v) },
     serie,
-    recentes: (rec.results || []).map((r) => ({ nick: r.nick, lv: n(r.lv), tr: n(r.tr), fd: r.fd, clan: r.clan || null, acc: n(r.acc) > 0, created: n(r.created), seen: n(r.seen) })),
-    novos: (nov.results || []).map((r) => ({ nick: r.nick, lv: n(r.lv), fd: r.fd, created: n(r.created), seen: n(r.seen) })),
+    recentes: (rec.results || []).map((r) => ({ nick: r.nick, lv: n(r.lv), tr: n(r.tr), fd: r.fd > 0 ? r.fd : null, clan: r.clan || null, acc: n(r.acc) > 0, created: n(r.created), seen: n(r.seen) })),
+    novos: (nov.results || []).map((r) => ({ nick: r.nick, lv: n(r.lv), fd: r.fd > 0 ? r.fd : null, created: n(r.created), seen: n(r.seen) })),
   });
 }
 
@@ -875,7 +878,7 @@ export async function onRequest(ctx) {
     await ensure(db);
     if (path === 'reg') return req.method === 'POST' ? await reg(req, env, db) : J({ ok: false, e: 'metodo' }, 405);
     if (path === 'fd') {
-      const c = await db.prepare('SELECT COUNT(fd) c FROM players').first();
+      const c = await db.prepare('SELECT COUNT(*) c FROM players WHERE fd>0').first();
       return J({ ok: true, left: Math.max(0, FOUNDERS - (c.c | 0)) });
     }
     if (path.startsWith('pay/')) return await payRoute(path, req, env, db, ctx);
