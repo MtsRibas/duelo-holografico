@@ -461,7 +461,7 @@ const HSPREM = ['rafa:glacial', 'iara:cristal', 'dante:magma', 'yumi:eclipse', '
 const prem = (i) => (i % 5 === 0 ? { hs: HSPREM[i / 5 - 1] } : i % 4 === 0 ? { box: i >= 20 ? 'lendaria' : 'rara' } : { cr: i < 10 ? 30 : i < 20 ? 40 : 50 });
 const dsPrice = (p) => Math.round((p * 0.7) / 10) * 10;
 // ganhos grátis por dia (o jogo roda no aparelho, então o servidor só aceita até estes limites)
-const EARN = { mis: { cr: 10, max: 3 }, win: { cr: 25, max: 1 }, lvl: { cr: 25, max: 4 } };
+const EARN = { mis: { cr: 10, max: 3 }, win: { cr: 25, max: 1 }, lvl: { cr: 25, max: 4 }, dly: { cr: 10, max: 1 } };
 const MIG_MAX = 1500;
 const dayBR = () => new Date(now() - 3 * 3600000).toISOString().slice(0, 10);
 const okH = (x) => typeof x === 'string' && /^[a-z]+:[a-z]+$/.test(x) && AV_IDS.includes(x.split(':')[0]) && SKR[x.split(':')[1]];

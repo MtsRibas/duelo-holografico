@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **30**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **31**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -17,8 +17,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 30
-- Contas: crie um usuário e senha (ou entre com o Google, quando ativado) e seu progresso fica salvo na nuvem
-- Entre na mesma conta no celular e no PC: cartas, decks, nível, passe, cristais e skins vão junto
-- Não precisa mais guardar o código de recuperação (ele continua nas opções avançadas)
-- Novo botão para apagar a sua conta do servidor (Configurações › Perfil › Opções avançadas)
+## Novidades da versão 31
+- Primeira partida guiada: um tutorial curto contra só 3 criaturas, com Caixa Rara de presente e nível 2 na hora
+- Sem espera no online: se ninguém aparecer em 20 segundos, você enfrenta um duelista da IA (vale XP, missões e Passe)
+- Prêmio diário: entre todo dia, mantenha a sequência e chegue à Caixa Lendária do dia 7 (+10 cristais por dia)
+- Jogo em inglês: escolha em Configurações › Idioma (o jogo também detecta o idioma do aparelho)
