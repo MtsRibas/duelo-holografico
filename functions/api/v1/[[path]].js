@@ -451,9 +451,9 @@ async function payRoute(path, req, env, db, ctx) {
 // ---------- carteira (cristais, skins compradas e Passe Premium no servidor) ----------
 const SEASON = 's1';
 const AV_IDS = ['rafa', 'iara', 'dante', 'yumi', 'kael'];
-const SKR = { eclipse: 'r', glacial: 'r', magma: 'e', cristal: 'e', holo: 'l', ouro: 'l' };
-const HSP = { r: 250, e: 450, l: 750 };
-const CSP = { r: 120, e: 240, l: 480 };
+const SKR = { eclipse: 'r', glacial: 'r', magma: 'e', cristal: 'e', holo: 'l', ouro: 'l', inferno: 'm', galaxia: 'm', tempestade: 'm', espectral: 'm', sakura: 'm', abissal: 'm', solar: 'm', glitch: 'm' };
+const HSP = { r: 250, e: 450, l: 750, m: 900 };
+const CSP = { r: 120, e: 240, l: 480, m: 600 };
 const CHP = { comum: 80, rara: 200, lendaria: 500 };
 const PR_PRICE = 500;
 const PTIERS = 30;

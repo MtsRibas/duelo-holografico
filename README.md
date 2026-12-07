@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **31**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **32**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -17,8 +17,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 31
-- Primeira partida guiada: um tutorial curto contra só 3 criaturas, com Caixa Rara de presente e nível 2 na hora
-- Sem espera no online: se ninguém aparecer em 20 segundos, você enfrenta um duelista da IA (vale XP, missões e Passe)
-- Prêmio diário: entre todo dia, mantenha a sequência e chegue à Caixa Lendária do dia 7 (+10 cristais por dia)
-- Jogo em inglês: escolha em Configurações › Idioma (o jogo também detecta o idioma do aparelho)
+## Novidades da versão 32
+- Skins Míticas: 8 skins novas e raras, cada uma com efeito próprio no corpo, acessório, aura, animação e entrada especial
+- Inferno Eterno, Galáxia Viva, Fúria da Tempestade, Rei Espectral, Flor de Sakura, Abismo Bioluminescente, Sol Divino e Glitch Neon
+- Valem para criaturas e duelistas, e seus rivais online também veem
+- Nova aba ✦ Míticas na Loja, com vitrine 3D animada: gire o modelo e veja a entrada antes de comprar
