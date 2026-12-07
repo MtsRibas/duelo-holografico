@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **33**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **34**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -17,8 +17,8 @@ O jogador não precisa baixar outro EXE ou APK.
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
 
-## Novidades da versão 33
-- No PC (Windows), o jogo agora abre em tela cheia
-- F11 ou Alt+Enter alternam entre tela cheia e janela, e o jogo lembra a sua escolha
-- Nova opção Tela em Configurações › Gráficos, com botão para fechar o jogo
-- Na versão do navegador do PC também dá para pôr em tela cheia por lá
+## Novidades da versão 34
+- Loja nova em tela própria: botão Loja na barra de baixo, com Destaques, Cristais, Míticas, Duelistas e Criaturas
+- Mítica da semana: uma skin Mítica com 25% de desconto, troca toda segunda-feira
+- Primeira compra em dobro: qualquer pacote de cristais vem com o dobro na primeira compra
+- Skin do dia −30%, Baús do dia e Passe Premium juntos nos Destaques, com contagem regressiva das ofertas

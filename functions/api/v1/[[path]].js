@@ -358,7 +358,8 @@ async function credit(db, pay) {
   if (!P || Number(pay.transaction_amount) + 0.001 < P.price) return false;
   const id = String(pay.id);
   await db.batch([
-    db.prepare('INSERT INTO pays(id,ref,code,pack,cr,amount,ack,ts,cred,rv) VALUES(?,?,?,?,?,?,0,?,0,0) ON CONFLICT(id) DO NOTHING').bind(id, m[0], m[1], m[2], P.cr, Number(pay.transaction_amount), now()),
+    // primeira compra aprovada do jogador vem com os cristais em dobro
+    db.prepare('INSERT INTO pays(id,ref,code,pack,cr,amount,ack,ts,cred,rv) VALUES(?,?,?,?,CASE WHEN EXISTS(SELECT 1 FROM pays WHERE code=? AND cred=1) THEN ? ELSE ? END,?,0,?,0,0) ON CONFLICT(id) DO NOTHING').bind(id, m[0], m[1], m[2], m[1], P.cr, P.cr * 2, Number(pay.transaction_amount), now()),
     db.prepare('UPDATE orders SET done=1 WHERE ref=?').bind(m[0]),
     db.prepare('INSERT INTO wal(code,up) VALUES(?,?) ON CONFLICT(code) DO NOTHING').bind(m[1], now()),
     db.prepare("INSERT INTO txl(code,d,why,ts) SELECT code,cr,'compra '||id,? FROM pays WHERE id=? AND cred=0").bind(now(), id),
@@ -460,6 +461,10 @@ const PTIERS = 30;
 const HSPREM = ['rafa:glacial', 'iara:cristal', 'dante:magma', 'yumi:eclipse', 'kael:holo', 'dante:ouro'];
 const prem = (i) => (i % 5 === 0 ? { hs: HSPREM[i / 5 - 1] } : i % 4 === 0 ? { box: i >= 20 ? 'lendaria' : 'rara' } : { cr: i < 10 ? 30 : i < 20 ? 40 : 50 });
 const dsPrice = (p) => Math.round((p * 0.7) / 10) * 10;
+// Mítica da semana: uma skin Mítica com 25% de desconto, troca toda segunda-feira (horário de Brasília)
+const MYK = ['inferno', 'galaxia', 'tempestade', 'espectral', 'sakura', 'abissal', 'solar', 'glitch'];
+const weekMyth = (t = now()) => MYK[Math.floor((Math.floor((t - 3 * 3600000) / 86400000) + 3) / 7) % MYK.length];
+const mwPrice = (p) => Math.round((p * 0.75) / 10) * 10;
 // ganhos grátis por dia (o jogo roda no aparelho, então o servidor só aceita até estes limites)
 const EARN = { mis: { cr: 10, max: 3 }, win: { cr: 25, max: 1 }, lvl: { cr: 25, max: 4 }, dly: { cr: 10, max: 1 } };
 const MIG_MAX = 1500;
@@ -485,9 +490,10 @@ const obj = (t) => {
 async function walGet(db, code) {
   await db.prepare('INSERT INTO wal(code,up) VALUES(?,?) ON CONFLICT(code) DO NOTHING').bind(code, now()).run();
   const r = await db.prepare('SELECT * FROM wal WHERE code=?').bind(code).first();
-  return { cr: r.cr | 0, h: arr(r.h), c: arr(r.c), pr: r.pr || '', pg: arr(r.pg), dy: obj(r.dy), mig: r.mig | 0, fdg: r.fdg | 0, v: r.v | 0 };
+  const pd = await db.prepare('SELECT 1 x FROM pays WHERE code=? AND cred=1 LIMIT 1').bind(code).first();
+  return { fp: pd ? 0 : 1, cr: r.cr | 0, h: arr(r.h), c: arr(r.c), pr: r.pr || '', pg: arr(r.pg), dy: obj(r.dy), mig: r.mig | 0, fdg: r.fdg | 0, v: r.v | 0 };
 }
-const walOut = (w) => ({ cr: w.cr, h: w.h, c: w.c, pr: w.pr === SEASON ? 1 : 0, pg: w.pr === SEASON ? w.pg : [] });
+const walOut = (w) => ({ fp: w.fp, mw: weekMyth(), cr: w.cr, h: w.h, c: w.c, pr: w.pr === SEASON ? 1 : 0, pg: w.pr === SEASON ? w.pg : [] });
 // grava a carteira só se ninguém mexeu nela no meio do caminho (evita gastar duas vezes)
 async function walPut(db, code, w0, w, why) {
   const d = w.cr - w0.cr;
@@ -573,7 +579,8 @@ async function walRoute(path, req, db, p) {
         const id = q[1] + ':' + q[2];
         if (w.h.includes(id)) return { e: 'tem' };
         price = HSP[SKR[q[2]]];
-        if (b.ds && !w.dy.ds) {
+        if (q[2] === weekMyth()) price = mwPrice(price);
+        else if (b.ds && !w.dy.ds) {
           price = dsPrice(price);
           w.dy.ds = 1;
         }
@@ -582,6 +589,7 @@ async function walRoute(path, req, db, p) {
         const id = q[1] + ':' + q[2];
         if (w.c.includes(id)) return { e: 'tem' };
         price = CSP[SKR[q[2]]];
+        if (q[2] === weekMyth()) price = mwPrice(price);
         w.c.push(id);
       } else if (q[0] === 'ch' && CHP[q[1]]) {
         const ck = 'ch_' + q[1];
