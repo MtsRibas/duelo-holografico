@@ -827,6 +827,48 @@ async function admOk(req, env) {
   for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
 }
+// aba "Loja" do painel: vendas com dinheiro (Mercado Pago) e o que foi comprado com cristais
+async function admLoja(db) {
+  const t = now(), H = 3600000, D = 24 * H, OFF = 3 * H;
+  const hoje = Math.floor((t - OFF) / D) * D + OFF;
+  const OK = 'cred=1 AND rv=0';
+  const [tot, pk, dias, ult, itens, lt, ulj, circ, pend] = await db.batch([
+    db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(amount),0) v, COUNT(DISTINCT code) quem,
+      COALESCE(SUM(CASE WHEN ts>=? THEN amount END),0) vh, COALESCE(SUM(CASE WHEN ts>? THEN amount END),0) v7, COALESCE(SUM(CASE WHEN ts>? THEN amount END),0) v30,
+      SUM(ts>=?) nh, (SELECT COUNT(*) FROM pays WHERE rv=1) est, (SELECT COALESCE(SUM(amount),0) FROM pays WHERE rv=1) vest
+      FROM pays WHERE ${OK}`).bind(hoje, t - 7 * D, t - 30 * D, hoje),
+    db.prepare(`SELECT pack, COUNT(*) n, COALESCE(SUM(amount),0) v, COALESCE(SUM(cr),0) cr FROM pays WHERE ${OK} GROUP BY pack`),
+    db.prepare(`SELECT CAST((ts-?)/? AS INTEGER) d, COUNT(*) n, COALESCE(SUM(amount),0) v FROM pays WHERE ${OK} AND ts>=? GROUP BY d`).bind(OFF, D, hoje - 13 * D),
+    db.prepare(`SELECT y.pack, y.cr, y.amount, y.ts, y.cred, y.rv, p.nick FROM pays y LEFT JOIN players p ON p.code=y.code ORDER BY y.ts DESC LIMIT 30`),
+    db.prepare(`SELECT SUBSTR(why,6) k, COUNT(*) n, COALESCE(SUM(-d),0) cr FROM txl WHERE why LIKE 'loja %' GROUP BY k ORDER BY n DESC, cr DESC LIMIT 25`),
+    db.prepare(`SELECT COUNT(*) n, COALESCE(SUM(-d),0) cr, SUM(ts>=?) nh, COUNT(DISTINCT code) quem FROM txl WHERE why LIKE 'loja %'`).bind(hoje),
+    db.prepare(`SELECT SUBSTR(x.why,6) k, -x.d cr, x.ts, p.nick FROM txl x LEFT JOIN players p ON p.code=x.code WHERE x.why LIKE 'loja %' ORDER BY x.id DESC LIMIT 30`),
+    db.prepare(`SELECT COALESCE(SUM(cr),0) cr FROM wal`),
+    db.prepare(`SELECT COUNT(*) n FROM orders WHERE done=0 AND ts>?`).bind(t - 7 * D),
+  ]);
+  const n = (v) => Number(v) || 0;
+  const one = (r) => (r.results || [])[0] || {};
+  const x = one(tot), l = one(lt);
+  const base = Math.floor((hoje - OFF) / D);
+  const dm = Object.fromEntries((dias.results || []).map((r) => [r.d, r]));
+  const serie = [];
+  for (let i = 13; i >= 0; i--) {
+    const r = dm[base - i] || {};
+    serie.push({ dia: (base - i) * D + OFF, n: n(r.n), v: n(r.v) });
+  }
+  const pm = Object.fromEntries((pk.results || []).map((r) => [r.pack, r]));
+  return J({
+    ok: true, agora: t,
+    din: { n: n(x.n), v: n(x.v), quem: n(x.quem), vh: n(x.vh), nh: n(x.nh), v7: n(x.v7), v30: n(x.v30), est: n(x.est), vest: n(x.vest), pend: n(one(pend).n) },
+    pacotes: Object.entries(PACKS).map(([k, p]) => ({ k, nome: p.n, preco: p.price, n: n((pm[k] || {}).n), v: n((pm[k] || {}).v) })),
+    serie,
+    pagos: (ult.results || []).map((r) => ({ nick: r.nick || null, pack: (PACKS[r.pack] || {}).n || r.pack, cr: n(r.cr), v: n(r.amount), ts: n(r.ts), st: r.rv ? 'estornado' : r.cred ? 'aprovado' : 'pendente' })),
+    cris: { n: n(l.n), cr: n(l.cr), nh: n(l.nh), quem: n(l.quem), guardados: n(one(circ).cr) },
+    itens: (itens.results || []).map((r) => ({ k: r.k, n: n(r.n), cr: n(r.cr) })),
+    loja: (ulj.results || []).map((r) => ({ nick: r.nick || null, k: r.k, cr: n(r.cr), ts: n(r.ts) })),
+  });
+}
+
 async function admRoute(path, req, env, db) {
   const ip = await sha('ip:' + ipOf(req));
   const lk = 'adm:' + ip;
@@ -836,6 +878,7 @@ async function admRoute(path, req, env, db) {
     await limit(db, lk, 20, 900000);
     return J({ ok: false, e: 'senha' }, 401);
   }
+  if (path === 'adm/loja') return admLoja(db);
   if (path !== 'adm/stats') return J({ ok: false, e: 'rota' }, 404);
   const t = now(), H = 3600000, D = 24 * H, OFF = 3 * H; // dias no horário de Brasília
   const hoje = Math.floor((t - OFF) / D) * D + OFF;

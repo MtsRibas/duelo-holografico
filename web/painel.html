@@ -71,6 +71,17 @@ td.mu{color:var(--mut);font-size:13px}
 .nt{color:var(--mut);font-size:13px;margin-top:14px}
 @media(max-width:600px){.hide-m{display:none}.chart{gap:3px;padding:12px 8px 0}.chart .c:nth-child(even) small{visibility:hidden}.k b{font-size:28px}}
 .pill{white-space:nowrap}
+@media(max-width:600px){.tab{padding:8px 10px;font-size:14px}}
+.chart .c i{flex-shrink:0}
+.chart.gold .c i{background:linear-gradient(180deg,#ffd75a,#ffa61f)}
+.k.money b{color:var(--go)}
+.k small{display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px}
+.st{padding:1px 8px;border-radius:7px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.st.aprovado{background:rgba(47,212,106,.2);color:#a8f5c4}.st.pendente{background:rgba(255,194,51,.2);color:#ffe3a1}.st.estornado{background:rgba(255,92,138,.2);color:#ffc2d2}
+.ty{padding:1px 7px;border-radius:7px;font-size:11px;font-weight:900;background:rgba(62,232,255,.14);color:#bff7ff;margin-right:6px;white-space:nowrap}
+.ty.m{background:linear-gradient(90deg,rgba(255,92,138,.3),rgba(140,90,255,.3));color:#ffe0f0}
+.cr{color:#8ff3ff;font-weight:900;white-space:nowrap}
+td.num,th.num{text-align:right}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000c;padding:9px 16px;border-radius:12px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -85,7 +96,7 @@ td.mu{color:var(--mut);font-size:13px}
   <p class="err" id="err"></p>
  </form>
  <div id="app" hidden>
- <div class="tabs"><button class="tab on" data-t="jog">👥 Jogadores</button><button class="tab" data-t="fb">💬 Feedback<span class="nb" id="fbn" hidden></span></button><span style="flex:1"></span><button class="btn sm" id="out">Sair</button></div>
+ <div class="tabs"><button class="tab on" data-t="jog">👥 Jogadores</button><button class="tab" data-t="loja">🛒 Loja</button><button class="tab" data-t="fb">💬 Feedback<span class="nb" id="fbn" hidden></span></button><span style="flex:1"></span><button class="btn sm" id="out">Sair</button></div>
  <div id="vjog">
   <div class="bar"><span class="stats" id="jst">Carregando…</span><span style="flex:1"></span><button class="btn sm" id="ntf">🔔 Avisar quando alguém entrar</button><button class="btn sm" id="jrf">Atualizar</button></div>
   <div class="kp" id="kp"></div>
@@ -94,6 +105,24 @@ td.mu{color:var(--mut);font-size:13px}
   <h2 class="sec">Quem jogou por último</h2>
   <div class="tw"><table><thead><tr><th>Jogador</th><th>Nível</th><th class="hide-m">Troféus</th><th class="hide-m">Clã</th><th>Último acesso</th><th class="hide-m">Entrou em</th></tr></thead><tbody id="tb"></tbody></table></div>
   <p class="nt">A lista atualiza sozinha a cada 30 segundos enquanto esta página está aberta. "Jogando agora" = abriu o jogo ou fez alguma ação online nos últimos 10 minutos.</p>
+ </div>
+ <div id="vloja" hidden>
+  <div class="bar"><span class="stats" id="lst">Carregando…</span><span style="flex:1"></span><button class="btn sm" id="lrf">Atualizar</button></div>
+  <h2 class="sec" style="margin-top:0">💰 Vendas com dinheiro</h2>
+  <div class="kp" id="lkp"></div>
+  <h2 class="sec">Faturamento por dia</h2>
+  <div class="chart gold" id="lch"></div>
+  <h2 class="sec">Pacotes de cristais</h2>
+  <div class="tw"><table><thead><tr><th>Pacote</th><th class="num">Preço</th><th class="num">Vendas</th><th class="num">Total</th></tr></thead><tbody id="lpk"></tbody></table></div>
+  <h2 class="sec">Últimos pagamentos</h2>
+  <div class="tw"><table><thead><tr><th>Jogador</th><th>Pacote</th><th class="num">Valor</th><th>Situação</th><th class="hide-m">Quando</th></tr></thead><tbody id="lpg"></tbody></table></div>
+  <h2 class="sec">💎 Loja de cristais (dentro do jogo)</h2>
+  <div class="kp" id="lkc"></div>
+  <h2 class="sec">Mais vendidos</h2>
+  <div class="tw"><table><thead><tr><th>Item</th><th class="num">Vendas</th><th class="num">Cristais</th></tr></thead><tbody id="lit"></tbody></table></div>
+  <h2 class="sec">Últimas compras na loja</h2>
+  <div class="tw"><table><thead><tr><th>Jogador</th><th>Item</th><th class="num">Preço</th><th class="hide-m">Quando</th></tr></thead><tbody id="lul"></tbody></table></div>
+  <p class="nt">"Aprovado" = o Mercado Pago confirmou e os cristais já entraram na conta do jogador. "Pendente" = pagamento recebido mas ainda não creditado. Pedidos sem pagamento são quem abriu a tela de pagar e desistiu.</p>
  </div>
  <div id="vfb" hidden>
   <div class="bar" id="flt">
@@ -137,12 +166,47 @@ async function loadJog(first){
   $('#login').hidden=true;$('#app').hidden=false;renderJog(j);return true
  }catch(e){$('#jst').textContent='Sem conexão. Tentando de novo…';return !first}
 }
+function bars(a){const mx=Math.max(1,...a.map(x=>x.n));return a.map(x=>`<div class="c" title="${esc(dshort(x.d))}: ${esc(x.t||x.l)}"><em>${esc(x.l)}</em><i style="height:${Math.round(x.n/mx*92)}px"></i><small>${esc(dshort(x.d))}</small></div>`).join('')}
+/* ---- loja ---- */
+const CRN={c1:'Barkling',c2:'Buzzle',c3:'Sporo',c4:'Bramblor',c5:'Ashskull',c6:'Duskhood',c7:'Gnawbone',c8:'Hexie',c9:'Flitwing',c10:'Stingeye',c11:'Dunehorn',c12:'Chilimp',c13:'Dewby',c14:'Snapclaw',c15:'Voltfin',c16:'Inkmaw'};
+const DUN={rafa:'Bran Garra-de-Urso',iara:'Mirela das Brumas',dante:'Sir Aldric',yumi:'Lyra Flecha-Verde',kael:'Fen Sombraviva'};
+const SKN={eclipse:'Eclipse',glacial:'Glacial',magma:'Magma',cristal:'Cristal',holo:'Holográfica',ouro:'Dourada',inferno:'Inferno Eterno',galaxia:'Galáxia Viva',tempestade:'Fúria da Tempestade',espectral:'Rei Espectral',sakura:'Flor de Sakura',abissal:'Abismo Bioluminescente',solar:'Sol Divino',glitch:'Glitch Neon'};
+const MYK=['inferno','galaxia','tempestade','espectral','sakura','abissal','solar','glitch'];
+const BXN={comum:'Baú comum',rara:'Baú raro',lendaria:'Baú lendário'};
+function itemName(k){const q=String(k).split(':');const my=MYK.includes(q[2])?' m':'';
+ if(q[0]==='hs')return `<span class="ty${my}">${my?'✦ Mítica · ':''}Duelista</span>Skin ${esc(SKN[q[2]]||q[2])} · ${esc(DUN[q[1]]||q[1])}`;
+ if(q[0]==='cs')return `<span class="ty${my}">${my?'✦ Mítica · ':''}Criatura</span>Skin ${esc(SKN[q[2]]||q[2])} · ${esc(CRN[q[1]]||q[1])}`;
+ if(q[0]==='ch')return `<span class="ty">Baú</span>${esc(BXN[q[1]]||q[1])}`;
+ if(q[0]==='pr')return '<span class="ty">Passe</span>Passe premium';
+ return esc(k)}
+const crf=v=>`<span class="cr">💎 ${Number(v).toLocaleString('pt-BR')}</span>`;
+const num=v=>Number(v).toLocaleString('pt-BR');
+async function loadLoja(){
+ $('#lst').textContent='Carregando…';
+ try{const r=await fetch('/api/v1/adm/loja',{headers:{'x-painel':KEY}});const j=await r.json().catch(()=>({ok:false,e:'rede'}));
+  if(r.status===401){logout('Senha incorreta.');return}
+  if(!j.ok){$('#lst').textContent='Erro: '+j.e;return}
+  renderLoja(j)}catch(e){$('#lst').textContent='Sem conexão.'}
+}
+function renderLoja(j){
+ const d=j.din,c=j.cris,now=j.agora;
+ const K=(v,t,cl,sm)=>`<div class="k${cl?' '+cl:''}"><b>${esc(v)}</b><span>${t}</span>${sm?`<small>${sm}</small>`:''}</div>`;
+ $('#lkp').innerHTML=K(brl(d.v),'faturamento total','money',`${num(d.n)} compra${d.n===1?'':'s'} aprovada${d.n===1?'':'s'}`)+K(brl(d.vh),'hoje','money',`${num(d.nh)} compra${d.nh===1?'':'s'}`)+K(brl(d.v7),'últimos 7 dias','money')+K(brl(d.v30),'últimos 30 dias','money')
+  +K(num(d.quem),'jogadores que compraram')+K(brl(d.n?d.v/d.n:0),'valor médio por compra')+K(num(d.pend),'pedidos sem pagamento','','nos últimos 7 dias')+K(num(d.est),'estornos',d.est?'':'',d.est?brl(d.vest)+' devolvidos':'');
+ $('#lch').innerHTML=bars(j.serie.map(x=>({d:x.dia,n:x.v,l:x.v?'R$'+Math.round(x.v):'',t:brl(x.v)+' · '+x.n+' compra(s)'})));
+ $('#lpk').innerHTML=j.pacotes.map(p=>`<tr><td>💎 ${esc(p.nome)}</td><td class="num mu">${brl(p.preco)}</td><td class="num">${num(p.n)}</td><td class="num"><b>${brl(p.v)}</b></td></tr>`).join('');
+ $('#lpg').innerHTML=j.pagos.length?j.pagos.map(p=>`<tr><td>${esc(p.nick||'Duelista')}</td><td>${esc(p.pack)}</td><td class="num"><b>${brl(p.v)}</b></td><td><span class="st ${esc(p.st)}">${esc(p.st)}</span></td><td class="hide-m mu">${esc(ago(p.ts,now))}</td></tr>`).join(''):'<tr><td colspan="5" class="mu">Nenhum pagamento ainda.</td></tr>';
+ $('#lkc').innerHTML=K(num(c.n),'itens comprados com cristais','',`${num(c.nh)} hoje`)+K(num(c.cr),'cristais gastos na loja')+K(num(c.quem),'jogadores que compraram')+K(num(c.guardados),'cristais guardados pelos jogadores','','ainda não gastos');
+ $('#lit').innerHTML=j.itens.length?j.itens.map(i=>`<tr><td>${itemName(i.k)}</td><td class="num">${num(i.n)}</td><td class="num">${crf(i.cr)}</td></tr>`).join(''):'<tr><td colspan="3" class="mu">Ninguém comprou nada na loja ainda.</td></tr>';
+ $('#lul').innerHTML=j.loja.length?j.loja.map(i=>`<tr><td>${esc(i.nick||'Duelista')}</td><td>${itemName(i.k)}</td><td class="num">${crf(i.cr)}</td><td class="hide-m mu">${esc(ago(i.ts,now))}</td></tr>`).join(''):'<tr><td colspan="4" class="mu">Nenhuma compra ainda.</td></tr>';
+ $('#lst').textContent='Atualizado às '+new Date(now).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+$('#lrf').onclick=()=>loadLoja();
 function renderJog(j){
  const R=j.res,now=j.agora;
  const K=(v,t,c)=>`<div class="k${c?' '+c:''}"><b>${esc(v)}</b><span>${t}</span></div>`;
  $('#kp').innerHTML=K(R.on10,'<span class="dot"></span>jogando agora','live')+K(R.nhoje,'novos hoje')+K(R.a24,'jogaram nas últimas 24 h')+K(R.a7,'jogaram nos últimos 7 dias')+K(R.total,'jogadores no total')+K(R.n7,'novos nos últimos 7 dias')+K(`${R.fd}/${R.fdMax}`,'Fundadores')+K(R.contas,'com conta salva')+K(R.clas,'clãs')+K(brl(R.valor),`${R.compras} compra${R.compras===1?'':'s'} aprovada${R.compras===1?'':'s'}`);
- const mx=Math.max(1,...j.serie.map(x=>x.n));
- $('#ch').innerHTML=j.serie.map(x=>`<div class="c" title="${esc(dshort(x.dia))}: ${x.n}"><em>${x.n||''}</em><i style="height:${Math.round(x.n/mx*100)}%"></i><small>${esc(dshort(x.dia))}</small></div>`).join('');
+ $('#ch').innerHTML=bars(j.serie.map(x=>({d:x.dia,n:x.n,l:x.n||''})));
  $('#tb').innerHTML=j.recentes.length?j.recentes.map(p=>{const on=now-p.seen<600000;return `<tr><td><span class="dot${on?'':' off'}"></span>${esc(p.nick||'Duelista')}${p.fd?`<span class="pill">Fundador #${esc(p.fd)}</span>`:''}${p.acc?'<span class="pill ac">conta</span>':''}</td><td>${p.lv}</td><td class="hide-m">${p.tr}</td><td class="hide-m mu">${esc(p.clan||'—')}</td><td class="mu">${esc(ago(p.seen,now))}</td><td class="hide-m mu">${esc(fmt(p.created))}</td></tr>`}).join(''):'<tr><td colspan="6" class="mu">Ninguém jogou ainda.</td></tr>';
  $('#jst').textContent='Atualizado às '+new Date(now).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  // avisa jogadores novos desde a última atualização
@@ -153,7 +217,7 @@ function renderJog(j){
  SEEN=new Set(ids);
  document.title=(R.on10?`(${R.on10}) `:'')+'Painel Holobeasts';
 }
-function tab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$('#vjog').hidden=t!=='jog';$('#vfb').hidden=t!=='fb';if(t==='fb')load()}
+function tab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$('#vjog').hidden=t!=='jog';$('#vfb').hidden=t!=='fb';$('#vloja').hidden=t!=='loja';if(t==='fb')load();if(t==='loja')loadLoja()}
 async function start(){if(!(await loadJog(true)))return;clearInterval(JT);JT=setInterval(()=>{if(KEY)loadJog()},30000);
  try{const j=await call('GET');ITEMS=j.items;const nl=ITEMS.filter(i=>!i.lido).length;$('#fbn').hidden=!nl;$('#fbn').textContent=nl;render()}catch(e){}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)tab(b.dataset.t)});
