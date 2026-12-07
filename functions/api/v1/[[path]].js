@@ -877,6 +877,31 @@ async function admLoja(db) {
   });
 }
 
+// apaga contas de teste escolhidas no painel (pelo apelido + data de criação exata).
+// Só vale para quem é nível 1, sem conta salva (Google/usuário), sem vaga de Fundador e sem compras.
+async function admLimpar(req, db) {
+  const b = await body(req);
+  const L = (Array.isArray(b.alvos) ? b.alvos : []).slice(0, 60).filter((x) => x && typeof x.nick === 'string' && Number.isFinite(+x.created));
+  let n = 0;
+  for (const x of L) {
+    const r = await db
+      .prepare(`SELECT code FROM players WHERE nick=? AND created=? AND lv<=1 AND (fd IS NULL OR fd<=0)
+        AND NOT EXISTS(SELECT 1 FROM ids i WHERE i.code=players.code) AND NOT EXISTS(SELECT 1 FROM pays y WHERE y.code=players.code)`)
+      .bind(x.nick, +x.created)
+      .first();
+    if (!r) continue;
+    await db.batch([
+      db.prepare('DELETE FROM players WHERE code=?').bind(r.code),
+      db.prepare('DELETE FROM wal WHERE code=?').bind(r.code),
+      db.prepare('DELETE FROM saves WHERE code=?').bind(r.code),
+      db.prepare('DELETE FROM keys WHERE code=?').bind(r.code),
+      db.prepare('DELETE FROM txl WHERE code=?').bind(r.code),
+    ]);
+    n++;
+  }
+  return J({ ok: true, apagados: n });
+}
+
 async function admRoute(path, req, env, db) {
   const ip = await sha('ip:' + ipOf(req));
   const lk = 'adm:' + ip;
@@ -887,6 +912,7 @@ async function admRoute(path, req, env, db) {
     return J({ ok: false, e: 'senha' }, 401);
   }
   if (path === 'adm/loja') return admLoja(db);
+  if (path === 'adm/limpar') return req.method === 'POST' ? admLimpar(req, db) : J({ ok: false, e: 'metodo' }, 405);
   if (path !== 'adm/stats') return J({ ok: false, e: 'rota' }, 404);
   const t = now(), H = 3600000, D = 24 * H, OFF = 3 * H; // dias no horário de Brasília
   const hoje = Math.floor((t - OFF) / D) * D + OFF;
