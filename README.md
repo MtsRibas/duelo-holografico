@@ -1,6 +1,6 @@
 # Holobeasts — atualizações
 
-Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **34**).
+Este repositório guarda as atualizações do jogo **Holobeasts** (versão atual: **35**).
 O aplicativo para Windows (EXE) e para Android (APK) consulta o arquivo `version.json` daqui ao abrir.
 Quando existe uma versão nova, ele baixa sozinho só os arquivos que mudaram (pasta `files/`) e reinicia.
 O jogador não precisa baixar outro EXE ou APK.
@@ -16,6 +16,11 @@ O jogador não precisa baixar outro EXE ou APK.
 
 
 Não edite estes arquivos à mão: um código de verificação errado faz a atualização ser recusada.
+
+## Novidades da versão 35
+- Novo modo Campo de Portais: escolha 3 criaturas, coloque cartas de arma/mapa e arremesse monstros no tabuleiro
+- Batalhas no portal usam poder da criatura + bônus da carta; capture 3 portais ou derrote o time rival
+- Jogável contra a IA no menu principal (botão Portais), sem alterar Treino, Online, Loja ou progressão
 
 ## Novidades da versão 34
 - Loja nova em tela própria: botão Loja na barra de baixo, com Destaques, Cristais, Míticas, Duelistas e Criaturas
