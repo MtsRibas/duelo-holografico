@@ -2594,7 +2594,8 @@ svg.gem{width:18px;height:18px;flex:none;vertical-align:-3px;fill:initial;stroke
 /* ===== Campo de Portais ===== */
 #s-portal{display:flex;flex-direction:column;min-height:0;flex:1;overflow:auto}
 #s-portal[hidden]{display:none!important}
-.pf-pick,.pf-play{padding:10px 14px 24px;max-width:1200px;margin:0 auto;width:100%}
+.pf-pick,.pf-play,.pf-skills{padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) 24px max(4vw,16px,env(safe-area-inset-left,0px));max-width:1200px;margin:0 auto;width:100%}
+.pf-play{padding-bottom:calc(24px + var(--tabh,72px))}
 .pf-lead{color:var(--ink);opacity:.9;max-width:720px;margin:0 0 12px}
 .pf-sel{margin:8px 0 12px;font:600 15px var(--disp,Chakra Petch,sans-serif);color:var(--cy)}
 .pf-grid.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
@@ -2612,8 +2613,7 @@ svg.gem{width:18px;height:18px;flex:none;vertical-align:-3px;fill:initial;stroke
 .pf-score{display:flex;align-items:center;gap:10px;font:700 16px Chakra Petch,sans-serif}
 .pf-score .p{color:var(--cy)}.pf-score .a{color:var(--rose)}.pf-score .vs{opacity:.5}
 .pf-msg{min-height:1.4em;margin:6px 0 10px;color:#bfefff}
-.pf-stage{display:grid;grid-template-columns:1fr minmax(240px,420px) 1fr;gap:12px;align-items:start}
-@media(max-width:900px){.pf-stage{grid-template-columns:1fr;}.pf-side.a{order:1}.pf-mid{order:2}.pf-side.p{order:3}}
+/* layout moved to .pf-stage3 */
 .pf-side h3{margin:0 0 8px;font:600 14px Chakra Petch,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
 .pf-bench{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .pf-bench .pf-mon{width:108px;padding:8px 6px}
@@ -2659,6 +2659,26 @@ svg.gem{width:18px;height:18px;flex:none;vertical-align:-3px;fill:initial;stroke
 .pf-over{position:fixed;inset:auto 12px 80px;left:50%;transform:translateX(-50%);width:min(420px,92vw);z-index:20;background:linear-gradient(180deg,#122a3a,#0a1520);border:1px solid var(--line2);border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center}
 .pf-over h3{margin:0 0 6px;font:700 28px Chakra Petch,sans-serif;color:var(--cy)}
 .sbtn.pfbtn{background:linear-gradient(180deg,#1f6f8a,#134a5e);box-shadow:0 5px 0 #0a2c38,0 10px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+
+.pf-stage3{display:grid;grid-template-columns:minmax(140px,220px) minmax(280px,1fr) minmax(140px,220px);gap:10px;align-items:start}
+@media(max-width:900px){.pf-stage3{grid-template-columns:1fr}.pf-side.a{order:1}.pf-mid{order:2}.pf-side.p{order:3}}
+.pf-stage{position:relative;width:100%;aspect-ratio:1.15;max-height:min(58vh,520px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 30%,rgba(79,240,255,.14),transparent 55%),#071018;box-shadow:inset 0 0 40px rgba(79,240,255,.08),0 12px 40px rgba(0,0,0,.35);touch-action:none}
+.pf-stage.pull{outline:2px solid rgba(79,240,255,.55)}
+.pf-canvas{width:100%!important;height:100%!important;display:block}
+.pf-no3d{display:grid;place-items:center;height:100%;padding:20px;text-align:center;opacity:.8}
+.pf-board-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;max-width:360px}
+.pf-board-mini .pf-cell{min-height:52px;padding:4px;border-radius:10px}
+.pf-board-mini .pf-cell b{font-size:9px}
+.pf-board-mini .pf-cell small{display:none}
+.pf-skill-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pf-skill-list,.pf-skill-lib{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.pf-skill{appearance:none;border:1px solid var(--line);background:#0e2030;color:#e3f7ff;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left}
+.pf-skill b{display:block;font:600 13px Chakra Petch,sans-serif}
+.pf-skill small{opacity:.75;font-size:11px}
+.pf-skill.on,.pf-skill.in{border-color:var(--cy);box-shadow:0 0 0 1px rgba(79,240,255,.35)}
+.pf-skills .chip{appearance:none;border:1px solid var(--line);background:#122536;color:#e3f7ff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.pf-skills .chip.on{border-color:var(--cy);background:#16364a}
+
 </style>
 
 <div id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
@@ -2717,7 +2737,7 @@ svg.gem{width:18px;height:18px;flex:none;vertical-align:-3px;fill:initial;stroke
   </div>
 </section>
 
-<section id="s-portal" class="screen" hidden>
+<section id="s-portal" class="screen" hidden data-notr>
   <div id="pfRoot"></div>
 </section>
 <section id="s-col" class="screen" hidden>
@@ -2908,7 +2928,7 @@ const ST={cor:'Coragem',pod:'Poder',sab:'Sabedoria',vel:'Velocidade'};
 const STs={cor:'Cor',pod:'Pod',sab:'Sab',vel:'Vel'};
 const TY={cri:{n:'Criatura',pl:'Criaturas'},eq:{n:'Equipamento',pl:'Equipamentos'},mug:{n:'Magia',pl:'Magias'},atq:{n:'Ataque',pl:'Ataques'},loc:{n:'Local',pl:'Locais'}};
 const TYPES=['cri','eq','mug','atq','loc'];
-const DH_VER=34,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
+const DH_VER=37,UPD_URL='https://raw.githubusercontent.com/gabriel01dev/duelo-holografico/main/';
 const LIM={cri:6,eq:6,mug:6,atq:20,loc:10},BPMAX=30;
 
 const CRI=[
@@ -4070,10 +4090,11 @@ function startTurn(side){
  else if(side==='a'||window.DH_AUTOPLAY)aiTurn(side);
 }
 function endTurn(){const g=S.g;if(!g||g.over)return;if(g.net&&g.active==='p')netRec(['end',[hsOf('p'),hsOf('a')]]);if(!g.combatDone)g.idle++;startTurn(foe(g.active))}
-function checkOver(){const g=S.g,pa=alive('p').length,aa=alive('a').length;if(pa&&aa)return false;finish(aa?'a':'p');return true}
+function checkOver(){const g=S.g,pa=alive('p').length,aa=alive('a').length;if(pa&&aa)return false;if(g&&g.portalDuel){g.portalResult=aa?'a':'p';g.busy=false;return true}finish(aa?'a':'p');return true}
 function endByLimit(){const g=S.g,sc=s=>alive(s).reduce((t,u)=>t+u.e,0);log('Limite de 40 rodadas: vence quem tem mais energia em campo.');finish(sc('p')>sc('a')||(sc('p')===sc('a')&&(g.first||'p')==='p')?'p':'a')}
 function finish(w){
- const g=S.g;g.over=w;g.busy=false;renderGame();tutEnd();
+ const g=S.g;if(g&&g.portalDuel){g.portalResult=w;g.over=null;g.busy=false;return}
+ g.over=w;g.busy=false;renderGame();tutEnd();
  const xp=proResult(g,w);if(xp)xp.pass=passMatch(g,w);v31After(g,w);if(g.net){pushLobby();setTimeout(netReset,4000)}
  const box=g.net?netOverHTML(g,w,xp):g.tower?twOver(g,w,xp):g.tut?tutOver(g,w,xp):g.bot?botOver(g,w,xp):`<div class="box over"><h2 class="${w==='p'?'win':'lose'}">${w==='p'?'Vitória':'Derrota'}</h2><p>${w==='p'?`Você derrotou ${esc(g.rivalName)} no nível ${DIFF[g.diff].n}.`:`${esc(g.rivalName)} dominou a arena desta vez.`}</p><div class="stats"><div><b>${g.round}</b><span>rodadas</span></div><div><b>${g.st.p.won}</b><span>duelos vencidos</span></div><div><b>${g.st.p.dmg}</b><span>dano causado</span></div><div><b>${alive('p').length}</b><span>criaturas restantes</span></div></div>${xpLine(xp)}<div class="row"><button class="btn pri" data-a="again">Revanche</button><button class="btn" data-a="setupback">Mudar formação</button><button class="btn" data-a="menu">Menu</button></div></div>`;
  (w==='p'?cineVictory(g):cineEnd(w)).then(()=>{if(S.g===g)openModal(box)});
@@ -8436,7 +8457,7 @@ document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.clos
 }
 window.claude?.hot?.snapshot(()=>({S:JSON.parse(JSON.stringify(S))}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__DH={renderShop,closeModal,S,weekMyth,mwPrice,shopFeat,packsHTML,fsHTML,fsIs,fsSet,quitHTML,MYTH,mythOpen,mythMd,myShopHTML,DLY,dlyOpen,dlyGet,mmBot,firstTime,v31Welcome,pmOf,settingsPanel,ACI,acSync,cloudPush,cloudPull,accSwitch,snapSave,acModal,walSync,walApply,earnFlush,premFlush,CR,ACC,SHOP,COS,crAdd,accReg,hsCur,hsOwn,itemOf,buyDo,premClaim,PREM,clanOpen,shopOpen,api,duelReport,DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P};
+window.__DH={renderShop,closeModal,S,weekMyth,mwPrice,shopFeat,packsHTML,fsHTML,fsIs,fsSet,quitHTML,MYTH,mythOpen,mythMd,myShopHTML,DLY,dlyOpen,dlyGet,mmBot,firstTime,v31Welcome,pmOf,settingsPanel,ACI,acSync,cloudPush,cloudPull,accSwitch,snapSave,acModal,walSync,walApply,earnFlush,premFlush,CR,ACC,SHOP,COS,crAdd,accReg,hsCur,hsOwn,itemOf,buyDo,premClaim,PREM,clanOpen,shopOpen,api,duelReport,DKU,dkFill,dk16Render,dkReplace,UPD,updCheck,updGate,vsHTML,DH_VER,DK,DPK,dkSwitch,dkSave,dkInit,dpOf,dpApply,AU,SND,samp,sfx,ac,fetchSnd,BX3,bxOpenStage,bxOpen,bxAll,bxClose,TWR,TOWER,twStart,renderTower,renderArena,SUP,GFX,HD,doSupreme,stTick,mkMonster,mkHuman,MONX,runCombat,UI,cineVictory,PASS,passAdd,passEv,COL,MM,mmStart,openBox,deckPower,giveBox,colEnsure,inspect,NET,PROF,challenge,lvOf,CTH,cthMake,initFirst,optAttacks,LOCS,CRI,ATQ,PRE,shuffle,regenOf,armorOf,ELMUL,TF,h3test,show,computeDamage,elMatch,elEdge,CARD,opts,TUT,AU,MS,finish,S,newGame,startGame,validate,boardClick,B3,A3,H3,AS,ARENAS,pickArena,T3:()=>T3P,HAS3:()=>!!HAS3,need,MON_MDL,HERO_MDL,glb,gReady,instGLB,tfPlay,TF,a3open,a3close,a3transform,openArena,closeArena,runCombat,computeDamage,optAttacks,ATQ,EQ,EL,TR,TY,ST,makeUnits,draw,alive,cardHTML,handHTML,renderArena,mkRenderer,VIEWS,kick,tween,sleep,esc,getSPD:()=>SPD,AVS,WP,WEAP,SPL,doSupreme,M3,DH_ART_API,shuffle,pick,setMsg,music};
 }
 </script>
 <script src="portal-mode.js"></script>
